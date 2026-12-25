@@ -6,21 +6,11 @@
 
   - "photos"  : la photo du jour change chaque jour, dans cet ordre.
                 (Le widget de l'app utilise le même ordre.)
+                Pour chaque photo, une version allégée du même nom doit être dans le dossier vignettes/.
   - "journal" : une entrée = une ligne. Mets les plus récentes en premier.
   - "quiz"    : "reponse" est le numéro de la bonne option (0 = la première).
-  - "appli"   : le pop-up « Télécharger l'app » (visible uniquement sur le site, jamais dans l'app).
 */
 window.CHACOUNETTE = {
-  appli: {
-    // Adresse de téléchargement de l'app (lien App Store ou TestFlight).
-    // Tant qu'elle est vide, le pop-up ne s'affiche pas.
-    lien: "https://github.com/chacounette07/ChacounetteApp",
-    // Secondes avant l'apparition du pop-up
-    delaiSecondes: 6,
-    // Jours avant qu'il reparaisse après « Plus tard »
-    rappelJours: 7
-  },
-
   photos: [
     { file: "IMG_0229.jpeg", caption: "Assise. Elle vous a vue.",
       alt: "Chacounette assise de profil, la tête tournée vers l’objectif, les yeux verts grands ouverts", pos: "50% 22%" },
@@ -41,6 +31,8 @@ window.CHACOUNETTE = {
   ],
 
   journal: [
+    { date: "2026-12-25", titre: "Nouvelle adresse.",
+      texte: "Le site s’installe sur chacounette.fr et change de tête. Chacounette, non." },
     { date: "2026-09-19", titre: "Le journal démarre.",
       texte: "Première entrée. Aucun ronron à signaler." },
     { date: "2026-09-19", titre: "La galerie est en ligne.",
@@ -50,28 +42,28 @@ window.CHACOUNETTE = {
   ],
 
   quiz: [
-    { question: "Quelle est l’espèce de Chacounette ?",
+    { question: "Quelle est l’espèce de Chacounette ?",
       options: ["Chat siamois", "Chat européen", "Maine coon", "Chat persan"], reponse: 1,
       explication: "Chacounette est un chat européen." },
-    { question: "De quelle couleur sont ses yeux ?",
+    { question: "De quelle couleur sont ses yeux ?",
       options: ["Bleus", "Verts", "Marron", "Un de chaque couleur"], reponse: 1,
       explication: "Verts, et très expressifs." },
-    { question: "Comment est sa robe ?",
+    { question: "Comment est sa robe ?",
       options: ["Noire unie", "Blanche", "Tigrée grise", "Rousse"], reponse: 2,
       explication: "Tigrée grise, avec des rayures bien visibles de près." },
-    { question: "Que fait-elle quand on la caresse ?",
+    { question: "Que fait-elle quand on la caresse ?",
       options: ["Elle ronronne à fond", "Elle miaule sans arrêt", "Elle s’enfuit", "Elle ne ronronne pas"], reponse: 3,
       explication: "Pas de ronron, même sous les caresses. Elle garde ça pour elle." },
-    { question: "Où aime-t-elle poser la tête ?",
+    { question: "Où aime-t-elle poser la tête ?",
       options: ["Dans une gamelle", "Sur un genou", "Sur le frigo", "Dans un carton"], reponse: 1,
       explication: "Sur un genou, de préférence." },
-    { question: "Que fait-elle à la fenêtre ?",
+    { question: "Que fait-elle à la fenêtre ?",
       options: ["Elle surveille dehors", "Elle ouvre les volets", "Elle chante", "Elle range"], reponse: 0,
       explication: "Debout sur ses pattes arrière, elle surveille dehors." },
-    { question: "Combien d’heures peut-elle dormir par jour ?",
+    { question: "Combien d’heures peut-elle dormir par jour ?",
       options: ["2 heures", "6 heures", "Jusqu’à 16 heures", "24 heures"], reponse: 2,
       explication: "Jusqu’à 16 heures, d’après la fiche technique." },
-    { question: "Comment la câliner ?",
+    { question: "Comment la câliner ?",
       options: ["La saisir par surprise", "Tendre la main et attendre", "Lui crier bonjour", "Lui courir après"], reponse: 1,
       explication: "Tendez la main et attendez qu’elle décide." }
   ]
