@@ -225,6 +225,12 @@
   }
   function source(p) { return nouvelles[p.file] ? nouvelles[p.file].url : 'vignettes/' + p.file; }
 
+  // Page d'attente affichée : les vignettes ne sont pas en ligne, on les lit dans le dépôt (public)
+  function secours(ev) {
+    var i = ev.target, f = i.src.split('/').pop();
+    if (i.src.indexOf('https://raw.githubusercontent.com/') && i.src.indexOf('blob:')) i.src = 'https://raw.githubusercontent.com/' + depot + '/' + branche + '/' + dossier + 'vignettes/' + f;
+  }
+
   // ---------- Écrans ----------
   function champ(titre, saisie, aide) { return el('label', {}, titre, aide && el('span', { className: 'aide', textContent: aide }), saisie); }
   function noter(texte) { changements.push(texte); edition = null; dire(''); afficher(); }
@@ -236,16 +242,28 @@
         return data.journal.map(function (e, i) { return { e: e, i: i }; })
           .sort(function (a, b) { return a.e.date < b.e.date ? 1 : a.e.date > b.e.date ? -1 : a.i - b.i; });
       },
-      ligne: function (e) { return [el('div', {}, el('span', { className: 'aide', textContent: dateFr(e.date) }), el('h3', { textContent: e.titre }), el('p', { className: 'muted', textContent: e.texte }))]; },
+      ligne: function (e) {
+        var bloc = el('div', {}, el('span', { className: 'aide', textContent: dateFr(e.date) }), el('h3', { textContent: e.titre }), el('p', { className: 'muted', textContent: e.texte }));
+        return e.photo ? [el('img', { onerror: secours, src: source({ file: e.photo }), alt: '', loading: 'lazy' }), bloc] : [bloc];
+      },
       nom: function (e) { return e.titre; },
       form: function (e) {
         var d = el('input', { type: 'date', required: true, value: e ? e.date : aujourdhui() });
         var t = el('input', { required: true, maxLength: 120, value: e ? e.titre : '' });
         var x = el('textarea', { required: true, maxLength: 3000, value: e ? e.texte : '' });
-        return { champs: [champ('Date', d), champ('Titre', t), champ('Texte', x)],
+        // Photo facultative, choisie parmi celles de la galerie
+        var p = el('select', {}, el('option', { value: '', textContent: 'Aucune' })), vue = el('img', { className: 'apercu', alt: 'Aperçu', onerror: secours });
+        data.photos.forEach(function (q) { p.append(el('option', { value: q.file, textContent: q.caption })); });
+        if (e && e.photo && !data.photos.some(function (q) { return q.file === e.photo; })) p.append(el('option', { value: e.photo, textContent: 'Photo actuelle' }));
+        p.value = e && e.photo || '';
+        function montrer() { vue.hidden = !p.value; if (p.value) vue.src = source({ file: p.value }); }
+        p.addEventListener('change', montrer); montrer();
+        return { champs: [champ('Date', d), champ('Titre', t), champ('Texte', x), champ('Photo', p, 'Facultative. Pour en utiliser une nouvelle, ajoute-la d’abord dans l’onglet Photos.'), vue],
           lire: function () {
             if (!t.value.trim() || !x.value.trim()) throw new Error('Le titre et le texte sont obligatoires.');
-            return { date: d.value, titre: t.value.trim(), texte: x.value.trim() };
+            var n = { date: d.value, titre: t.value.trim(), texte: x.value.trim() };
+            if (p.value) n.photo = p.value;
+            return n;
           } };
       }
     },
@@ -253,13 +271,13 @@
       titre: 'Photos', ajout: 'Ajouter une photo',
       aide: 'Ces photos servent à la galerie et à la photo du jour. Une photo retirée disparaît du site, mais son fichier reste dans le dépôt GitHub.',
       liste: function () { return data.photos.map(function (e, i) { return { e: e, i: i }; }); },
-      ligne: function (p) { return [el('img', { src: source(p), alt: '', loading: 'lazy' }), el('div', {}, el('h3', { textContent: p.caption }), el('p', { className: 'aide', textContent: p.alt || '' }))]; },
+      ligne: function (p) { return [el('img', { onerror: secours, src: source(p), alt: '', loading: 'lazy' }), el('div', {}, el('h3', { textContent: p.caption }), el('p', { className: 'aide', textContent: p.alt || '' }))]; },
       nom: function (p) { return p.caption; },
       form: function (p) {
         var prete = null, attente = null;
         var pos = /^\d+% (\d+)%$/.exec(p && p.pos || '');
         var x = p && p.pos ? p.pos.split(' ')[0] : '50%';
-        var vue = el('img', { className: 'apercu', alt: 'Aperçu', hidden: !p });
+        var vue = el('img', { className: 'apercu', alt: 'Aperçu', hidden: !p, onerror: secours });
         if (p) vue.src = source(p);
         var f = el('input', { type: 'file', accept: 'image/*' });
         var c = el('input', { required: true, maxLength: 120, value: p ? p.caption : '' });

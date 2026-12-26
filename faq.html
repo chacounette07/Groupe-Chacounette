@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Questions | Chacounette</title>
-<meta name="description" content="Les questions fréquentes sur Chacounette.">
+<meta name="description" content="Pourquoi Chacounette ne ronronne pas, combien de temps elle dort, qui a cassé le pot. Toutes les réponses, ou presque.">
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
 <link rel="canonical" href="https://chacounette.fr/faq.html">
@@ -12,317 +12,95 @@
 <meta property="og:site_name" content="Chacounette">
 <meta property="og:locale" content="fr_FR">
 <meta property="og:title" content="Questions | Chacounette">
-<meta property="og:description" content="Les questions fréquentes sur Chacounette.">
+<meta property="og:description" content="Pourquoi Chacounette ne ronronne pas, combien de temps elle dort, qui a cassé le pot. Toutes les réponses, ou presque.">
 <meta property="og:url" content="https://chacounette.fr/faq.html">
 <meta property="og:image" content="https://chacounette.fr/partage.jpeg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="favicon.png">
 <link rel="apple-touch-icon" href="icone.png">
-<style>
-:root{--bg:#fff;--soft:#f4f4f2;--text:#1c1d1a;--muted:#686a63;--line:#dcddd7;--accent:#48682a;--on-accent:#fff;--nav:rgba(255,255,255,.82);--ok:#2c7a3b;--ko:#b3261e;color-scheme:light dark}
-@media(prefers-color-scheme:dark){:root{--bg:#000;--soft:#161714;--text:#f3f4ef;--muted:#a3a69c;--line:#33352f;--accent:#aecb84;--on-accent:#14200a;--nav:rgba(0,0,0,.78);--ok:#7fd08d;--ko:#ff8a80}}
-@view-transition{navigation:auto}
-*{box-sizing:border-box;margin:0;padding:0}
-[hidden]{display:none!important}
-html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:calc(64px + env(safe-area-inset-top))}
-body{background:var(--bg);color:var(--text);font:400 19px/1.45 -apple-system,BlinkMacSystemFont,"SF Pro Display","Helvetica Neue",Helvetica,Arial,sans-serif;letter-spacing:-.012em;-webkit-font-smoothing:antialiased}
-img{display:block;max-width:100%}
-a{color:var(--accent);text-underline-offset:.2em;text-decoration-thickness:1px}
-a:hover{text-decoration-thickness:2px}
-button{font:inherit;letter-spacing:inherit;color:inherit;cursor:pointer}
-:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:6px}
-h1,h2,h3{font-weight:600;text-wrap:balance}
-h1{font-size:clamp(50px,11.5vw,148px);line-height:.98;letter-spacing:-.052em}
-h2{font-size:clamp(36px,5.6vw,72px);line-height:1.02;letter-spacing:-.042em}
-h3{font-size:clamp(24px,2.6vw,32px);line-height:1.12;letter-spacing:-.03em}
-.lead{font-size:clamp(21px,2.4vw,28px);line-height:1.28;letter-spacing:-.02em;color:var(--muted);text-wrap:balance}
-.muted{color:var(--muted)}
-.small{font-size:15px;color:var(--muted)}
-.wrap{width:min(1120px,100% - 44px);margin-inline:auto}
-.band{padding-block:clamp(84px,12vw,168px)}
-.soft{background:var(--soft)}
-.btn{display:inline-block;border:0;background:var(--accent);color:var(--on-accent);border-radius:99px;padding:12px 24px;font-size:18px;text-decoration:none}
-.btn:hover{filter:brightness(1.1)}
-.btn:active{transform:scale(.97)}
-.btn.line{background:none;color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
-.row{display:flex;flex-wrap:wrap;align-items:center;gap:14px 24px}
-
-/* Barre et menu */
-.nav{position:sticky;top:0;z-index:10;padding-top:env(safe-area-inset-top);background:var(--nav);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);border-bottom:1px solid var(--line)}
-.nav .wrap{height:50px;display:flex;align-items:center;justify-content:space-between}
-.brand{font-size:19px;font-weight:600;letter-spacing:-.03em;color:var(--text);text-decoration:none}
-.links{display:flex;gap:28px}
-.links a{font-size:14px;letter-spacing:-.005em;color:var(--muted);text-decoration:none}
-.links a:hover,.links a[aria-current]{color:var(--text)}
-.links a[aria-current]{font-weight:600}
-.menu-btn{display:none;width:44px;height:44px;margin-right:-12px;border:0;background:none;place-items:center}
-.menu-btn span{position:relative;display:block;width:20px;height:13px}
-.menu-btn i{position:absolute;left:0;width:100%;height:1.5px;border-radius:2px;background:currentColor;transition:transform .3s,top .3s,opacity .2s}
-.menu-btn i:nth-child(1){top:0}.menu-btn i:nth-child(2){top:5.75px}.menu-btn i:nth-child(3){top:11.5px}
-[aria-expanded=true] i:nth-child(1){top:5.75px;transform:rotate(45deg)}
-[aria-expanded=true] i:nth-child(2){opacity:0}
-[aria-expanded=true] i:nth-child(3){top:5.75px;transform:rotate(-45deg)}
-.menu-panel{position:fixed;inset:calc(51px + env(safe-area-inset-top)) 0 0;z-index:9;overflow:auto;background:var(--bg);padding:22px 22px calc(40px + env(safe-area-inset-bottom));visibility:hidden;opacity:0;transition:opacity .25s,visibility .25s}
-.menu-panel.open{visibility:visible;opacity:1}
-.menu-panel a{display:block;padding:10px 0;font-size:32px;line-height:1.15;font-weight:600;letter-spacing:-.035em;color:var(--text);text-decoration:none}
-.menu-panel a[aria-current]{color:var(--muted)}
-@media(max-width:800px){.links{display:none}.menu-btn{display:grid}}
-@media(min-width:801px){.menu-panel{display:none}}
-
-/* Ouverture : la photo se caresse */
-.hero{text-align:center;padding-top:clamp(40px,5vw,64px)}
-@media(max-width:700px){.hero h1{font-size:15.4vw}}
-.hero .lead{margin:12px auto 0;max-width:22em;padding-inline:22px}
-.pet{position:relative;margin-top:clamp(28px,3.4vw,44px);height:min(74svh,60vw);min-height:440px;overflow:hidden;background:#2a2822;touch-action:pan-y;cursor:grab;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
-.pet:active{cursor:grabbing}
-.pet img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 46%;-webkit-user-drag:none;pointer-events:none}
-.pet .closed{opacity:0;transition:opacity 1.1s ease}
-.pet.asleep .closed{opacity:1}
-.pet::after{content:"";position:absolute;inset:auto 0 0;height:46%;background:linear-gradient(transparent,rgba(12,12,8,.72));pointer-events:none}
-.pet-ui{position:absolute;z-index:1;inset:auto 0 0;padding:0 22px 30px;color:#fff;display:grid;justify-items:center;gap:14px;pointer-events:none}
-.pet-ui button{pointer-events:auto;background:#fff;color:#1c1d1a}
-.pet-say{font-size:clamp(24px,3vw,36px);font-weight:600;line-height:1.1;letter-spacing:-.03em;min-height:1.1em}
-.pet-count{font-size:16px;font-variant-numeric:tabular-nums}
-@media(max-width:700px){.pet{height:min(70svh,128vw)}.pet img{object-position:58% 40%}}
-
-/* Phrase */
-.say{max-width:17em;font-size:clamp(34px,5.6vw,76px);line-height:1.04;font-weight:600;letter-spacing:-.044em;text-wrap:balance}
-
-/* Scène pleine largeur */
-.scene{position:relative;display:grid;align-items:end;min-height:min(92svh,64vw);background:#161d2b;color:#fff;overflow:hidden}
-.scene>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:60% 40%}
-.scene::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 45%,rgba(8,12,22,.78))}
-.scene .wrap{position:relative;z-index:1;padding-bottom:clamp(36px,6vw,80px)}
-.scene p{margin-top:14px;max-width:26em;font-size:clamp(19px,2vw,24px);line-height:1.35}
-@media(max-width:700px){.scene{min-height:150vw}.scene>img{object-position:62% 50%}}
-
-/* Texte et photo côte à côte */
-.duo{display:grid;grid-template-columns:5fr 6fr;gap:clamp(32px,7vw,104px);align-items:center}
-.duo+.duo{margin-top:clamp(84px,12vw,168px)}
-.duo.flip>:first-child{order:2}
-.duo.flip{grid-template-columns:6fr 5fr}
-.duo p{margin-top:18px;max-width:30em;color:var(--muted);font-size:clamp(19px,1.8vw,22px)}
-.duo ul{margin-top:18px;padding-left:1.1em;color:var(--muted);font-size:clamp(19px,1.8vw,22px)}
-.duo li{padding-block:5px}
-.duo img{width:100%;height:auto;border-radius:6px}
-@media(max-width:800px){.duo,.duo.flip{grid-template-columns:1fr}.duo.flip>:first-child{order:0}.duo>figure{order:2}}
-
-/* En ce moment */
-.now{display:grid;grid-template-columns:7fr 5fr;align-items:stretch}
-.now figure{min-height:clamp(340px,46vw,640px);position:relative}
-.now img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.now-txt{padding:clamp(40px,6vw,96px) clamp(22px,5vw,80px);display:flex;flex-direction:column;justify-content:center;gap:16px}
-.clock{font-size:clamp(21px,2.4vw,28px);letter-spacing:-.02em;color:var(--muted);font-variant-numeric:tabular-nums}
-@media(max-width:800px){.now{grid-template-columns:1fr}.now figure{min-height:88vw}}
-
-/* Fiche et comparaison */
-.spec-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:22px;margin-bottom:36px}
-table{width:100%;border-collapse:collapse;text-align:left}
-th,td{padding:18px 20px 18px 0;border-top:1px solid var(--line);vertical-align:top;font-weight:400}
-tbody tr:last-child>*{border-bottom:1px solid var(--line)}
-tbody th{width:24%;color:var(--muted);font-size:17px}
-thead th{border:0;font-weight:600;padding-top:0}
-td{font-size:clamp(19px,1.9vw,23px);line-height:1.3;letter-spacing:-.02em}
-table:not(.cmp) .other,table:not(.cmp) thead{display:none}
-.cmp .other{color:var(--muted);width:36%}
-@media(max-width:640px){tbody th{width:34%;font-size:15px}th,td{padding-right:12px}.cmp tbody{display:block}.cmp thead{display:none}.cmp tr{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--line);padding-block:14px}.cmp tr>*{border:0!important;padding:0 12px 0 0;width:auto!important}.cmp tbody th{grid-column:1/-1;padding-bottom:4px}.cmp td{font-size:17px}.cmp td::before{display:block;font-size:13px;color:var(--muted);letter-spacing:0;content:"Chacounette"}.cmp td.other::before{content:"Chat ordinaire"}}
-
-/* Photo du jour et nouvelle */
-.today{display:grid;grid-template-columns:7fr 4fr;gap:clamp(36px,6vw,88px);align-items:end}
-.today h2{margin-bottom:28px;font-size:clamp(32px,4vw,52px)}
-.potd{aspect-ratio:4/3;overflow:hidden;border-radius:6px;background:var(--line)}
-.potd img{width:100%;height:100%;object-fit:cover}
-.today .row{margin-top:18px;justify-content:space-between}
-.news p{margin-top:10px}.news a{display:inline-block;margin-top:18px}
-@media(max-width:800px){.today{grid-template-columns:1fr;gap:72px}}
-.closing{text-align:center}.closing .lead{margin-top:16px}
-
-/* Rappel (dans l’app seulement) */
-.app-card{max-width:460px;margin:48px auto 0;padding:24px;text-align:left;background:var(--soft);border-radius:18px}
-.app-card .row{margin-top:16px;justify-content:space-between;font-size:17px}
-.app-card label{display:flex;align-items:center;gap:10px}
-.app-card input{font:inherit;color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:6px 10px}
-.switch{position:relative;width:51px;height:31px;border:0;border-radius:31px;background:var(--line);transition:background .2s}
-.switch::after{content:"";position:absolute;top:2px;left:2px;width:27px;height:27px;border-radius:50%;background:#fff;transition:transform .2s}
-.switch[aria-checked=true]{background:#34c759}.switch[aria-checked=true]::after{transform:translateX(20px)}
-
-/* Têtes de page */
-.head{padding-block:clamp(56px,8vw,112px) clamp(44px,6vw,80px)}
-.head h1{font-size:clamp(50px,9vw,116px)}
-.head .lead{margin-top:16px;max-width:26em}
-.end{padding-bottom:clamp(84px,12vw,168px)}
-
-/* Galerie */
-.gallery{columns:3;column-gap:12px;width:min(1500px,100% - 24px);margin-inline:auto}
-@media(max-width:900px){.gallery{columns:2}}
-@media(max-width:520px){.gallery{columns:1}}
-.shot{display:block;width:100%;margin-bottom:12px;padding:0;border:0;background:var(--soft);cursor:zoom-in;break-inside:avoid;overflow:hidden}
-.shot img{width:100%;height:auto}
-.shot:last-child img{aspect-ratio:1;object-fit:cover;object-position:50% 55%}
-.lightbox{border:0;width:100%;height:100%;max-width:none;max-height:none;background:#000;color:#fff}
-.lb-stage{position:absolute;inset:0;overflow:hidden;touch-action:none;display:flex;align-items:center;justify-content:center;padding:calc(68px + env(safe-area-inset-top)) 76px calc(92px + env(safe-area-inset-bottom));-webkit-user-select:none;user-select:none}
-.lb-stage img{max-width:100%;max-height:100%;object-fit:contain;-webkit-user-drag:none;-webkit-touch-callout:none;will-change:transform}
-.lb-stage img.anim{transition:transform .28s ease}
-.lb-btn,.lb-cap{position:absolute;z-index:2;border:0;background:rgba(20,20,18,.62);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);color:#fff}
-.lb-btn{width:46px;height:46px;border-radius:50%;font-size:26px;line-height:1;display:grid;place-items:center}
-.lb-btn svg{width:20px;height:20px}
-.lb-close{top:calc(14px + env(safe-area-inset-top));right:16px}
-.lb-share{top:calc(14px + env(safe-area-inset-top));left:16px}
-.lb-prev,.lb-next{top:calc(50% - 23px)}.lb-prev{left:16px}.lb-next{right:16px}
-.lb-cap{left:0;right:0;bottom:calc(26px + env(safe-area-inset-bottom));width:fit-content;max-width:calc(100% - 32px);margin:auto;padding:7px 18px;border-radius:99px;text-align:center;font-size:17px;pointer-events:none}
-@media(max-width:700px){.lb-stage{padding-inline:0;padding-bottom:calc(140px + env(safe-area-inset-bottom))}.lb-cap{bottom:calc(84px + env(safe-area-inset-bottom))}.lb-prev,.lb-next{top:auto;bottom:calc(22px + env(safe-area-inset-bottom))}.lb-prev{left:calc(50% - 58px)}.lb-next{right:calc(50% - 58px)}}
-
-/* Journal */
-.entry{display:grid;grid-template-columns:3fr 8fr;gap:8px 32px;padding-block:34px;border-top:1px solid var(--line)}
-.entry p{max-width:34em;margin-top:8px;color:var(--muted)}
-.entry time{color:var(--muted);padding-top:5px}
-@media(max-width:700px){.entry{grid-template-columns:1fr}}
-
-/* Quiz */
-.quiz{max-width:760px}
-.bar{height:3px;background:var(--line);margin-bottom:28px}.bar i{display:block;height:100%;background:var(--accent);transition:width .35s}
-.quiz h2{font-size:clamp(32px,5vw,54px);margin-top:8px}
-.opts{display:grid;gap:10px;margin-block:30px 22px}
-.opt{text-align:left;padding:17px 20px;background:var(--soft);border:2px solid transparent;border-radius:12px;font-size:20px}
-.opt:hover:not(:disabled){border-color:var(--accent)}
-.opt:disabled{cursor:default;color:var(--muted)}
-.opt.good{border-color:var(--ok);color:var(--text)}.opt.bad{border-color:var(--ko);color:var(--text)}
-.fb{min-height:3em}.score{font-size:clamp(90px,20vw,200px);font-weight:600;line-height:.95;letter-spacing:-.06em}
-
-/* Questions */
-.faq{max-width:820px}
+<link rel="manifest" href="site.webmanifest">
+<link rel="stylesheet" href="site.css?v=9">
+<style>@media(prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}
+.faq{max-width:860px}
+.faq h2{font-size:clamp(30px,4vw,50px);margin:clamp(48px,7vw,88px) 0 18px}
 .faq details{border-top:1px solid var(--line)}.faq details:last-child{border-bottom:1px solid var(--line)}
 .faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:20px;padding-block:24px;font-size:clamp(21px,2.4vw,27px);line-height:1.2;font-weight:600;letter-spacing:-.028em}
 .faq summary::-webkit-details-marker{display:none}
 .faq summary::after{content:"";flex:none;width:10px;height:10px;margin:6px 5px 0;border:solid var(--muted);border-width:0 2px 2px 0;transform:rotate(45deg);transition:transform .25s}
 .faq [open] summary::after{transform:translateY(5px) rotate(-135deg)}
 .faq details p{padding-bottom:26px;max-width:36em;color:var(--muted)}
-
-footer{border-top:1px solid var(--line);padding:26px 0 calc(26px + env(safe-area-inset-bottom));font-size:14px;color:var(--muted)}
-footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
-@media(prefers-reduced-motion:reduce){*,::before,::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}@view-transition{navigation:none}}
-</style>
+.cherche{max-width:860px;position:relative}.cherche .champ{border-radius:99px;padding-inline:26px}</style>
 </head>
 <body>
 <header class="nav">
   <div class="wrap">
     <a class="brand" href="index.html">Chacounette</a>
-    <nav class="links" aria-label="Navigation principale">
-      <a href="histoire.html">Son histoire</a>
-      <a href="mode-emploi.html">Mode d’emploi</a>
-      <a href="journal.html">Journal</a>
-      <a href="galerie.html">Galerie</a>
-      <a href="quiz.html">Quiz</a>
-      <a href="faq.html" aria-current="page">Questions</a>
-    </nav>
     <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu" aria-label="Ouvrir le menu"><span aria-hidden="true"><i></i><i></i><i></i></span></button>
+    <nav class="menu" id="menu" aria-label="Navigation principale">
+      <div class="groupe"><button type="button" aria-expanded="false" aria-controls="volet0">La connaître</button><div class="panneau" id="volet0"><div class="wrap"><ul><li><a href="histoire.html">Son histoire<span>Ce qu’on sait d’elle, et ses ancêtres.</span></a></li><li><a href="journee.html">Sa journée<span>24 heures, dont 16 de sieste.</span></a></li><li><a href="de-pres.html">De près<span>Oreilles, moustaches, truffe.</span></a></li><li><a href="galerie.html">Galerie<span>Toutes ses photos.</span></a></li><li><a href="index.html#fiche">Fiche technique<span>Et la comparaison qui fâche.</span></a></li></ul><img src="vignettes/IMG_0229.jpeg" alt="" loading="lazy" decoding="async" width="250" height="188"></div></div></div>
+      <div class="groupe ici"><button type="button" aria-expanded="false" aria-controls="volet1">La comprendre</button><div class="panneau" id="volet1"><div class="wrap"><ul><li><a href="mode-emploi.html">Mode d’emploi<span>Où la caresser. Où s’abstenir.</span></a></li><li><a href="langage.html">Son langage<span>Le traducteur de chat.</span></a></li><li><a href="demandez-lui.html">Demandez-lui<span>Elle répond. À sa manière.</span></a></li><li><a href="faq.html" aria-current="page">Questions<span>Tout, ou presque.</span></a></li></ul><img src="vignettes/IMG_0109.jpeg" alt="" loading="lazy" decoding="async" width="250" height="188"></div></div></div>
+      <div class="groupe"><button type="button" aria-expanded="false" aria-controls="volet2">Jouer</button><div class="panneau" id="volet2"><div class="wrap"><ul><li><a href="jeux.html">Tous les jeux<span>Et vos records.</span></a></li><li><a href="quiz.html">Quiz<span>La connaissez-vous vraiment ?</span></a></li><li><a href="memoire.html">Mémoire<span>Retrouvez les paires.</span></a></li><li><a href="puzzle.html">Puzzle<span>Remettez-la en ordre.</span></a></li><li><a href="ficelle.html">La ficelle<span>Elle est plus rapide que vous.</span></a></li><li><a href="chut.html">Chut !<span>Bougez. Sans la réveiller.</span></a></li></ul><img src="vignettes/IMG_0421.jpeg" alt="" loading="lazy" decoding="async" width="250" height="188"></div></div></div>
+      <div class="groupe"><button type="button" aria-expanded="false" aria-controls="volet3">Emporter</button><div class="panneau" id="volet3"><div class="wrap"><ul><li><a href="fonds.html">Fonds d’écran<span>Pour téléphone, tablette et ordinateur.</span></a></li><li><a href="permis.html">Permis de caresser<span>L’examen est bref.</span></a></li><li><a href="album.html">Ronron, l’album<span>Douze titres. Aucun son.</span></a></li><li><a href="dossier.html">Votre dossier<span>Elle prend des notes.</span></a></li></ul><img src="vignettes/IMG_0410.jpeg" alt="" loading="lazy" decoding="async" width="250" height="188"></div></div></div>
+      <a href="journal.html">Journal</a>
+    </nav>
   </div>
 </header>
-<nav class="menu-panel" id="menu" aria-label="Menu">
-      <a href="index.html">Accueil</a>
-      <a href="histoire.html">Son histoire</a>
-      <a href="mode-emploi.html">Mode d’emploi</a>
-      <a href="journal.html">Journal</a>
-      <a href="galerie.html">Galerie</a>
-      <a href="quiz.html">Quiz</a>
-      <a href="faq.html" aria-current="page">Questions</a>
-      <a href="index.html#fiche">Fiche technique</a>
-</nav>
 <main>
-<header class="head wrap"><h1>Questions</h1><p class="lead">Tout ce que vous vouliez savoir, ou presque.</p></header><div class="wrap end"><div class="faq"><details><summary>Pourquoi ne ronronne-t-elle pas ?</summary><p>Chaque chat a sa façon de montrer qu’il est bien. Chacounette a choisi le silence.</p></details>
+<header class="head wrap" style="padding-bottom:clamp(22px,3vw,36px)"><h1>Questions</h1><p class="lead">Tout ce que vous vouliez savoir, ou presque.</p></header>
+<div class="wrap end">
+<form class="cherche" id="cherche" role="search"><label class="vh" for="mot">Chercher une question</label><input class="champ" id="mot" type="search" placeholder="Chercher : sieste, permis" autocomplete="off" enterkeyhint="search"></form>
+<div class="faq" id="faq">
+<section><h2>Elle</h2>
+<details><summary>Pourquoi ne ronronne-⁠t-⁠elle pas ?</summary><p>Chaque chat a sa façon de montrer qu’il est bien. Chacounette a choisi le silence. Elle en a même fait <a href="album.html">un album</a>.</p></details>
+<details><summary>De quelle race est-⁠elle ?</summary><p>C’est un chat européen, à la robe tigrée grise et aux yeux verts. Ses ancêtres sont racontés dans <a href="histoire.html">son histoire</a>.</p></details>
+<details><summary>Combien de temps dort-⁠elle ?</summary><p>Jusqu’à 16 heures par jour, d’après sa <a href="index.html#fiche">fiche technique</a>. Le détail est dans <a href="journee.html">sa journée</a>. Le reste du temps, elle observe.</p></details>
+<details><summary>Que mange-⁠t-⁠elle ?</summary><p>Des croquettes, de la pâtée et ce qui se trouve dans votre assiette. Ses préférences vont dans l’ordre inverse.</p></details>
+<details><summary>Que fait-⁠elle à la fenêtre ?</summary><p>Elle surveille dehors, debout sur ses pattes arrière. Personne ne le lui a demandé.</p></details>
+<details><summary>Avec quoi joue-⁠t-⁠elle ?</summary><p>Une souris en peluche et des bouts de ficelle. Vous pouvez tenter votre chance avec <a href="ficelle.html">la ficelle</a>.</p></details>
+<details><summary>Quel âge a-⁠t-⁠elle ?</summary><p>Cela ne se demande pas. Elle n’a jamais demandé le vôtre.</p></details>
+<details><summary>Comprend-⁠elle ce qu’on lui dit ?</summary><p>Oui. C’est bien ce qui rend son silence vexant.</p></details>
+<details><summary>Qui a cassé le pot de fleurs ?</summary><p>Il était déjà comme ça. L’heure exacte figure dans <a href="journee.html">sa journée</a>, entre 3 h et 4 h du matin, mais cela ne prouve rien.</p></details></section>
+<section><h2>Vous</h2>
 <details><summary>Puis-je la prendre dans mes bras ?</summary><p>Tendez la main et attendez. Elle décidera.</p></details>
-<details><summary>De quelle race est-elle ?</summary><p>C’est un chat européen, à la robe tigrée grise et aux yeux verts.</p></details>
-<details><summary>Combien de temps dort-elle ?</summary><p>Jusqu’à 16 heures par jour, d’après sa <a href="index.html#fiche">fiche technique</a>. Le reste du temps, elle observe.</p></details>
-<details><summary>Que fait-elle à la fenêtre ?</summary><p>Elle surveille dehors, debout sur ses pattes arrière.</p></details>
+<details><summary>Faut-⁠il un permis pour la caresser ?</summary><p>Oui. <a href="permis.html">L’examen</a> dure deux minutes. Elle peut le retirer en une seconde.</p></details>
+<details><summary>Elle dort sur mon genou, que faire ?</summary><p>Rien. Surtout, rien. S’il vous manque quelque chose, <a href="chut.html">entraînez-⁠vous ici</a> d’abord.</p></details>
+<details><summary>Comment savoir si elle est fâchée ?</summary><p>Regardez ses oreilles, puis sa queue. <a href="langage.html">Le traducteur</a> s’occupe du reste.</p></details>
+<details><summary>Où faut-⁠il la caresser ?</summary><p>Les joues, le menton, le front. Le ventre est un piège. <a href="mode-emploi.html">La carte complète</a> est dans le mode d’emploi.</p></details>
+<details><summary>Peut-⁠on l’adopter ?</summary><p>Non. C’est elle qui choisit, et elle a déjà quelqu’un.</p></details>
+<details><summary>Comment la contacter ?</summary><p>Ouvrez un sachet de pâtée. Elle arrive. Pour le reste, <a href="demandez-lui.html">posez-lui la question</a>.</p></details></section>
+<section><h2>Le site</h2>
+<details><summary>Ce site est-⁠il officiel ?</summary><p>Oui. Approuvé par Chacounette, sous réserve de sieste.</p></details>
 <details><summary>Où voir plus de photos ?</summary><p>Dans <a href="galerie.html">la galerie</a>. Et l’accueil affiche une <a href="index.html#photo-du-jour">photo du jour</a>, différente chaque matin.</p></details>
-<details><summary>Ce site est-il officiel ?</summary><p>Oui. Approuvé par Chacounette, sous réserve de sieste.</p></details></div></div>
+<details><summary>D’où viennent les poils sur mon écran ?</summary><p>De vos caresses. Ils sont inclus, partout. Quand il y en a trop, un rouleau vous est proposé.</p></details>
+<details><summary>Que sait ce site sur moi ?</summary><p>Rien. Vos records, votre permis et <a href="dossier.html">votre dossier</a> restent sur votre appareil. Il n’y a ni publicité ni traceur, et un bouton permet de tout effacer.</p></details>
+<details><summary>Peut-⁠on la mettre en fond d’écran ?</summary><p>Oui, sur <a href="fonds.html">téléphone, tablette et ordinateur</a>. Elle vous regardera travailler.</p></details>
+<details><summary>Comment garder le site sur mon téléphone ?</summary><p>Dans Safari, touchez Partager, puis « Sur l’écran d’accueil ». Elle prendra la place d’une application. La plus confortable.</p></details></section>
+<p class="lead" id="rien" role="status" style="margin-top:44px" hidden>Aucune question de ce genre. <a id="lui" href="demandez-lui.html">Posez-la-lui directement</a>.</p>
+</div></div>
 </main>
-<footer><div class="wrap"><span>© 2026 Chacounette. Tous droits réservés, surtout sur le canapé.</span><a href="index.html#fiche">Fiche technique</a></div></footer>
+<nav class="suite" aria-label="Page suivante"><div class="wrap"><a href="jeux.html"><span><span>Ensuite</span><strong>Tous les jeux</strong></span></a></div></nav>
+<div class="pied-chat"><output aria-live="polite"></output><button type="button" aria-label="Chacounette dort ici. Appuyer pour la déranger."><svg viewBox="0 0 500 226" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><g class="corps"><path d="M96 214C92 150 140 74 236 62c104-12 204 34 232 104 8 20 8 36 2 48Z" fill="#93887a"/><path d="M96 214c0-20 8-38 20-48 90 40 250 44 356 20 2 10 1 20-2 28Z" fill="#7b7165" opacity=".45"/><path d="M250 62Q229.0 99.5 246 140Q247.0 100.5 250 62Z" fill="#51483f"/><path d="M288 62Q276.0 104.9 296 150Q296.0 103.1 288 62Z" fill="#51483f"/><path d="M328 70Q322.2 113.8 344 158Q341.8 110.2 328 70Z" fill="#51483f"/><path d="M366 84Q367.3 126.4 388 164Q384.7 121.6 366 84Z" fill="#51483f"/><path d="M402 104Q408.4 140.5 424 170Q423.6 135.5 402 104Z" fill="#51483f"/><path d="M434 130Q442.3 157.8 450 180Q453.7 154.2 434 130Z" fill="#51483f"/><path d="M214 66Q193.1 90.7 204 118Q206.9 93.3 214 66Z" fill="#51483f"/></g><path class="queue" d="M466 176c22 18 12 44-22 46-64 4-150 4-214-4-16-2-16-22 2-22 66 0 128 2 186-4 20-2 30-20 48-16Z" fill="#7b7165"/><path d="M250 197c-14-1-22 3-22 11 0 7 8 11 20 12 5-7 6-16 2-23Z" fill="#51483f"/><path d="M296 198Q286.0 209.0 296 221Q298.0 209.0 296 198Z" fill="#51483f"/><path d="M340 198Q331.0 209.2 341 222Q343.0 208.8 340 198Z" fill="#51483f"/><path d="M384 195Q376.0 208.7 387 221Q388.0 207.3 384 195Z" fill="#51483f"/><path d="M426 189Q420.2 205.5 434 219Q431.8 202.5 426 189Z" fill="#51483f"/><g class="tete-dort"><g class="oreille-dort-g"><path d="M58 96c-8-26-8-46 0-58 3-5 8-5 12-1 18 14 32 28 42 44Z" fill="#93887a"/><path d="M66 82c-4-14-4-26 0-34 10 8 20 18 28 28Z" fill="#c99c88"/></g><g class="oreille-dort-d"><path d="M148 74c8-22 20-38 32-44 5-2 9 1 10 6 4 20 2 42-6 64Z" fill="#93887a"/><path d="M160 74c6-12 12-22 20-28 2 12 0 26-4 40Z" fill="#c99c88"/></g><path d="M120 66c44 0 82 30 84 76 2 42-34 72-84 74-52 2-90-28-90-70 0-46 42-80 90-80Z" fill="#93887a"/><path d="M112 152c-26-4-52 8-54 30-2 20 22 32 48 33 10 0 16-2 21-6 5 4 13 5 22 4 24-3 42-17 38-36-5-20-30-28-52-24-9 1-14 1-23-1Z" fill="#e6dcc9"/><path d="M118 68Q112.0 88.1 119 112Q122.0 87.9 118 68Z" fill="#51483f"/><path d="M98 70Q93.1 93.0 107 114Q102.9 91.0 98 70Z" fill="#51483f"/><path d="M138 70Q134.1 91.2 131 114Q143.9 92.8 138 70Z" fill="#51483f"/><path d="M76 78Q72.2 97.1 86 112Q79.8 94.9 76 78Z" fill="#51483f"/><path d="M160 78Q157.1 95.1 152 112Q164.9 96.9 160 78Z" fill="#51483f"/><path d="M44 120Q51.6 128.0 62 122Q52.4 120.0 44 120Z" fill="#51483f"/><path d="M36 142Q45.8 150.0 56 143Q46.2 142.0 36 142Z" fill="#51483f"/><path d="M196 118Q185.2 120.1 176 122Q186.8 127.9 196 118Z" fill="#51483f"/><path d="M203 140Q191.4 142.0 182 143Q192.6 150.0 203 140Z" fill="#51483f"/><g class="yeux-clos" fill="none" stroke="#2f2822" stroke-width="5" stroke-linecap="round"><path d="M66 137c9 10 25 11 35 2"/><path d="M137 139c10 9 26 8 35-2"/></g><g class="yeux-ouverts" opacity="0"><ellipse cx="84" cy="135" rx="23" ry="17" fill="#2f2822"/><ellipse cx="84" cy="136" rx="18" ry="13" fill="#a8b877"/><ellipse cx="85" cy="136" rx="5" ry="12" fill="#17130f"/><circle cx="90" cy="130" r="3" fill="#fff"/><ellipse cx="155" cy="135" rx="23" ry="17" fill="#2f2822"/><ellipse cx="155" cy="136" rx="18" ry="13" fill="#a8b877"/><ellipse cx="154" cy="136" rx="5" ry="12" fill="#17130f"/><circle cx="160" cy="130" r="3" fill="#fff"/></g><path d="M119 172c-7 0-15-6-16-11-1-5 5-7 16-7s17 2 16 7c-1 5-9 11-16 11Z" fill="#b9745c"/><path d="M119 172v7m0 0c-4 8-14 9-20 3m20-3c4 8 14 9 20 3" fill="none" stroke="#2f2822" stroke-width="3.4" stroke-linecap="round"/><g fill="none" stroke="#b3a894" stroke-width="2.2" stroke-linecap="round"><path d="M78 172C50 168 28 168 6 174"/><path d="M78 180c-24 0-44 6-62 16"/><path d="M162 172c28-5 50-5 70 0"/><path d="M162 180c24-1 42 3 58 10"/></g></g><path d="M150 222c-14 0-26-6-24-16 2-11 20-14 38-12 18 1 32 8 31 18-1 9-20 10-45 10Z" fill="#c8bba4"/><path d="M146 210v9m14-9v9" stroke="#7b7165" stroke-width="3" stroke-linecap="round"/></svg></button></div>
+<footer><div class="wrap">
+  <div class="colonnes"><div><h2>La connaître</h2><ul><li><a href="histoire.html">Son histoire</a></li><li><a href="journee.html">Sa journée</a></li><li><a href="de-pres.html">De près</a></li><li><a href="galerie.html">Galerie</a></li><li><a href="index.html#fiche">Fiche technique</a></li></ul></div><div><h2>La comprendre</h2><ul><li><a href="mode-emploi.html">Mode d’emploi</a></li><li><a href="langage.html">Son langage</a></li><li><a href="demandez-lui.html">Demandez-lui</a></li><li><a href="faq.html" aria-current="page">Questions</a></li></ul></div><div><h2>Jouer</h2><ul><li><a href="jeux.html">Tous les jeux</a></li><li><a href="quiz.html">Quiz</a></li><li><a href="memoire.html">Mémoire</a></li><li><a href="puzzle.html">Puzzle</a></li><li><a href="ficelle.html">La ficelle</a></li><li><a href="chut.html">Chut !</a></li></ul></div><div><h2>Emporter</h2><ul><li><a href="fonds.html">Fonds d’écran</a></li><li><a href="permis.html">Permis de caresser</a></li><li><a href="album.html">Ronron, l’album</a></li><li><a href="dossier.html">Votre dossier</a></li></ul></div></div>
+  <p class="bas">© 2026 Chacounette. Tous droits réservés, surtout sur le canapé.</p>
+</div></footer>
 <script src="donnees.js"></script>
+<script src="site.js?v=9"></script>
 <script>
-/* Menu plein écran (petits écrans) */
-(function(){var b=document.querySelector('.menu-btn'),p=document.getElementById('menu');
-function set(o){b.setAttribute('aria-expanded',o);b.setAttribute('aria-label',o?'Fermer le menu':'Ouvrir le menu');p.classList.toggle('open',o);document.documentElement.style.overflow=o?'hidden':''}
-b.addEventListener('click',function(){set(!p.classList.contains('open'))});
-p.addEventListener('click',function(e){if(e.target.closest('a'))set(false)});
-document.addEventListener('keydown',function(e){if(e.key==='Escape'&&p.classList.contains('open')){set(false);b.focus()}});
-matchMedia('(min-width:801px)').addEventListener('change',function(e){if(e.matches)set(false)});
+(function () {
+  var mot = document.getElementById('mot'), faq = document.getElementById('faq'), D = Array.prototype.slice.call(faq.querySelectorAll('details'));
+  function simple(s) { return s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f\u2060]/g, '').replace(/[’'\s-]+/g, ' '); }
+  var textes = D.map(function (d) { return simple(d.textContent); });
+  function chercher() {
+    var q = simple(mot.value).split(/\s+/).filter(function (m) { return m.length > 1; }), n = 0;
+    D.forEach(function (d, i) { var ok = q.every(function (m) { return textes[i].indexOf(m.length > 4 ? m.replace(/s$/, '') : m) >= 0; }); d.hidden = !ok; if (ok) n++; });
+    faq.querySelectorAll('section').forEach(function (s) { s.hidden = !s.querySelector('details:not([hidden])'); });
+    document.getElementById('rien').hidden = n > 0; document.getElementById('lui').href = 'demandez-lui.html#q=' + encodeURIComponent(mot.value.trim());
+    if (q.length && n === 1) D.filter(function (d) { return !d.hidden; })[0].open = true;
+  }
+  mot.addEventListener('input', chercher);
+  document.getElementById('cherche').addEventListener('submit', function (e) { e.preventDefault(); chercher(); mot.blur(); });
 })();
-
-/* Petites fonctions communes aux pages du site de Chacounette. */
-window.Outils = (function () {
-  // Envoie un message à l'app iPhone (s'il y en a une)
-  function post(name, message) {
-    var h = window.webkit && window.webkit.messageHandlers && window.webkit.messageHandlers[name];
-    if (!h) return false;
-    try { h.postMessage(message); return true; } catch (e) { return false; }
-  }
-  function estDansAppli() { return /ChacounetteApp/.test(navigator.userAgent); }
-
-  // Numéro du jour (date locale) : identique sur le site et dans le widget
-  function jourLocal() {
-    var d = new Date();
-    return Math.floor(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 86400000);
-  }
-  function dateFr(iso) {
-    var p = iso.split('-');
-    var d = new Date(+p[0], +p[1] - 1, +p[2]);
-    return d.toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' });
-  }
-  function echapper(s) {
-    return String(s).replace(/[&<>"']/g, function (c) {
-      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
-    });
-  }
-  function copier(lien) {
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      return navigator.clipboard.writeText(lien).then(
-        function () { return 'Lien copié.'; },
-        function () { return 'Copie impossible : ' + lien; }
-      );
-    }
-    return Promise.resolve('Copie impossible : ' + lien);
-  }
-
-  // Partage : app (feuille de partage iPhone) > navigateur (avec la photo) > navigateur (lien) > copie du lien.
-  // Renvoie une promesse avec un petit message à afficher (vide si tout s'est bien passé).
-  function partager(opts) {
-    var lien = opts.lien || location.href.split('#')[0];
-    var image = opts.image ? new URL(opts.image, location.href).href : null;
-    if (post('share', { text: opts.texte, link: lien, image: image })) return Promise.resolve('');
-
-    var nav = window.navigator;
-    var avecFichier = (image && nav.canShare && nav.share)
-      ? fetch(image).then(function (r) { return r.blob(); }).then(function (blob) {
-          var f = new File([blob], 'chacounette.jpeg', { type: blob.type || 'image/jpeg' });
-          if (!nav.canShare({ files: [f] })) throw new Error('pas de partage de fichier');
-          return nav.share({ files: [f], title: 'Chacounette', text: opts.texte }).then(function () { return ''; });
-        })
-      : Promise.reject(new Error('pas de partage de fichier'));
-
-    return avecFichier.catch(function (e) {
-      if (e && e.name === 'AbortError') return '';
-      if (nav.share) {
-        return nav.share({ title: 'Chacounette', text: opts.texte, url: lien }).then(
-          function () { return ''; },
-          function (e2) { return (e2 && e2.name === 'AbortError') ? '' : copier(lien); }
-        );
-      }
-      return copier(lien);
-    });
-  }
-
-  return {
-    post: post,
-    haptique: function () { post('haptic', 'light'); },
-    estDansAppli: estDansAppli,
-    jourLocal: jourLocal,
-    dateFr: dateFr,
-    echapper: echapper,
-    partager: partager
-  };
-})();
-
 </script>
 </body>
 </html>

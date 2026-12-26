@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ronron, l’album | Chacounette</title>
+<meta name="description" content="Ronron : douze titres, zéro décibel. Le premier album de Chacounette, entièrement silencieux.">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://chacounette.fr/album.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Chacounette">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:title" content="Ronron, l’album | Chacounette">
+<meta property="og:description" content="Ronron : douze titres, zéro décibel. Le premier album de Chacounette, entièrement silencieux.">
+<meta property="og:url" content="https://chacounette.fr/album.html">
+<meta property="og:image" content="https://chacounette.fr/partage.jpeg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.png">
+<link rel="apple-touch-icon" href="icone.png">
+<link rel="manifest" href="site.webmanifest">
+<link rel="stylesheet" href="site.css?v=9">
+<style>@media(prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}
+:root{--fond:#0d0d0c;--ligne:rgba(255,255,255,.16);--gris:#a5a49c}
+.disque{background:var(--fond);color:#fff;padding-block:clamp(40px,6vw,88px) clamp(56px,8vw,112px)}
+.disque .wrap{display:grid;grid-template-columns:5fr 6fr;gap:clamp(32px,6vw,88px);align-items:start}
+@media(max-width:860px){.disque .wrap{grid-template-columns:1fr}}
+.pochette{position:relative;aspect-ratio:1;border-radius:10px;overflow:hidden;background:#222;box-shadow:0 30px 80px #000}
+.pochette img{width:100%;height:100%;object-fit:cover;object-position:50% 46%}
+.pochette::after{content:"";position:absolute;inset:62% 0 0;background:linear-gradient(transparent,rgb(0 0 0/.62))}
+.pochette h1{position:absolute;left:5%;top:3%;font-size:clamp(56px,8vw,112px);letter-spacing:-.06em;color:#fff}
+.pochette p{z-index:1;position:absolute;left:6%;bottom:5%;font-size:clamp(16px,1.6vw,20px);font-weight:600;letter-spacing:-.02em}
+@media(min-width:861px){.gauche{position:sticky;top:90px}}
+.lecteur{margin-top:26px}
+.lecteur .titre{font-size:clamp(23px,2.4vw,30px);font-weight:600;letter-spacing:-.03em;line-height:1.15;min-height:1.2em}
+.onde{position:relative;height:56px;margin-top:14px}.onde canvas{width:100%;height:100%;display:block}
+.temps{display:flex;justify-content:space-between;font-size:15px;color:var(--gris);font-variant-numeric:tabular-nums}
+.touches{display:flex;align-items:center;justify-content:center;gap:22px;margin-top:14px}
+.touches button{border:0;background:none;color:#fff;width:52px;height:52px;display:grid;place-items:center;border-radius:50%}
+.touches button:hover{background:rgba(255,255,255,.12)}
+.touches #jouer{width:72px;height:72px;background:#fff;color:#0d0d0c}.touches svg{width:26px;height:26px;fill:currentColor}.touches #jouer svg{width:30px;height:30px}
+.disque :focus-visible{outline-color:#fff}
+.volume{display:grid;grid-template-columns:auto 1fr 5em;gap:16px;align-items:center;margin-top:18px;font-size:15px;color:var(--gris);font-variant-numeric:tabular-nums}.volume input{width:100%;accent-color:#fff}
+.volume output{text-align:right}
+.titres{list-style:none}
+.titres button{display:grid;grid-template-columns:2.2em 1fr auto;gap:14px;width:100%;text-align:left;border:0;background:none;color:#fff;padding:16px 10px;border-top:1px solid var(--ligne);align-items:baseline;border-radius:0}
+.titres li:last-child button{border-bottom:1px solid var(--ligne)}
+.titres span{color:var(--gris);font-variant-numeric:tabular-nums;font-size:16px}.titres b{font-weight:400;font-size:20px;letter-spacing:-.02em}
+.titres button:hover{background:rgba(255,255,255,.07)}.titres [aria-current] b{font-weight:600}.titres [aria-current]{background:rgba(255,255,255,.1)}
+.titres small{display:block;font-size:15px;color:var(--gris);letter-spacing:-.005em}
+.paroles{background:#17201f;color:#e7efe9;min-height:clamp(420px,54vw,640px);display:grid;align-content:center;padding-block:72px;overflow:hidden}
+.paroles h2{font-size:20px;letter-spacing:-.01em;line-height:1.3;color:#93a59d;margin-bottom:26px}
+.paroles p{font-size:clamp(30px,5vw,64px);line-height:1.12;font-weight:600;letter-spacing:-.04em;opacity:.42;transition:opacity .5s;text-wrap:balance}
+.paroles p+p{margin-top:.32em}.paroles p.la{opacity:1}
+.avis{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(28px,5vw,72px);margin-top:clamp(36px,5vw,64px)}@media(max-width:800px){.avis{grid-template-columns:1fr}}
+.avis blockquote{font-size:clamp(23px,2.3vw,30px);line-height:1.18;letter-spacing:-.03em;font-weight:600}.avis figcaption{margin-top:14px;color:var(--muted);font-size:17px}</style>
+</head>
+<body>
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="index.html">Chacounette</a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu" aria-label="Ouvrir le menu"><span aria-hidden="true"><i></i><i></i><i></i></span></button>
+    <nav class="menu" id="menu" aria-label="Navigation principale">
+      <div class="groupe"><button type="button" aria-expanded="false" aria-controls="volet0">La connaître</button><div class="panneau" id="volet0"><div class="wrap"><ul><li><a href="histoire.html">Son histoire<span>Ce qu’on sait d’elle, et ses ancêtres.</span></a></li><li><a href="journee.html">Sa journée<span>24 heures, dont 16 de sieste.</span></a></li><li><a href="de-pres.html">De près<span>Oreilles, moustaches, truffe.</span></a></li><li><a href="galerie.html">Galerie<span>Toutes ses photos.</span></a></li><li><a href="index.html#fiche">Fiche technique<span>Et la comparaison qui fâche.</span></a></li></ul><img src="vignettes/IMG_0229.jpeg" alt="" loading="lazy" decoding="async" width="250" height="188"></div></div></div>
+      <div class="groupe"><button type="button" aria-expanded="false" aria-controls="volet1">La comprendre</button><div class="panneau" id="volet1"><div class="wrap"><ul><li><a href="mode-emploi.html">Mode d’emploi<span>Où la caresser. Où s’abstenir.</span></a></li><li><a href="langage.html">Son langage<span>Le traducteur de chat.</span></a></li><li><a href="demandez-lui.html">Demandez-lui<span>Elle répond. À sa manière.</span></a></li><li><a href="faq.html">Questions<span>Tout, ou presque.</span></a></li></ul><img src="vignettes/IMG_0109.jpeg" alt="" loading="lazy" decoding="async" width="250" height="188"></div></div></div>
+      <div class="groupe"><button type="button" aria-expanded="false" aria-controls="volet2">Jouer</button><div class="panneau" id="volet2"><div class="wrap"><ul><li><a href="jeux.html">Tous les jeux<span>Et vos records.</span></a></li><li><a href="quiz.html">Quiz<span>La connaissez-vous vraiment ?</span></a></li><li><a href="memoire.html">Mémoire<span>Retrouvez les paires.</span></a></li><li><a href="puzzle.html">Puzzle<span>Remettez-la en ordre.</span></a></li><li><a href="ficelle.html">La ficelle<span>Elle est plus rapide que vous.</span></a></li><li><a href="chut.html">Chut !<span>Bougez. Sans la réveiller.</span></a></li></ul><img src="vignettes/IMG_0421.jpeg" alt="" loading="lazy" decoding="async" width="250" height="188"></div></div></div>
+      <div class="groupe ici"><button type="button" aria-expanded="false" aria-controls="volet3">Emporter</button><div class="panneau" id="volet3"><div class="wrap"><ul><li><a href="fonds.html">Fonds d’écran<span>Pour téléphone, tablette et ordinateur.</span></a></li><li><a href="permis.html">Permis de caresser<span>L’examen est bref.</span></a></li><li><a href="album.html" aria-current="page">Ronron, l’album<span>Douze titres. Aucun son.</span></a></li><li><a href="dossier.html">Votre dossier<span>Elle prend des notes.</span></a></li></ul><img src="vignettes/IMG_0410.jpeg" alt="" loading="lazy" decoding="async" width="250" height="188"></div></div></div>
+      <a href="journal.html">Journal</a>
+    </nav>
+  </div>
+</header>
+<main>
+<section class="disque"><div class="wrap">
+  <div class="gauche"><div class="pochette"><img src="IMG_0413.jpeg" alt="Pochette de l’album : le museau de Chacounette endormie, de très près"><h1>Ronron</h1><p>Chacounette</p></div>
+    <div class="lecteur"><p class="titre" id="l-titre" role="status"></p><div class="onde"><canvas id="onde" aria-hidden="true"></canvas></div><div class="temps"><span id="l-t">0:00</span><span>0 dB</span><span id="l-d"></span></div>
+      <div class="touches"><button type="button" id="prec" aria-label="Titre précédent"><svg viewBox="0 0 24 24"><path d="M5 5h3v14H5zM20 5v14L9 12z"/></svg></button><button type="button" id="jouer" aria-label="Lecture"><svg viewBox="0 0 24 24"><path id="i-jouer" d="M7 4v16l14-8z"/></svg></button><button type="button" id="suiv" aria-label="Titre suivant"><svg viewBox="0 0 24 24"><path d="M16 5h3v14h-3zM4 5v14l11-7z"/></svg></button></div>
+      <div class="volume"><label for="vol">Volume</label><input type="range" id="vol" min="0" max="11" value="5"><output id="v-dit" for="vol">silence</output></div></div></div>
+  <div><p class="lead" style="color:var(--gris);margin-bottom:26px;max-width:22em">Son premier album. Entièrement non ronronné, enregistré en une seule sieste.</p><ol class="titres" id="titres"></ol><p class="small" style="color:var(--gris);margin-top:20px" id="total"></p></div>
+</div></section>
+<section class="paroles" aria-label="Paroles"><div class="wrap"><h2 id="p-titre">Paroles</h2><div id="paroles"></div></div></section>
+<section class="band wrap"><h2>Ils l’ont écouté</h2><div class="avis"><figure><blockquote>« J’ai tout de suite reconnu son style. »</blockquote><figcaption>Le canapé</figcaption></figure><figure><blockquote>« Je n’ai rien entendu. C’est ce qu’elle a fait de mieux. »</blockquote><figcaption>Le voisin du dessous</figcaption></figure><figure><blockquote>« J’étais là pendant l’enregistrement. Je n’ai pas bougé pendant cinq heures. »</blockquote><figcaption>Le genou gauche</figcaption></figure></div></section>
+</main>
+<nav class="suite" aria-label="Page suivante"><div class="wrap"><a href="dossier.html"><span><span>Ensuite</span><strong>Votre dossier</strong></span></a></div></nav>
+<div class="pied-chat"><output aria-live="polite"></output><button type="button" aria-label="Chacounette dort ici. Appuyer pour la déranger."><svg viewBox="0 0 500 226" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><g class="corps"><path d="M96 214C92 150 140 74 236 62c104-12 204 34 232 104 8 20 8 36 2 48Z" fill="#93887a"/><path d="M96 214c0-20 8-38 20-48 90 40 250 44 356 20 2 10 1 20-2 28Z" fill="#7b7165" opacity=".45"/><path d="M250 62Q229.0 99.5 246 140Q247.0 100.5 250 62Z" fill="#51483f"/><path d="M288 62Q276.0 104.9 296 150Q296.0 103.1 288 62Z" fill="#51483f"/><path d="M328 70Q322.2 113.8 344 158Q341.8 110.2 328 70Z" fill="#51483f"/><path d="M366 84Q367.3 126.4 388 164Q384.7 121.6 366 84Z" fill="#51483f"/><path d="M402 104Q408.4 140.5 424 170Q423.6 135.5 402 104Z" fill="#51483f"/><path d="M434 130Q442.3 157.8 450 180Q453.7 154.2 434 130Z" fill="#51483f"/><path d="M214 66Q193.1 90.7 204 118Q206.9 93.3 214 66Z" fill="#51483f"/></g><path class="queue" d="M466 176c22 18 12 44-22 46-64 4-150 4-214-4-16-2-16-22 2-22 66 0 128 2 186-4 20-2 30-20 48-16Z" fill="#7b7165"/><path d="M250 197c-14-1-22 3-22 11 0 7 8 11 20 12 5-7 6-16 2-23Z" fill="#51483f"/><path d="M296 198Q286.0 209.0 296 221Q298.0 209.0 296 198Z" fill="#51483f"/><path d="M340 198Q331.0 209.2 341 222Q343.0 208.8 340 198Z" fill="#51483f"/><path d="M384 195Q376.0 208.7 387 221Q388.0 207.3 384 195Z" fill="#51483f"/><path d="M426 189Q420.2 205.5 434 219Q431.8 202.5 426 189Z" fill="#51483f"/><g class="tete-dort"><g class="oreille-dort-g"><path d="M58 96c-8-26-8-46 0-58 3-5 8-5 12-1 18 14 32 28 42 44Z" fill="#93887a"/><path d="M66 82c-4-14-4-26 0-34 10 8 20 18 28 28Z" fill="#c99c88"/></g><g class="oreille-dort-d"><path d="M148 74c8-22 20-38 32-44 5-2 9 1 10 6 4 20 2 42-6 64Z" fill="#93887a"/><path d="M160 74c6-12 12-22 20-28 2 12 0 26-4 40Z" fill="#c99c88"/></g><path d="M120 66c44 0 82 30 84 76 2 42-34 72-84 74-52 2-90-28-90-70 0-46 42-80 90-80Z" fill="#93887a"/><path d="M112 152c-26-4-52 8-54 30-2 20 22 32 48 33 10 0 16-2 21-6 5 4 13 5 22 4 24-3 42-17 38-36-5-20-30-28-52-24-9 1-14 1-23-1Z" fill="#e6dcc9"/><path d="M118 68Q112.0 88.1 119 112Q122.0 87.9 118 68Z" fill="#51483f"/><path d="M98 70Q93.1 93.0 107 114Q102.9 91.0 98 70Z" fill="#51483f"/><path d="M138 70Q134.1 91.2 131 114Q143.9 92.8 138 70Z" fill="#51483f"/><path d="M76 78Q72.2 97.1 86 112Q79.8 94.9 76 78Z" fill="#51483f"/><path d="M160 78Q157.1 95.1 152 112Q164.9 96.9 160 78Z" fill="#51483f"/><path d="M44 120Q51.6 128.0 62 122Q52.4 120.0 44 120Z" fill="#51483f"/><path d="M36 142Q45.8 150.0 56 143Q46.2 142.0 36 142Z" fill="#51483f"/><path d="M196 118Q185.2 120.1 176 122Q186.8 127.9 196 118Z" fill="#51483f"/><path d="M203 140Q191.4 142.0 182 143Q192.6 150.0 203 140Z" fill="#51483f"/><g class="yeux-clos" fill="none" stroke="#2f2822" stroke-width="5" stroke-linecap="round"><path d="M66 137c9 10 25 11 35 2"/><path d="M137 139c10 9 26 8 35-2"/></g><g class="yeux-ouverts" opacity="0"><ellipse cx="84" cy="135" rx="23" ry="17" fill="#2f2822"/><ellipse cx="84" cy="136" rx="18" ry="13" fill="#a8b877"/><ellipse cx="85" cy="136" rx="5" ry="12" fill="#17130f"/><circle cx="90" cy="130" r="3" fill="#fff"/><ellipse cx="155" cy="135" rx="23" ry="17" fill="#2f2822"/><ellipse cx="155" cy="136" rx="18" ry="13" fill="#a8b877"/><ellipse cx="154" cy="136" rx="5" ry="12" fill="#17130f"/><circle cx="160" cy="130" r="3" fill="#fff"/></g><path d="M119 172c-7 0-15-6-16-11-1-5 5-7 16-7s17 2 16 7c-1 5-9 11-16 11Z" fill="#b9745c"/><path d="M119 172v7m0 0c-4 8-14 9-20 3m20-3c4 8 14 9 20 3" fill="none" stroke="#2f2822" stroke-width="3.4" stroke-linecap="round"/><g fill="none" stroke="#b3a894" stroke-width="2.2" stroke-linecap="round"><path d="M78 172C50 168 28 168 6 174"/><path d="M78 180c-24 0-44 6-62 16"/><path d="M162 172c28-5 50-5 70 0"/><path d="M162 180c24-1 42 3 58 10"/></g></g><path d="M150 222c-14 0-26-6-24-16 2-11 20-14 38-12 18 1 32 8 31 18-1 9-20 10-45 10Z" fill="#c8bba4"/><path d="M146 210v9m14-9v9" stroke="#7b7165" stroke-width="3" stroke-linecap="round"/></svg></button></div>
+<footer><div class="wrap">
+  <div class="colonnes"><div><h2>La connaître</h2><ul><li><a href="histoire.html">Son histoire</a></li><li><a href="journee.html">Sa journée</a></li><li><a href="de-pres.html">De près</a></li><li><a href="galerie.html">Galerie</a></li><li><a href="index.html#fiche">Fiche technique</a></li></ul></div><div><h2>La comprendre</h2><ul><li><a href="mode-emploi.html">Mode d’emploi</a></li><li><a href="langage.html">Son langage</a></li><li><a href="demandez-lui.html">Demandez-lui</a></li><li><a href="faq.html">Questions</a></li></ul></div><div><h2>Jouer</h2><ul><li><a href="jeux.html">Tous les jeux</a></li><li><a href="quiz.html">Quiz</a></li><li><a href="memoire.html">Mémoire</a></li><li><a href="puzzle.html">Puzzle</a></li><li><a href="ficelle.html">La ficelle</a></li><li><a href="chut.html">Chut !</a></li></ul></div><div><h2>Emporter</h2><ul><li><a href="fonds.html">Fonds d’écran</a></li><li><a href="permis.html">Permis de caresser</a></li><li><a href="album.html" aria-current="page">Ronron, l’album</a></li><li><a href="dossier.html">Votre dossier</a></li></ul></div></div>
+  <p class="bas">© 2026 Chacounette. Tous droits réservés, surtout sur le canapé.</p>
+</div></footer>
+<script src="donnees.js"></script>
+<script src="site.js?v=9"></script>
+<script>
+(function () {
+  var O = window.Outils, $ = function (i) { return document.getElementById(i); };
+  // titre, sous-titre, durée en secondes, paroles
+  var T = [
+    ['Rien', 'Introduction', 72, ['(silence)', '(le même, en plus sûr de lui)', 'Vous attendiez quelque chose ?']],
+    ['Toujours rien', '', 167, ['(silence)', '(quelqu’un la caresse)', '(silence)', '(quelqu’un insiste)', '(silence, mais avec un regard)']],
+    ['Genou gauche', '', 245, ['Ne bouge pas', '(silence)', 'J’ai dit ne bouge pas', '(une jambe s’endort)', '(ce n’est pas la sienne)']],
+    ['Genou droit', 'Reprise', 245, ['Même chose', 'De l’autre côté']],
+    ['Quelqu’un a bougé', '', 9, ['(un œil s’ouvre)', '(il a tout vu)']],
+    ['Ouvre la porte', '', 93, ['(elle fixe la porte)', '(elle vous fixe)', '(elle fixe la porte)']],
+    ['Non, ferme-la', '', 93, ['(elle est restée dans l’entrée)', '(ni dedans, ni dehors)', '(elle réfléchit)']],
+    ['La grande sieste', 'Version longue', 18000, ['(rien)', '(rien)', '(rien)', '(il reste quatre heures)']],
+    ['Il reste des croquettes', 'Mais on voit le fond', 178, ['(la gamelle est à moitié vide)', '(personne ne fait rien)', '(elle a tout essayé, sauf manger)']],
+    ['3 h 04', 'Ce n’était pas moi', 4, ['(un bruit)', '(plus un bruit)']],
+    ['Moustaches', '', 201, ['(un courant d’air)', '(vingt-quatre fois)']],
+    ['Ronron', 'Instrumental', 273, ['(silence)', '(vous tendez l’oreille)', '(silence)', '(vous avez cru entendre quelque chose)', '(non)']]
+  ];
+  function duree(s) { var h = Math.floor(s / 3600), m = Math.floor(s / 60) % 60, x = ('0' + Math.floor(s % 60)).slice(-2); return h ? h + ':' + ('0' + m).slice(-2) + ':' + x : m + ':' + x; }
+  var k = 0, t = 0, joue = false, dernier = 0, ecoute = 0, toile = $('onde'), x = toile.getContext('2d'), total = T.reduce(function (a, b) { return a + b[2]; }, 0);
+  $('titres').innerHTML = T.map(function (m, i) { return '<li><button type="button" data-k="' + i + '"><span>' + (i + 1) + '</span><b>' + m[0] + (m[1] ? '<small>' + m[1] + '</small>' : '') + '</b><span>' + duree(m[2]) + '</span></button></li>'; }).join('');
+  $('total').textContent = '12 titres, ' + Math.floor(total / 3600) + ' h ' + Math.floor(total / 60) % 60 + ' min. Aucun son n’a été maltraité pendant l’enregistrement.';
+  function choisir(n, lire) {
+    k = (n + T.length) % T.length; t = 0; var m = T[k];
+    $('l-titre').textContent = (k + 1) + '. ' + m[0]; $('l-d').textContent = duree(m[2]); $('p-titre').textContent = 'Paroles de « ' + m[0] + ' »';
+    $('paroles').innerHTML = m[3].map(function (p) { return '<p>' + O.echapper(p) + '</p>'; }).join('');
+    document.querySelectorAll('#titres button').forEach(function (b, i) { if (i === k) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current'); });
+    if (lire !== undefined) etat(lire); afficher();
+  }
+  function etat(o) { joue = o; $('jouer').setAttribute('aria-label', o ? 'Pause' : 'Lecture'); $('i-jouer').setAttribute('d', o ? 'M6 4h4.5v16H6zM13.5 4H18v16h-4.5z' : 'M7 4v16l14-8z'); if (o) { dernier = performance.now(); requestAnimationFrame(boucle); } }
+  function afficher() {
+    var m = T[k], l = $('paroles').children, n = Math.min(l.length - 1, Math.floor(t / m[2] * l.length));
+    // La grande sieste dure cinq heures : ses paroles arrivent tout de même au bout de quelques secondes
+    if (m[2] > 3000) n = Math.min(l.length - 1, Math.floor(t / 14));
+    for (var i = 0; i < l.length; i++) l[i].classList.toggle('la', (joue || t > 0) ? i === n : i === 0);
+    $('l-t').textContent = duree(t);
+    var r = Math.min(devicePixelRatio || 1, 2), W = toile.clientWidth, H = toile.clientHeight; if (toile.width !== Math.round(W * r)) { toile.width = Math.round(W * r); toile.height = Math.round(H * r); }
+    x.setTransform(r, 0, 0, r, 0, 0); x.clearRect(0, 0, W, H); var p = t / m[2] * W;
+    // L'onde d'un ronron absent : un trait
+    x.fillStyle = 'rgba(255,255,255,.28)'; x.fillRect(0, H / 2 - .75, W, 1.5); x.fillStyle = '#fff'; x.fillRect(0, H / 2 - .75, p, 1.5); x.beginPath(); x.arc(Math.max(5, Math.min(W - 5, p)), H / 2, 5, 0, 7); x.fill();
+  }
+  function boucle(ms) {
+    if (!joue) return; var dt = Math.max(0, Math.min(1, (ms - dernier) / 1000)); dernier = ms; t += dt; ecoute += dt;
+    if (ecoute > 10) { window.Dossier.plus('silence', Math.round(ecoute)); ecoute = 0; }
+    if (t >= T[k][2]) { choisir(k + 1, true); return; } afficher(); requestAnimationFrame(boucle);
+  }
+  $('jouer').addEventListener('click', function () { etat(!joue); O.haptique(); });
+  $('prec').addEventListener('click', function () { if (t > 3) { t = 0; afficher(); } else choisir(k - 1); }); $('suiv').addEventListener('click', function () { choisir(k + 1); });
+  $('titres').addEventListener('click', function (e) { var b = e.target.closest('button'); if (b) { choisir(+b.dataset.k, true); O.haptique(); } });
+  toile.addEventListener('pointerdown', function (e) { var r = toile.getBoundingClientRect(); t = Math.max(0, Math.min(.999, (e.clientX - r.left) / r.width)) * T[k][2]; afficher(); });
+  $('vol').addEventListener('input', function () { var v = +this.value; $('v-dit').textContent = v === 0 ? 'silence' : v < 6 ? 'silence' : v < 9 ? 'toujours rien' : v < 11 ? 'vraiment rien' : 'rien, à 11'; O.haptique(); });
+  addEventListener('resize', afficher); choisir(0); 
+})();
+</script>
+</body>
+</html>
