@@ -44,6 +44,7 @@ input[type=range]{width:100%;accent-color:var(--accent)}
 .item{display:flex;gap:16px;align-items:flex-start;padding-block:18px;border-bottom:1px solid var(--line)}
 .item>div{flex:1;min-width:0}.item p{overflow-wrap:anywhere;white-space:pre-line}
 .item img{width:92px;height:69px;object-fit:cover;border-radius:8px;background:var(--line)}
+#site{margin-top:0}#site .row{margin-top:14px}#site .row:empty{display:none}
 .apercu{width:100%;max-width:380px;aspect-ratio:4/3;object-fit:cover;border-radius:10px;background:var(--line)}
 .rep{display:flex;gap:10px;align-items:center;font-weight:400}
 .rep input[type=radio]{width:22px;height:22px;flex:none;accent-color:var(--accent)}
@@ -82,6 +83,7 @@ ol{padding-left:1.3em;display:grid;gap:8px;margin-top:8px}
   </main>
 
   <main id="bureau" hidden>
+    <section id="site" class="carte" aria-label="État du site" hidden></section>
     <div class="onglets" role="tablist">
       <button type="button" role="tab" data-onglet="journal" aria-selected="true">Journal</button>
       <button type="button" role="tab" data-onglet="photos" aria-selected="false">Photos</button>
