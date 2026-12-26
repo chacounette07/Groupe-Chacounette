@@ -1,4 +1,4 @@
-/* Code commun à toutes les pages de chacounette.fr, version 3.1 */
+/* Code commun à toutes les pages de chacounette.fr, version 3.2 */
 
 /* Appareils trop anciens pour ces deux outils : tout s'affiche d'un coup, sans animation à l'arrivée */
 if (!window.IntersectionObserver) window.IntersectionObserver = function (f) { var o = this; o.observe = function (e) { setTimeout(function () { f([{ target: e, isIntersecting: true, intersectionRatio: 1 }], o); }); }; o.unobserve = o.disconnect = function () {}; };
@@ -304,10 +304,13 @@ window.Outils = (function () {
 
 /* ---- Le dossier du visiteur : quelques compteurs, gardés uniquement dans ce navigateur ---- */
 window.Dossier = (function () {
-  var CLE = 'chacounette.dossier', d = {};
+  var CLE = 'chacounette.dossier', d = {}, ecrit = false;
   try { d = JSON.parse(localStorage.getItem(CLE)) || {}; } catch (e) {}
-  function garder() { try { localStorage.setItem(CLE, JSON.stringify(d)); } catch (e) {} }
-  function relire() { try { d = JSON.parse(localStorage.getItem(CLE)) || d; } catch (e) {} }
+  function garder() { try { localStorage.setItem(CLE, JSON.stringify(d)); ecrit = true; } catch (e) { ecrit = false; } }
+  // Dossier effacé depuis une autre page : on repart de zéro, sans ressortir les anciennes notes
+  function relire() { try { var t = localStorage.getItem(CLE); d = t ? JSON.parse(t) || d : ecrit ? {} : d; } catch (e) {} }
+  // Retour en arrière après avoir tout effacé : la page que le navigateur avait gardée en mémoire est relue aussi
+  addEventListener('pageshow', function (e) { try { if (e.persisted && ecrit && !localStorage.getItem(CLE)) location.reload(); } catch (x) {} });
   var api = {
     lire: function (n, defaut) { return d[n] === undefined ? defaut : d[n]; },
     relire: function (n, defaut) { relire(); return api.lire(n, defaut); },
@@ -316,7 +319,7 @@ window.Dossier = (function () {
     // Garde le meilleur résultat. Renvoie vrai si le record est battu.
     record: function (n, v, petit) { relire(); var a = d[n]; if (a !== undefined && (petit ? v >= a : v <= a)) return false; d[n] = v; garder(); return true; },
     tout: function () { return d; },
-    effacer: function () { d = {}; try { localStorage.removeItem(CLE); localStorage.removeItem('chacounette.record'); } catch (e) {} }
+    effacer: function () { d = {}; ecrit = false; try { localStorage.removeItem(CLE); localStorage.removeItem('chacounette.record'); } catch (e) {} }
   };
   var jour = window.Outils.isoJour(), page = (location.pathname.split('/').pop() || 'index.html').replace('.html', '') || 'index';
   if (!d.depuis) d.depuis = jour;

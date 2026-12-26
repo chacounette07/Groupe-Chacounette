@@ -1,4 +1,4 @@
-/* Styles communs à toutes les pages de chacounette.fr, version 3.1 */
+/* Styles communs à toutes les pages de chacounette.fr, version 3.2 */
 @font-face{font-family:Inter;src:url(inter.woff2) format("woff2");font-weight:400 700;font-display:swap} /* chargée seulement là où la police d'Apple n'existe pas */
 :root{--police:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text",Inter,"Helvetica Neue",Arial,sans-serif;
 --bg:#fff;--soft:#f5f5f7;--carte:#fff;--text:#1d1d1f;--muted:#6e6e73;--line:#d2d2d7;--accent:#06c;--bouton:#0071e3;--on-accent:#fff;--ok:#1b7a35;--ko:#d70015;
@@ -50,6 +50,8 @@ h3{font-size:clamp(24px,2.5vw,32px);line-height:1.14;letter-spacing:-.024em}
 .ph{display:inline-block}
 .copie{font-size:clamp(19px,1.7vw,24px);line-height:1.36;font-weight:600;letter-spacing:-.016em;color:var(--muted)}.copie strong{color:var(--text);font-weight:600}
 .muted{color:var(--muted)}
+/* Information qui manque encore : on ne peut pas la rater */
+.vide{padding:.1em .4em .14em;font-size:.92em;border-radius:.4em;background:#ffd60a;color:#1d1d1f;-webkit-box-decoration-break:clone;box-decoration-break:clone}
 .small{font-size:14px;line-height:1.43;letter-spacing:-.012em;color:var(--muted)}
 .wrap{width:min(1180px,100% - max(44px,var(--bords)));margin-inline:auto}
 .band{padding-block:var(--pas)}
@@ -202,7 +204,7 @@ box-shadow:inset 0 0 0 .5px var(--v-c),inset .8px 1.2px .6px -.4px var(--v-r),in
 .menu::after{display:none}.menu::before{position:fixed}
 .menu.ouvert{display:block;opacity:1}
 @starting-style{.menu.ouvert{opacity:0}}
-.menu-tete{position:sticky;z-index:2;top:0;display:flex;justify-content:space-between;align-items:center;height:calc(60px + env(safe-area-inset-top) + var(--decale,0px));margin:0 calc(-1*max(24px,var(--bords)/2)) 8px;padding:calc(env(safe-area-inset-top) + var(--decale,0px)) max(14px,var(--bords)/2 - 8px) 0 max(24px,var(--bords)/2);background:linear-gradient(var(--v-plein) 80%,transparent)}
+.menu-tete{position:sticky;z-index:2;top:0;display:flex;justify-content:space-between;align-items:center;height:calc(60px + env(safe-area-inset-top) + var(--decale,0px));margin:0 calc(-1*max(24px,var(--bords)/2)) 8px;padding:calc(env(safe-area-inset-top) + var(--decale,0px)) max(14px,var(--bords)/2 - 8px) 0 max(24px,var(--bords)/2);background:linear-gradient(var(--v-plein) 80%,transparent),linear-gradient(var(--v-plein) 80%,transparent)}
 .panneau .fermer{display:none}
 .menu>a,.groupe>button{display:flex;justify-content:space-between;align-items:center;width:100%;text-align:left;border:0;background:none;padding:10px 0;font-size:32px;line-height:1.12;font-weight:600;letter-spacing:-.03em;color:var(--text)}
 .groupe>button::after{content:"";width:9px;height:9px;border:solid var(--muted);border-width:0 2px 2px 0;transform:rotate(45deg);margin:-4px 6px 0 0;transition:transform .35s var(--doux)}
@@ -216,6 +218,11 @@ box-shadow:inset 0 0 0 .5px var(--v-c),inset .8px 1.2px .6px -.4px var(--v-r),in
 /* La ligne de la croix, elle, est en place dès la première image */
 .menu.ouvert>:not(.menu-tete){animation:monte .5s var(--doux) backwards;animation-delay:calc(var(--i,0)*28ms)}
 }
+/* Mentions légales et confidentialité : une ligne discrète, tout en bas du menu */
+.loi{display:none;gap:4px 22px}.loi a{font-size:14px;line-height:20px;letter-spacing:-.01em;color:var(--muted);padding:12px 0}.loi a[aria-current]{color:var(--text);font-weight:600}
+.menu.ouvert .loi,.menu.plan .loi{display:flex;flex-wrap:wrap}
+.menu.ouvert .loi{margin-top:18px;border-top:1px solid var(--line);padding-top:8px}
+.menu.plan .loi{grid-column:1/-1;margin:8px 12px -8px;border-top:1px solid var(--line);padding-top:4px}
 @keyframes monte{from{opacity:0;transform:translateY(-10px)}}
 
 /* ---------- Capsule de verre : le nom de la page, ses voisines, une action ---------- */
@@ -248,7 +255,10 @@ box-shadow:inset 0 0 0 .5px var(--v-c),inset .8px 1.2px .6px -.4px var(--v-r),in
 @starting-style{.capsule-liens.ouvert{opacity:0;transform:translateY(-10px) scale(.97)}}
 .capsule-liens a{display:block;font-size:17px;padding:11px 14px;border-radius:16px;opacity:1}
 }
-@media(max-width:350px){.capsule{width:calc(100% - max(12px,var(--bords)));padding:0 5px 0 15px;gap:2px}.capsule-titre{font-size:17px}.capsule-plus{width:28px;margin-left:-3px}.capsule .btn{padding:5px 11px;font-size:13px}.capsule.collee .capsule-menu{width:34px}}
+@media(max-width:389px){.capsule-titre.long{font-size:17px}}
+@media(max-width:374px){.capsule-titre.long{letter-spacing:-.036em}}
+@media(min-width:360px) and (max-width:374px){.capsule-titre.long+.capsule-plus{width:31px;margin-left:-4px}}
+@media(max-width:359px){.capsule{width:calc(100% - max(12px,var(--bords)));padding:0 5px 0 15px;gap:2px}.capsule-titre{font-size:17px}.capsule-plus{width:28px;margin-left:-3px}.capsule .btn{padding:5px 11px;font-size:13px}.capsule.collee .capsule-menu{width:34px}}
 /* Bord du haut : la page s'efface avant de passer derrière la capsule, rien ne se lit au-dessus d'elle */
 .lisiere{--f:var(--bg);position:fixed;z-index:29;inset:0 0 auto;height:calc(var(--pose) + 58px);pointer-events:none;opacity:0;background-color:var(--f);-webkit-mask:linear-gradient(#000,rgb(0 0 0/.94) 22%,rgb(0 0 0/.62) 56%,rgb(0 0 0/.2) 82%,transparent);mask:linear-gradient(#000,rgb(0 0 0/.94) 22%,rgb(0 0 0/.62) 56%,rgb(0 0 0/.2) 82%,transparent);transition:opacity .3s,background-color .35s}
 .capsule.collee~.lisiere{opacity:1}.capsule.douce~.lisiere{--f:var(--soft)}.capsule.sombre~.lisiere{--f:#000}
@@ -344,6 +354,7 @@ box-shadow:inset 0 0 0 .5px var(--v-c),inset .8px 1.2px .6px -.4px var(--v-r),in
 /* Trois engagements côte à côte */
 .valeurs{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(12px,1.4vw,20px)}
 .valeurs>*{border-radius:var(--rond);background:var(--soft);padding:32px 30px 34px;color:var(--text)}.valeurs>*:hover{text-decoration:none}
+.soft .valeurs>*{background:var(--carte)}
 .valeurs svg{width:52px;height:52px;margin-bottom:22px;color:var(--ok)}
 .valeurs p{margin-top:8px;color:var(--muted);line-height:1.45}
 @media(max-width:860px){.valeurs{grid-template-columns:1fr}}
@@ -462,12 +473,14 @@ footer h2{margin-bottom:8px}footer h2 button{border:0;background:none;width:100%
 footer ul{list-style:none}
 footer .colonnes li a{display:inline-block;padding:4px 0}
 .autres{padding:0 0 10px}.autres a{color:var(--accent);text-decoration:underline}
-footer .bas{display:flex;flex-wrap:wrap;align-items:center;gap:8px 26px;border-top:1px solid var(--line);padding-top:14px}
+footer .bas{display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;border-top:1px solid var(--line);padding-top:14px}
 footer .bas ul{display:flex;flex-wrap:wrap;gap:4px 0}
-footer .bas li+li{border-left:1px solid var(--line);margin-left:9px;padding-left:9px}
+footer .bas li+li{border-left:1px solid var(--line);margin-left:8px;padding-left:8px}
 footer .bas li a{color:var(--text)}
 .reglage{display:flex;align-items:center;gap:0;margin-left:auto;color:var(--text);min-height:36px}
 .reglage .switch{transform:scale(.7);transform-origin:100% 50%;margin-left:-8px}
+@media(min-width:834px) and (max-width:1067px){footer .bas ul{order:3;width:100%}}
+@media(max-width:480px){footer .bas ul{display:grid;grid-template-columns:max-content max-content;gap:0 clamp(20px,8vw,40px)}footer .bas li a{display:inline-block;padding:5px 0}footer .bas li+li{border:0;margin:0;padding:0}}
 @media(max-width:833px){
 footer .colonnes{grid-template-columns:1fr;gap:0;padding-top:0}
 footer .colonnes>div{border-bottom:1px solid var(--line)}
