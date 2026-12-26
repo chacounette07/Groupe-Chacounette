@@ -19,7 +19,7 @@
 <link rel="icon" href="favicon.png">
 <link rel="apple-touch-icon" href="icone.png">
 <link rel="manifest" href="site.webmanifest">
-<link rel="stylesheet" href="site.css?v=11">
+<link rel="stylesheet" href="site.css?v=12">
 <style>
 /* Rangées justifiées : chaque photo garde sa forme, chaque rangée remplit la largeur (calcul dans le script) */
 .gallery{display:flex;flex-wrap:wrap;justify-content:center;gap:14px;width:min(1500px,100% - max(28px,var(--bords)));margin-inline:auto}
@@ -93,6 +93,7 @@
       <div class="groupe" style="--i:3"><button type="button" aria-expanded="false" aria-controls="volet2">Jouer</button><div class="panneau verre" id="volet2"><div class="wrap"><ul><li><a href="jeux.html">Tous les jeux<span>Et vos records.</span></a></li><li><a href="quiz.html">Quiz<span>La connaissez-vous vraiment ?</span></a></li><li><a href="memoire.html">Mémoire<span>Retrouvez les paires.</span></a></li><li><a href="puzzle.html">Puzzle<span>Remettez-la en ordre.</span></a></li><li><a href="ficelle.html">La ficelle<span>Elle est plus rapide que vous.</span></a></li><li><a href="chut.html">Chut !<span>Bougez. Sans la réveiller.</span></a></li></ul><img src="vignettes/IMG_0421.jpeg" alt="" loading="lazy" decoding="async" width="250" height="188"></div></div></div>
       <div class="groupe" style="--i:4"><button type="button" aria-expanded="false" aria-controls="volet3">Emporter</button><div class="panneau verre" id="volet3"><div class="wrap"><ul><li><a href="fonds.html">Fonds d’écran<span>Téléphone, tablette, ordinateur.</span></a></li><li><a href="permis.html">Permis de caresser<span>L’examen est bref.</span></a></li><li><a href="album.html">Ronron, l’album<span>Douze titres. Aucun son.</span></a></li><li><a href="dossier.html">Votre dossier<span>Elle prend des notes.</span></a></li></ul><img src="vignettes/IMG_0410.jpeg" alt="" loading="lazy" decoding="async" width="250" height="188"></div></div></div>
       <a href="journal.html" style="--i:5">Journal</a>
+      <p class="loi" style="--i:6"><a href="mentions-legales.html">Mentions légales</a><a href="confidentialite.html">Confidentialité</a></p>
     </nav>
   </div>
 </header>
@@ -138,11 +139,11 @@
   <div class="colonnes"><div><h2><button type="button" aria-controls="pied0">La connaître</button></h2><ul id="pied0"><li><a href="histoire.html">Son histoire</a></li><li><a href="journee.html">Sa journée</a></li><li><a href="de-pres.html">De près</a></li><li><a href="galerie.html" aria-current="page">Galerie</a></li><li><a href="index.html#fiche">Fiche technique</a></li><li><a href="journal.html">Journal</a></li></ul></div><div><h2><button type="button" aria-controls="pied1">La comprendre</button></h2><ul id="pied1"><li><a href="mode-emploi.html">Mode d’emploi</a></li><li><a href="langage.html">Son langage</a></li><li><a href="demandez-lui.html">Demandez-lui</a></li><li><a href="faq.html">Questions</a></li></ul></div><div><h2><button type="button" aria-controls="pied2">Jouer</button></h2><ul id="pied2"><li><a href="jeux.html">Tous les jeux</a></li><li><a href="quiz.html">Quiz</a></li><li><a href="memoire.html">Mémoire</a></li><li><a href="puzzle.html">Puzzle</a></li><li><a href="ficelle.html">La ficelle</a></li><li><a href="chut.html">Chut !</a></li></ul></div><div><h2><button type="button" aria-controls="pied3">Emporter</button></h2><ul id="pied3"><li><a href="fonds.html">Fonds d’écran</a></li><li><a href="permis.html">Permis de caresser</a></li><li><a href="album.html">Ronron, l’album</a></li><li><a href="dossier.html">Votre dossier</a></li></ul></div></div>
   <p class="autres">D’autres façons de la voir : ouvrez un sachet, ou <a href="mode-emploi.html">asseyez-vous et attendez</a>.</p>
   <div class="bas"><p>© 2026 Chacounette. Tous droits réservés, surtout sur le canapé.</p>
-  <ul><li><a href="dossier.html">Confidentialité</a></li><li><a href="permis.html">Conditions de caresse</a></li><li><a href="faq.html">Réclamations</a></li></ul>
+  <ul><li><a href="mentions-legales.html">Mentions légales</a></li><li><a href="confidentialite.html">Confidentialité</a></li><li><a href="permis.html">Conditions de caresse</a></li><li><a href="faq.html">Réclamations</a></li></ul>
   <span class="reglage" hidden><span id="opaque-t">Réduire la transparence</span><button class="switch" id="opaque" type="button" role="switch" aria-checked="false" aria-labelledby="opaque-t"></button></span></div>
 </div></footer>
 <script src="donnees.js"></script>
-<script src="site.js?v=11"></script>
+<script src="site.js?v=12"></script>
 <script>
 (function () {
   // La galerie suit la liste "photos" de donnees.js (modifiée depuis la page d'administration)
@@ -362,7 +363,7 @@
     document.getElementById('n-fav').textContent = favorites.length;
   }
   coeur.addEventListener('click', function () {
-    var f = shots[i].dataset.full, k = favorites.indexOf(f);
+    favorites = window.Dossier.relire('favorites', []); var f = shots[i].dataset.full, k = favorites.indexOf(f);
     if (k >= 0) favorites.splice(k, 1); else favorites.push(f);
     window.Dossier.mettre('favorites', favorites); window.Outils.haptique(); aimer(); compter();
   });
