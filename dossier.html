@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Votre dossier | Chacounette</title>
-<meta name="description" content="Chacounette tient un dossier sur vous : caresses, visites nocturnes, poils emportés. Tout reste sur votre appareil.">
+<meta name="description" content="Chacounette tient un dossier sur vous : caresses, visites nocturnes, questions indiscrètes. Tout reste sur votre appareil.">
 <meta name="theme-color" content="#f5f5f7" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#161617" media="(prefers-color-scheme: dark)">
 <link rel="canonical" href="https://chacounette.fr/dossier.html">
@@ -12,15 +12,15 @@
 <meta property="og:site_name" content="Chacounette">
 <meta property="og:locale" content="fr_FR">
 <meta property="og:title" content="Votre dossier | Chacounette">
-<meta property="og:description" content="Chacounette tient un dossier sur vous : caresses, visites nocturnes, poils emportés. Tout reste sur votre appareil.">
+<meta property="og:description" content="Chacounette tient un dossier sur vous : caresses, visites nocturnes, questions indiscrètes. Tout reste sur votre appareil.">
 <meta property="og:url" content="https://chacounette.fr/dossier.html">
 <meta property="og:image" content="https://chacounette.fr/partage.jpeg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="favicon.png">
 <link rel="apple-touch-icon" href="icone.png">
 <link rel="manifest" href="site.webmanifest">
-<link rel="stylesheet" href="site.css?v=10">
-<style>@media(prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}
+<link rel="stylesheet" href="site.css?v=11">
+<style>
 .head{padding-bottom:clamp(34px,4.4vw,64px)}
 .bento.fichier{grid-auto-rows:auto}
 /* Le verdict, posé sur la photo de l'enquêtrice */
@@ -38,7 +38,9 @@
 @media(max-width:900px){.releve{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .releve div{display:flex;flex-direction:column-reverse;justify-content:flex-end;gap:4px;padding:20px 22px 22px;border-radius:var(--rond);background:var(--soft);min-height:128px}
 .releve dd{font-size:clamp(32px,3.4vw,50px);line-height:1.05;font-weight:600;letter-spacing:-.045em;font-variant-numeric:tabular-nums;white-space:nowrap}
+.releve dt,.tampons li{text-wrap:balance}
 .releve dt{font-size:16px;line-height:1.3;color:var(--muted);letter-spacing:-.014em}
+@media(max-width:734px){.releve div{padding:18px 12px 20px 18px}.releve dt{font-size:15px}}
 /* Les tampons sont devenus des médailles */
 .medailles{display:grid;grid-template-columns:repeat(5,1fr);gap:clamp(30px,3.6vw,54px) clamp(12px,2.4vw,30px);list-style:none}
 @media(max-width:900px){.medailles{grid-template-columns:repeat(3,1fr)}}
@@ -62,8 +64,8 @@
     <a class="brand" href="index.html" aria-label="Chacounette, accueil"><svg viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M2.9 1.9c.3-.6 1-.7 1.5-.3l3.2 2.8a9 9 0 0 1 4.8 0l3.2-2.8c.5-.4 1.2-.3 1.5.3 1 2.1 1.3 4.4.9 6.7.5 1 .8 2 .8 3.1 0 4-3.9 6.8-8.8 6.8s-8.8-2.8-8.8-6.8c0-1.1.3-2.1.8-3.1-.4-2.3-.1-4.6.9-6.7Z"/></svg>Chacounette</a>
     <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu" aria-label="Ouvrir le menu"><span class="traits" aria-hidden="true"><i></i><i></i></span></button>
     <nav class="menu verre" id="menu" aria-label="Navigation principale">
-      <div class="menu-tete"><a class="brand" href="index.html" aria-label="Chacounette, accueil"><svg viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M2.9 1.9c.3-.6 1-.7 1.5-.3l3.2 2.8a9 9 0 0 1 4.8 0l3.2-2.8c.5-.4 1.2-.3 1.5.3 1 2.1 1.3 4.4.9 6.7.5 1 .8 2 .8 3.1 0 4-3.9 6.8-8.8 6.8s-8.8-2.8-8.8-6.8c0-1.1.3-2.1.8-3.1-.4-2.3-.1-4.6.9-6.7Z"/></svg>Chacounette</a><button class="menu-btn" type="button" aria-expanded="true" aria-label="Fermer le menu"><span class="traits" aria-hidden="true"><i></i><i></i></span></button></div>
-      <div class="groupe" style="--i:1"><button type="button" aria-expanded="false" aria-controls="volet0">La connaître</button><div class="panneau verre" id="volet0"><div class="wrap"><ul><li><a href="histoire.html">Son histoire<span>Dix mille ans de préparation.</span></a></li><li><a href="journee.html">Sa journée<span>24 heures, dont 16 de sieste.</span></a></li><li><a href="de-pres.html">De près<span>Oreilles, moustaches, truffe.</span></a></li><li><a href="galerie.html">Galerie<span>Toutes ses photos.</span></a></li><li><a href="index.html#fiche">Fiche technique<span>Et la comparaison qui fâche.</span></a></li></ul><img src="vignettes/IMG_0229.jpeg" alt="" loading="lazy" decoding="async" width="250" height="188"></div></div></div>
+      <div class="menu-tete"><a class="brand" href="index.html" aria-label="Chacounette, accueil"><svg viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M2.9 1.9c.3-.6 1-.7 1.5-.3l3.2 2.8a9 9 0 0 1 4.8 0l3.2-2.8c.5-.4 1.2-.3 1.5.3 1 2.1 1.3 4.4.9 6.7.5 1 .8 2 .8 3.1 0 4-3.9 6.8-8.8 6.8s-8.8-2.8-8.8-6.8c0-1.1.3-2.1.8-3.1-.4-2.3-.1-4.6.9-6.7Z"/></svg>Chacounette</a><button class="fermer" type="button" aria-label="Fermer le menu"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="m5.6 5.6 12.8 12.8M18.4 5.6 5.6 18.4"/></svg></button></div>
+      <div class="groupe" style="--i:1"><button type="button" aria-expanded="false" aria-controls="volet0">La connaître</button><div class="panneau verre" id="volet0"><div class="wrap"><ul><li><a href="histoire.html">Son histoire<span>Dix mille ans de préparation.</span></a></li><li><a href="journee.html">Sa journée<span>24 heures, dont 16 de sieste.</span></a></li><li><a href="de-pres.html">De près<span>Oreilles, moustaches, truffe.</span></a></li><li><a href="galerie.html">Galerie<span>Toutes ses photos.</span></a></li><li><a href="index.html#fiche">Fiche technique<span>Et la comparaison qui fâche.</span></a></li><li class="en-plus"><a href="journal.html">Journal</a></li></ul><img src="vignettes/IMG_0229.jpeg" alt="" loading="lazy" decoding="async" width="250" height="188"></div></div></div>
       <div class="groupe" style="--i:2"><button type="button" aria-expanded="false" aria-controls="volet1">La comprendre</button><div class="panneau verre" id="volet1"><div class="wrap"><ul><li><a href="mode-emploi.html">Mode d’emploi<span>Où la caresser. Où s’abstenir.</span></a></li><li><a href="langage.html">Son langage<span>Le traducteur de chat.</span></a></li><li><a href="demandez-lui.html">Demandez-lui<span>Elle répond. À sa manière.</span></a></li><li><a href="faq.html">Questions<span>Tout, ou presque.</span></a></li></ul><img src="vignettes/IMG_0109.jpeg" alt="" loading="lazy" decoding="async" width="250" height="188"></div></div></div>
       <div class="groupe" style="--i:3"><button type="button" aria-expanded="false" aria-controls="volet2">Jouer</button><div class="panneau verre" id="volet2"><div class="wrap"><ul><li><a href="jeux.html">Tous les jeux<span>Et vos records.</span></a></li><li><a href="quiz.html">Quiz<span>La connaissez-vous vraiment ?</span></a></li><li><a href="memoire.html">Mémoire<span>Retrouvez les paires.</span></a></li><li><a href="puzzle.html">Puzzle<span>Remettez-la en ordre.</span></a></li><li><a href="ficelle.html">La ficelle<span>Elle est plus rapide que vous.</span></a></li><li><a href="chut.html">Chut !<span>Bougez. Sans la réveiller.</span></a></li></ul><img src="vignettes/IMG_0421.jpeg" alt="" loading="lazy" decoding="async" width="250" height="188"></div></div></div>
       <div class="groupe ici" style="--i:4"><button type="button" aria-expanded="false" aria-controls="volet3">Emporter</button><div class="panneau verre" id="volet3"><div class="wrap"><ul><li><a href="fonds.html">Fonds d’écran<span>Téléphone, tablette, ordinateur.</span></a></li><li><a href="permis.html">Permis de caresser<span>L’examen est bref.</span></a></li><li><a href="album.html">Ronron, l’album<span>Douze titres. Aucun son.</span></a></li><li><a href="dossier.html" aria-current="page">Votre dossier<span>Elle prend des notes.</span></a></li></ul><img src="vignettes/IMG_0410.jpeg" alt="" loading="lazy" decoding="async" width="250" height="188"></div></div></div>
@@ -80,14 +82,14 @@
 </nav>
 <div class="lisiere" aria-hidden="true"></div>
 <main id="contenu">
-<header class="head wrap"><h1>Votre dossier</h1><p class="lead" id="intro"></p></header>
+<header class="head wrap"><h1>Votre dossier</h1><p class="lead" id="intro"></p></header>
 <section class="bento fichier end" aria-label="Le dossier">
-  <div class="case verdict-c"><picture><source type="image/avif" media="(max-width:980px)" srcset="produit/juge-p.avif"><source type="image/avif" srcset="produit/juge-l.avif"><img class="fond" id="juge" src="IMG_0109.jpeg" alt="Chacounette, le regard mi-clos, en plein travail"></picture><span class="numero verre clair" id="numero"></span><b id="verdict"></b><p>Enquête menée par Chacounette, seule, depuis le lit.</p></div>
+  <div class="case verdict-c"><picture><source type="image/avif" media="(max-width:980px)" srcset="produit/juge-p.avif"><source type="image/avif" srcset="produit/juge-l.avif"><img class="fond" id="juge" src="IMG_0109.jpeg" alt="Chacounette, le regard mi-clos, en plein travail"></picture><span class="numero verre clair" id="numero"></span><b id="verdict"></b><p><span class="ph">Enquête menée par Chacounette,</span> <span class="ph">seule, depuis le lit.</span></p></div>
   <div class="case obs-c" style="--f:var(--soft)"><h2>Observations</h2><ul id="notes"></ul></div>
   <dl class="releve" id="releve"></dl>
 </section>
-<section class="band noir"><div class="wrap titre"><h2 id="t-titre">Tampons</h2><p class="copie">Ils se gagnent sur le site. Elle ne donne pas d’indice deux fois.</p></div><ul class="wrap medailles" id="tampons"></ul></section>
-<section class="band wrap"><h2>Où va ce dossier ?</h2><p class="copie" style="margin-top:22px;max-width:27em"><strong>Nulle part.</strong> Il est gardé dans ce navigateur, sur cet appareil, et rien n’est envoyé. Elle ne sait pas se servir d’un serveur. Elle a essayé de s’asseoir dessus.</p>
+<section class="band noir"><div class="wrap titre"><h2 id="t-titre">Tampons</h2><p class="copie">Ils se gagnent sur le site. Elle ne donne pas d’indice deux fois.</p></div><ul class="wrap medailles" id="tampons"></ul></section>
+<section class="band wrap"><h2>Où va ce dossier ?</h2><p class="copie" style="margin-top:22px;max-width:27em"><strong>Nulle part.</strong> Il est gardé dans ce navigateur, sur cet appareil, et rien n’est envoyé. Elle ne sait pas se servir d’un serveur. Elle a essayé de s’asseoir dessus.</p>
   <div class="effacer"><button class="btn grand" type="button" id="part">Partager mon verdict</button><button class="btn line grand" type="button" id="eff">Effacer mon dossier</button><p class="small" id="etat" role="status"></p></div></section>
 </main>
 <nav class="suite" aria-label="Page suivante"><a href="index.html"><span>Retour au début</span><strong>Accueil</strong><em class="fleche">Continuer</em></a></nav>
@@ -101,34 +103,34 @@
   <span class="reglage" hidden><span id="opaque-t">Réduire la transparence</span><button class="switch" id="opaque" type="button" role="switch" aria-checked="false" aria-labelledby="opaque-t"></button></span></div>
 </div></footer>
 <script src="donnees.js"></script>
-<script src="site.js?v=10"></script>
+<script src="site.js?v=11"></script>
 <script>
 (function () {
   var O = window.Outils, D = window.Dossier, $ = function (i) { return document.getElementById(i); }, L = function (k) { return D.lire(k, 0); };
   var liens = {}; document.querySelectorAll('#menu a').forEach(function (a) { var n = a.getAttribute('href').split('#')[0].replace('.html', ''); if (n) liens[n] = 1; });
   var pages = D.lire('pages', {}), vues = Object.keys(liens).filter(function (n) { return pages[n]; }).length, toutes = Object.keys(liens).length;
   var car = L('caresses'), bru = L('brusques'), jours = D.lire('jours', 1), nuit = L('nuit'), permis = D.lire('permis'), sil = L('silence');
-  $('intro').textContent = 'Elle le tient depuis le ' + O.dateFr(D.lire('depuis', O.isoJour())).replace(/ /g, '\u00a0') + '. Vous n’étiez pas censé le voir.';
+  $('intro').textContent = 'Elle le tient depuis le ' + O.dateFr(D.lire('depuis', O.isoJour())).replace(/ /g, '\u00a0') + '. Vous n’étiez pas censé le voir.';
   // Un numéro de dossier stable, tiré de la date d'ouverture
   $('numero').textContent = 'Dossier n° ' + D.lire('depuis', O.isoJour()).split('-').reverse().join('').slice(0, 4) + '-' + ('0' + (jours % 100)).slice(-2);
-  $('releve').innerHTML = [['Caresses', car], ['Dont trop brusques', bru], ['Ronrons obtenus', 0], ['Jours de présence', jours], ['Visites avant 5 h du matin', nuit], ['Questions posées', L('questions')], ['Clignements échangés', L('clins')], ['Réveils provoqués', L('reveils')], ['Poils retirés de l’écran', L('poilsRetires')], ['Silence écouté', sil < 60 ? sil + ' s' : Math.floor(sil / 60) + ' min'], ['Parties jouées', L('parties')], ['Pages consultées', vues + ' sur ' + toutes]].map(function (l) { return '<div><dt>' + l[0] + '</dt><dd>' + l[1] + '</dd></div>'; }).join('');
+  $('releve').innerHTML = [['Caresses', car], ['Dont trop brusques', bru], ['Ronrons obtenus', 0], ['Jours de présence', jours], ['Visites avant 5 h du matin', nuit], ['Questions posées', L('questions')], ['Clignements échangés', L('clins')], ['Réveils provoqués', L('reveils')], ['Réponses évasives', L('interro')], ['Silence écouté', sil < 60 ? sil + ' s' : Math.floor(sil / 60) + ' min'], ['Parties jouées', L('parties')], ['Pages consultées', vues + ' sur ' + toutes]].map(function (l) { return '<div><dt>' + O.lier(l[0]) + '</dt><dd>' + l[1] + '</dd></div>'; }).join('');
 
   var N = [], n = function (c, t) { if (c) N.push(t); };
-  n(nuit, 'Vu sur le site en pleine nuit. Elle aussi était debout. Elle nie.');
-  n(!car, 'N’a encore caressé personne. Regarde de loin. Méthode correcte.');
-  n(car > 0 && !bru, 'Main lente. C’est rare, et c’est noté.');
-  n(bru > 2, 'A la main lourde. Prévenir le canapé.');
-  n(car > 60, 'Insiste beaucoup pour quelqu’un qui n’obtient aucun ronron.');
+  n(nuit, 'Vu sur le site en pleine nuit. Elle aussi était debout. Elle nie.');
+  n(!car, 'N’a encore caressé personne. Regarde de loin. Méthode correcte.');
+  n(car > 0 && !bru, 'Main lente. C’est rare, et c’est noté.');
+  n(bru > 2, 'A la main lourde. Prévenir le canapé.');
+  n(car > 60, 'Insiste beaucoup pour quelqu’un qui n’obtient aucun ronron.');
   n(permis, 'Détient un permis en règle' + (permis && permis.nom ? ', au nom de ' + permis.nom : '') + '.');
-  n(!permis && car > 5, 'Caresse sans permis. Un avertissement a été rédigé, puis perdu sous le lit.');
-  n(L('reveils') > 3, 'L’a réveillée plusieurs fois. Elle s’en souvient très bien.');
-  n(sil > 60, 'A écouté le silence pendant plus d’une minute. Du goût.');
+  n(!permis && car > 5, 'Caresse sans permis. Un avertissement a été rédigé, puis perdu sous le lit.');
+  n(L('reveils') > 3, 'L’a réveillée plusieurs fois. Elle s’en souvient très bien.');
+  n(sil > 60, 'A écouté le silence pendant plus d’une minute. Du goût.');
   n(L('questions') > 4, 'Pose des questions. Beaucoup.');
-  n((pages.faq || 0) > 2, 'Relit la page des questions comme si les réponses allaient changer.');
-  n(jours > 2, 'Revient. Personne ne l’y oblige.');
-  n(vues >= toutes, 'A visité toutes les pages. Soupçonné de n’avoir rien d’autre à faire.');
-  n(L('ficelle') > 9, 'Rapide avec une ficelle. À surveiller.');
-  n(N.length < 2, 'Rien d’autre à signaler. C’est suspect.');
+  n((pages.faq || 0) > 2, 'Relit la page des questions comme si les réponses allaient changer.');
+  n(jours > 2, 'Revient. Personne ne l’y oblige.');
+  n(vues >= toutes, 'A visité toutes les pages. Soupçonné de n’avoir rien d’autre à faire.');
+  n(L('ficelle') > 9, 'Rapide avec une ficelle. À surveiller.');
+  n(N.length < 2, 'Rien d’autre à signaler. C’est suspect.');
   $('notes').innerHTML = N.slice(0, 6).map(function (t) { return '<li>' + O.echapper(t) + '</li>'; }).join('');
 
   var S = {
@@ -137,20 +139,20 @@
     carte: '<path fill-rule="evenodd" d="M12 20h76a8 8 0 0 1 8 8v44a8 8 0 0 1-8 8H12a8 8 0 0 1-8-8V28a8 8 0 0 1 8-8Zm6 16v28h22V36Zm32 2v7h34v-7Zm0 16v7h24v-7Z"/>', note: '<path d="M36 12 84 4v60a15 13 0 1 1-10-12V26l-28 5v43a15 13 0 1 1-10-12Z"/>',
     coeur: '<path d="M50 88C18 64 6 48 6 32 6 18 16 10 28 10c10 0 18 6 22 14 4-8 12-14 22-14 12 0 22 8 22 22 0 16-12 32-44 56Z"/>', point: '<path d="M30 32c0-14 9-22 21-22s21 8 21 20c0 16-16 17-16 32H44c0-20 15-20 15-31 0-5-3-9-8-9s-9 4-9 10Zm14 40h13v14H44Z"/>',
     piece: '<path d="M10 34h22c-8-14 0-24 10-24s18 10 10 24h26v24c14-8 22 0 22 10s-8 18-22 10v14H10Z" transform="translate(-4 0)"/>', oui: '<path d="M8 54 22 40l20 20L80 18l12 12-50 56Z"/>', fil: '<path d="M20 6c40 10-20 40 20 46s34 8 26 18M58 60a14 14 0 1 0 1 0ZM52 84l-8 12M62 86v12M70 82l10 12" fill="none" stroke="currentColor" stroke-width="9" stroke-linecap="round"/>',
-    chut: '<path d="M10 30h30L10 66h30M52 14h22L52 42h22M62 62h24L62 90h24" fill="none" stroke="currentColor" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>', rouleau: '<path d="M10 12h60a8 8 0 0 1 8 8v20a8 8 0 0 1-8 8H10a8 8 0 0 1-8-8V20a8 8 0 0 1 8-8Zm68 14h16v34H50v8h7v28H36V68h6V52h44V34h-8Z"/>', maison: '<path d="M50 8 94 46H82v44H60V62H40v28H18V46H6Z"/>'
+    chut: '<path d="M10 30h30L10 66h30M52 14h22L52 42h22M62 62h24L62 90h24" fill="none" stroke="currentColor" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>', balance: '<path d="M46 6h8v10h28v8h-5l14 34a18 15 0 0 1-36 0l14-34H54v56h16v8H30v-8h16V24H31l14 34a18 15 0 0 1-36 0l14-34h-5v-8h28Zm-19 27L17 58h20Zm46 0L63 58h20Z" fill-rule="evenodd"/>', maison: '<path d="M50 8 94 46H82v44H60V62H40v28H18V46H6Z"/>'
   };
-  var T = [['Première caresse', car >= 1, 'Elle est sur l’accueil', 'coeur'], ['Main douce', car >= 40 && bru <= car / 20, 'Quarante caresses, sans se presser', 'patte'], ['Titulaire', !!permis, 'Il faut un permis', 'carte'], ['Bilingue', L('clins') >= 1, 'Une page parle sa langue', 'oeil'], ['Noctambule', nuit >= 1, 'Revenez avant 5 h du matin', 'lune'],
-    ['Habitué', jours >= 3, 'Trois jours différents', 'maison'], ['Tour complet', vues >= toutes, 'Toutes les pages', 'oui'], ['Curiosité', L('questions') >= 5, 'Cinq questions', 'point'], ['Mélomane', sil >= 60, 'Une minute de silence', 'note'], ['Rouleau', L('rouleau') >= 1, 'Un écran sans poils', 'rouleau'],
-    ['Sans-faute', L('sansfaute') >= 1, 'Le quiz, parfaitement', 'oui'], ['Réflexes', L('ficelle') >= 10, 'Dix esquives', 'fil'], ['Pas de loup', L('chut') >= 4, 'Quatre objets, aucun réveil', 'chut'], ['Bonne mémoire', L('memoire6') > 0 && L('memoire6') <= 12, 'Six paires, douze coups', 'patte'], ['Pièce rendue', L('puzzle3') > 0 || L('puzzle4') > 0, 'Un puzzle terminé', 'piece']];
+  var T = [['Première caresse', car >= 1, 'Elle est sur l’accueil', 'coeur'], ['Main douce', car >= 40 && bru <= car / 20, 'Quarante fois, sans se presser', 'patte'], ['Titulaire', !!permis, 'Il faut un permis', 'carte'], ['Bilingue', L('clins') >= 1, 'Une page parle sa langue', 'oeil'], ['Noctambule', nuit >= 1, 'Revenez avant 5 h du matin', 'lune'],
+    ['Habitué', jours >= 3, 'Venez trois jours différents', 'maison'], ['Tour complet', vues >= toutes, 'Toutes les pages', 'oui'], ['Curiosité', L('questions') >= 5, 'Cinq questions', 'point'], ['Mélomane', sil >= 60, 'Une minute de silence', 'note'], ['Affaire classée', L('interro') >= 20, 'Vingt réponses, aucun aveu', 'balance'],
+    ['Sans-faute', L('sansfaute') >= 1, 'Un quiz parfait', 'oui'], ['Réflexes', L('ficelle') >= 10, 'Dix esquives', 'fil'], ['Pas de loup', L('chut') >= 4, 'Quatre objets, aucun réveil', 'chut'], ['Bonne mémoire', L('memoire6') > 0 && L('memoire6') <= 12, 'Six paires, douze coups', 'patte'], ['Pièce rendue', L('puzzle3') > 0 || L('puzzle4') > 0, 'Un puzzle fini', 'piece']];
   var g = T.filter(function (t) { return t[1]; }).length;
   $('t-titre').textContent = g + ' tampon' + (g > 1 ? 's' : '') + ' sur ' + T.length;
-  $('tampons').innerHTML = T.map(function (t, i) { return '<li class="' + (t[1] ? 'oui' : '') + '"><span class="piece" style="--r:' + ((i * 37) % 23 - 11) + 'deg">' + (t[1] ? '<svg viewBox="0 0 100 100" aria-hidden="true">' + S[t[3]] + '</svg>' : '?') + '</span><b>' + t[0] + '</b>' + (t[1] ? 'Obtenu' : t[2]) + '</li>'; }).join('');
+  $('tampons').innerHTML = T.map(function (t, i) { return '<li class="' + (t[1] ? 'oui' : '') + '"><span class="piece" style="--r:' + ((i * 37) % 23 - 11) + 'deg">' + (t[1] ? '<svg viewBox="0 0 100 100" aria-hidden="true">' + S[t[3]] + '</svg>' : '?') + '</span><b>' + t[0] + '</b>' + (t[1] ? 'Obtenu' : O.lier(t[2])) + '</li>'; }).join('');
   var v = g < 2 ? 'Inconnu au canapé' : g < 5 ? 'À surveiller' : g < 9 ? 'Toléré' : g < 13 ? 'Assez bien vu' : g < 15 ? 'De la famille' : 'Peut s’asseoir';
   $('verdict').textContent = v + '.';
   $('part').addEventListener('click', function () { O.partager({ texte: 'Chacounette tient un dossier sur moi. Verdict : « ' + v + ' », ' + g + ' tampon' + (g > 1 ? 's' : '') + ' sur ' + T.length + '.' }).then(function (m) { $('etat').textContent = m; }); });
   // Effacer demande un second appui
   var sur = false, b = $('eff'); b.addEventListener('click', function () {
-    if (!sur) { sur = true; b.textContent = 'Confirmer : tout effacer'; $('etat').textContent = 'Records, permis et tampons seront perdus.'; setTimeout(function () { if (sur) { sur = false; b.textContent = 'Effacer mon dossier'; $('etat').textContent = ''; } }, 6000); return; }
+    if (!sur) { sur = true; b.textContent = 'Confirmer : tout effacer'; $('etat').textContent = 'Records, permis et tampons seront perdus.'; setTimeout(function () { if (sur) { sur = false; b.textContent = 'Effacer mon dossier'; $('etat').textContent = ''; } }, 6000); return; }
     sur = false; D.effacer(); location.reload();
   });
 })();

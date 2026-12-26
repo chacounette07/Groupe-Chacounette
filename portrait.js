@@ -2,6 +2,7 @@
    La photo est posée sur une grille qu'on déforme (WebGL) : paupières, regard, oreilles, souffle, poil sous le doigt.
    L'image obtenue passe ensuite sous du verre : une goutte qui suit le doigt, et la barre de commande donnée dans reglages.verre.
    Les deux courbent réellement ce qu'il y a dessous, y compris dans Safari, et se rejoignent quand elles se touchent.
+   La goutte grossit l'image, nette ; la barre la dépolit, pour que son texte reste lisible.
    Sans WebGL, la photo reste simplement fixe et la barre garde le verre de la feuille de style.
    Utilisation : var p = Portrait(boite, { verre: element }) ; p.caresse(), p.cligner(), p.fermer(0..1), p.surprise(), p.oreille(0|1)
    Toutes les coordonnées ci-dessous sont celles de la photo d'origine (3024 x 4032). */
@@ -46,7 +47,7 @@ window.Portrait = function (boite, reglages) {
     var COULEUR = 'precision mediump float;uniform sampler2D s;uniform float ombre;varying vec2 t;varying float a;void main(){vec4 c=texture2D(s,t);gl_FragColor=ombre>.5?vec4(.02,.015,.01,1.)*a:c*a;}';
     // Deuxième passe : l'image sous le verre. B = barre (centre, demi-tailles), G = goutte (centre, rayon, étirement)
     var VERRE = '#ifdef GL_FRAGMENT_PRECISION_HIGH\nprecision highp float;\n#else\nprecision mediump float;\n#endif\n' +
-      'uniform sampler2D s;uniform vec2 T,D;uniform vec4 B,G;uniform float r,k;' +
+      'uniform sampler2D s,f;uniform vec2 T,D;uniform vec4 B,G;uniform float r,k;' +
       'float barre(vec2 p){vec2 q=abs(p-B.xy)-B.zw+r;return length(max(q,0.))+min(max(q.x,q.y),0.)-r;}' +
       'float goutte(vec2 p){vec2 v=p-G.xy;float a=dot(v,D);v+=D*a*(1./(1.+G.w)-1.);vec2 w=v-D*dot(v,D);v+=w*G.w*.6;return length(v)-G.z;}' +
       'float champ(vec2 p){float b=B.z>0.?barre(p):1e4,g=G.z>1.?goutte(p):1e4,K=34.*k,h=clamp(.5+.5*(g-b)/K,0.,1.);return mix(g,b,h)-K*h*(1.-h);}' +
@@ -56,17 +57,24 @@ window.Portrait = function (boite, reglages) {
       'vec4 dehors=vec4(c.rgb*(1.-.34*exp(-max(d,0.)/(13.*k))),c.a);' +
       'if(d>1.){gl_FragColor=dehors;return;}' +
       'vec2 e=vec2(1.5,0.);vec2 n=vec2(champ(p+e.xy)-champ(p-e.xy),champ(p+e.yx)-champ(p-e.yx));n/=max(length(n),1e-4);' +
-      'float b=B.z>0.?barre(p):1e4,plat=smoothstep(10.*k,-10.*k,b);' +
+      'float b=B.z>0.?barre(p):1e4,plat=smoothstep(16.*k,0.,b);' +
       'float E=mix(max(14.,G.z/k*.34),24.,plat)*k,t=clamp(1.+d/E,0.,1.),a=1.-sqrt(max(0.,1.-t*t)),F=mix(30.,34.,plat)*k;' +
       'vec2 q=mix(G.xy+(p-G.xy)*.76,p,plat)-n*a*F;' +
-      'vec4 v=vec4(0.);float R=7.*k*plat*(1.-t*.75);' +
-      'if(R>.5){for(int i=0;i<14;i++){float f=float(i),l=sqrt((f+.5)/14.)*R,o=f*2.39996;v+=lire(q+l*vec2(cos(o),sin(o)));}v/=14.;}else v=lire(q);' +
-      'v.r=mix(v.r,lire(q-n*a*F*.09).r,t);v.b=mix(v.b,lire(q+n*a*F*.09).b,t);' +
-      'v.rgb*=1.1;v=mix(v,vec4(.1,.1,.115,1.),.42*plat);' +
+      'vec4 v=lire(q),w=texture2D(f,q/T);' +
+      'v.r=mix(v.r,lire(q-n*a*F*.09).r,t);v.b=mix(v.b,lire(q+n*a*F*.09).b,t);v.rgb*=1.1;' +
+      'float g=dot(w.rgb,vec3(.3,.59,.11));w.rgb=max(mix(vec3(g),w.rgb,1.5),0.);' +
+      'v=mix(v,mix(w,vec4(.115,.115,.13,1.),.52),plat);' +
       'vec2 L=normalize(vec2(-.55,.83));float z=dot(n,L),bord=smoothstep(2.6*k,.2*k,-d),fil=bord*(.16+.95*pow(abs(z),3.));' +
       'float lueur=t*t*(.05+.16*max(z,0.)+.1*max(-z,0.));' +
       'v+=vec4(vec3(fil+lueur),fil*.8+lueur*.6);' +
       'gl_FragColor=mix(dehors,min(v,vec4(1.)),smoothstep(1.,-1.,d));}';
+    // Réduction et flou : l = pas d'un point lu, T = taille de l'image écrite. d = 0 : simple réduction par quatre
+    var FLOU = 'precision mediump float;uniform sampler2D s;uniform vec2 T,l;uniform float d;' +
+      'void main(){vec2 u=gl_FragCoord.xy/T;vec4 c;' +
+      'if(d<.5)c=(texture2D(s,u+l)+texture2D(s,u-l)+texture2D(s,u+l*vec2(1.,-1.))+texture2D(s,u-l*vec2(1.,-1.)))*.25;' +
+      'else{c=texture2D(s,u)*.1006+(texture2D(s,u+l*1.4766)+texture2D(s,u-l*1.4766))*.18627+(texture2D(s,u+l*3.4455)+texture2D(s,u-l*3.4455))*.13693' +
+      '+(texture2D(s,u+l*5.415)+texture2D(s,u-l*5.415))*.07871+(texture2D(s,u+l*7.3848)+texture2D(s,u-l*7.3848))*.03537+(texture2D(s,u+l*9.3555)+texture2D(s,u-l*9.3555))*.01242;}' +
+      'gl_FragColor=c;}';
     var PLEIN = 'attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}';
     function shader(type, code) { var s = gl.createShader(type); gl.shaderSource(s, code); gl.compileShader(s); if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s)); return s; }
     var prog = gl.createProgram();
@@ -77,9 +85,20 @@ window.Portrait = function (boite, reglages) {
     var A = [0, 1, 2]; A.forEach(function (a) { gl.enableVertexAttribArray(a); });
     var lentille = gl.createProgram(); gl.bindAttribLocation(lentille, 0, 'p');
     gl.attachShader(lentille, shader(gl.VERTEX_SHADER, PLEIN)); gl.attachShader(lentille, shader(gl.FRAGMENT_SHADER, VERRE)); gl.linkProgram(lentille);
-    var V = {}; ['s', 'T', 'D', 'B', 'G', 'r', 'k'].forEach(function (n) { V[n] = gl.getUniformLocation(lentille, n); });
+    var V = {}; ['s', 'f', 'T', 'D', 'B', 'G', 'r', 'k'].forEach(function (n) { V[n] = gl.getUniformLocation(lentille, n); });
+    var brume = gl.createProgram(); gl.bindAttribLocation(brume, 0, 'p');
+    gl.attachShader(brume, shader(gl.VERTEX_SHADER, PLEIN)); gl.attachShader(brume, shader(gl.FRAGMENT_SHADER, FLOU)); gl.linkProgram(brume);
+    var W = {}; ['T', 'l', 'd'].forEach(function (n) { W[n] = gl.getUniformLocation(brume, n); });
     var ecran = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, ecran); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
-    var tampon = gl.createFramebuffer(), scene = gl.createTexture();
+    // Images intermédiaires : la scène entière, puis ses copies réduites
+    function cible() { return { f: gl.createFramebuffer(), t: gl.createTexture(), l: 0, h: 0 }; }
+    function dimensionner(c, l, h) {
+      c.l = Math.max(1, Math.round(l)); c.h = Math.max(1, Math.round(h));
+      gl.bindTexture(gl.TEXTURE_2D, c.t); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, c.l, c.h, 0, gl.RGBA, gl.UNSIGNED_BYTE, null);
+      [[gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE], [gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR]].forEach(function (r) { gl.texParameteri(gl.TEXTURE_2D, r[0], r[1]); });
+      gl.bindFramebuffer(gl.FRAMEBUFFER, c.f); gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, c.t, 0);
+    }
+    var scene = cible(), quart = cible(), large = cible(), trouble = cible();
     gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
     gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, true);
 
@@ -154,10 +173,8 @@ window.Portrait = function (boite, reglages) {
       var r = boite.getBoundingClientRect(); L = r.width; Ht = r.height;
       if (!L || !Ht) return;
       toile.width = Math.round(L * dpr); toile.height = Math.round(Ht * dpr);
-      gl.viewport(0, 0, toile.width, toile.height);
-      gl.bindTexture(gl.TEXTURE_2D, scene); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, toile.width, toile.height, 0, gl.RGBA, gl.UNSIGNED_BYTE, null);
-      [[gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE], [gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR]].forEach(function (r) { gl.texParameteri(gl.TEXTURE_2D, r[0], r[1]); });
-      gl.bindFramebuffer(gl.FRAMEBUFFER, tampon); gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, scene, 0);
+      // La copie floue fait un point pour quatre points d'écran, quelle que soit la densité de l'écran
+      dimensionner(scene, toile.width, toile.height); dimensionner(quart, toile.width / 4, toile.height / 4); dimensionner(large, L / 4, Ht / 4); dimensionner(trouble, L / 4, Ht / 4);
       var e = Math.min(L / cadre[2], Ht / cadre[3]);
       // La feuille de style place la photo dans sa boîte, en pourcentage ou en pixels
       var pos = getComputedStyle(image).objectPosition.split(' '), place = function (v, reste) { return parseFloat(v) * (/%$/.test(v) ? reste / 100 : 1); };
@@ -192,8 +209,15 @@ window.Portrait = function (boite, reglages) {
       dernierRegard = temps; reveiller();
     };
     // La goutte de verre : r vise une taille, la position suit le doigt avec un léger retard qui l'étire
-    var go = { x: 0, y: 0, vx: 0, vy: 0, r: 0, vr: 0, cx: 0, cy: 0, cr: 0 };
+    // bornes : la partie de la photo réellement visible. La goutte s'y tient entière, jamais coupée par un bord
+    var go = { x: 0, y: 0, vx: 0, vy: 0, r: 0, vr: 0, cx: 0, cy: 0, cr: 0 }, bornes = null;
+    function mesurer() {
+      var r = boite.getBoundingClientRect(), v = [0, 0, innerWidth, innerHeight], e = boite.parentElement;
+      for (; e && e !== document.body; e = e.parentElement) if (getComputedStyle(e).overflowX !== 'visible') { var c = e.getBoundingClientRect(); v = [Math.max(v[0], c.left), Math.max(v[1], c.top), Math.min(v[2], c.right), Math.min(v[3], c.bottom)]; }
+      bornes = [Math.max(0, v[0] - r.left), Math.max(0, v[1] - r.top), Math.min(L, v[2] - r.left), Math.min(Ht, v[3] - r.top)];
+    }
     api.goutte = function (x, y, rayon) {
+      if (rayon) mesurer();
       if (calme || document.documentElement.classList.contains('opaque')) rayon = 0;
       if (x !== undefined) { if (go.r < 3 && rayon) { go.x = x; go.y = y; go.vx = go.vy = 0; } go.cx = x; go.cy = y; }
       if (go.cr !== rayon) { go.cr = rayon; } dernierGeste = temps; reveiller();
@@ -234,9 +258,13 @@ window.Portrait = function (boite, reglages) {
     }
 
     var barre = reglages.verre;
+    function plein(c, source, dx, dy, flou) {
+      gl.bindFramebuffer(gl.FRAMEBUFFER, c.f); gl.viewport(0, 0, c.l, c.h); gl.bindTexture(gl.TEXTURE_2D, source.t);
+      gl.uniform2f(W.T, c.l, c.h); gl.uniform2f(W.l, dx, dy); gl.uniform1f(W.d, flou); gl.drawArrays(gl.TRIANGLES, 0, 3);
+    }
     function peindre() {
       if (!L || !Ht) return;
-      gl.bindFramebuffer(gl.FRAMEBUFFER, tampon); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT); gl.enable(gl.BLEND); gl.useProgram(prog);
+      gl.activeTexture(gl.TEXTURE0); gl.bindFramebuffer(gl.FRAMEBUFFER, scene.f); gl.viewport(0, 0, scene.l, scene.h); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT); gl.enable(gl.BLEND); gl.useProgram(prog);
       A.forEach(function (a) { gl.enableVertexAttribArray(a); });
       gl.uniform4f(U.ecran, 2 * ex / L, -2 * ey / Ht, 2 * ox / L - 1, 1 - 2 * oy / Ht);
       gl.uniform4f(U.main1, main[0], main[1], main[2], main[3]);
@@ -263,18 +291,21 @@ window.Portrait = function (boite, reglages) {
       gl.bindTexture(gl.TEXTURE_2D, photo);
       parties.forEach(function (p, i) { reg(0, 0, 1, 1, cible[i] * 1.07); dessiner(p.bas); dessiner(p.haut); });
       // Passage sous le verre
-      gl.bindFramebuffer(gl.FRAMEBUFFER, null); gl.disable(gl.BLEND); gl.useProgram(lentille); gl.bindTexture(gl.TEXTURE_2D, scene);
-      gl.disableVertexAttribArray(1); gl.disableVertexAttribArray(2); gl.bindBuffer(gl.ARRAY_BUFFER, ecran); gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
+      gl.disable(gl.BLEND); gl.disableVertexAttribArray(1); gl.disableVertexAttribArray(2); gl.bindBuffer(gl.ARRAY_BUFFER, ecran); gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
       var H = toile.height, bx = 0, by = 0, bw = 0, bh = 0;
       if (barre && !document.documentElement.classList.contains('opaque') && !matchMedia('(prefers-reduced-transparency:reduce)').matches) {
         var c = boite.getBoundingClientRect(), b = barre.getBoundingClientRect(), z = c.width ? L / c.width : 1;
         bw = b.width * z / 2; bh = b.height * z / 2; bx = (b.left - c.left) * z + bw; by = (b.top - c.top) * z + bh;
       }
-      var v = Math.hypot(go.vx, go.vy), et = Math.min(.34, v / 4200);
+      if (bw) { gl.useProgram(brume); plein(quart, scene, 1 / scene.l, 1 / scene.h, 0); plein(large, quart, 1 / large.l, 0, 1); plein(trouble, large, 0, 1 / large.h, 1); }
+      var v = Math.hypot(go.vx, go.vy), et = Math.min(.34, v / 4200), m = go.r * (1 + et) + 4, z4 = bornes || [0, 0, L, Ht];
+      var gx = Math.max(z4[0] + m, Math.min(z4[2] - m, go.x)), gy = Math.max(z4[1] + m, Math.min(z4[3] - m, go.y));
+      gl.bindFramebuffer(gl.FRAMEBUFFER, null); gl.viewport(0, 0, toile.width, H); gl.useProgram(lentille);
+      gl.bindTexture(gl.TEXTURE_2D, scene.t); gl.uniform1i(V.s, 0); gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, trouble.t); gl.uniform1i(V.f, 1);
       gl.uniform2f(V.T, toile.width, H); gl.uniform1f(V.k, dpr); gl.uniform2f(V.D, v ? go.vx / v : 1, v ? -go.vy / v : 0);
       gl.uniform4f(V.B, bx * dpr, H - by * dpr, bw * dpr, bh * dpr); gl.uniform1f(V.r, Math.min(bh, 34) * dpr);
-      gl.uniform4f(V.G, go.x * dpr, H - go.y * dpr, go.r * dpr, et);
-      gl.drawArrays(gl.TRIANGLES, 0, 3);
+      gl.uniform4f(V.G, gx * dpr, H - gy * dpr, go.r * dpr, et);
+      gl.drawArrays(gl.TRIANGLES, 0, 3); gl.activeTexture(gl.TEXTURE0);
     }
     var saute = false;
     function image1(ms) {
@@ -304,20 +335,22 @@ window.Portrait = function (boite, reglages) {
 };
 
 /* Caresser le portrait en glissant dessus. dire(quoi) reçoit : 'caresse', 'dort', 'brusque' ou 'reveil'.
+   La goutte de verre n'existe que tant que le doigt (ou la souris) est sur la photo : elle se referme dès qu'il la quitte.
    Renvoie une fonction qui caresse une fois, pour les boutons. */
 window.Caresses = function (boite, P, dire) {
   'use strict';
   var g = null, calme = 0, dort = false, retour, O = window.Outils;
   function reveil(quoi) { dort = false; calme = 0; P.reveil(); if (quoi) dire(quoi); }
-  function une(cx, cy) {
-    O.haptique(); window.Dossier.plus('caresses'); window.Poils.ajouter(cx, cy, 1);
+  function une() {
+    O.haptique(); window.Dossier.plus('caresses');
     calme++; P.apaiser(.17); boite.classList.toggle('asleep', calme >= 6);
     if (calme >= 6 && !dort) { dort = true; dire('dort'); } else dire(dort ? 'dort' : 'caresse');
     clearTimeout(retour);
     retour = setTimeout(function () { boite.classList.remove('asleep'); if (dort) reveil('reveil'); else calme = 0; }, 6500);
   }
   function dehors(e) { return e.target.closest && e.target.closest('button,a,input,form,.verre'); }
-  function goutte(e, rayon) { var r = boite.getBoundingClientRect(); P.goutte(e.clientX - r.left, e.clientY - r.top, rayon); }
+  function dedans(e, r) { return e.clientX >= r.left && e.clientX <= r.right && e.clientY >= r.top && e.clientY <= r.bottom; }
+  function goutte(e, rayon) { var r = boite.getBoundingClientRect(); if (rayon && dedans(e, r)) P.goutte(e.clientX - r.left, e.clientY - r.top, rayon); else P.goutte(undefined, 0, 0); }
   boite.addEventListener('pointerdown', function (e) { if (dehors(e)) return; g = { x: e.clientX, y: e.clientY, d: 0, t: e.timeStamp }; goutte(e, e.pointerType === 'mouse' ? 58 : 66); });
   boite.addEventListener('pointerleave', function () { if (!g) P.goutte(undefined, 0, 0); });
   addEventListener('pointermove', function (e) {
@@ -326,22 +359,31 @@ window.Caresses = function (boite, P, dire) {
     if (g) goutte(e, e.pointerType === 'mouse' ? 58 : 66); else if (e.pointerType === 'mouse' && boite.contains(e.target)) goutte(e, dehors(e) ? 0 : 44);
     if (!g) return;
     var dx = e.clientX - g.x, dy = e.clientY - g.y;
+    if (!dedans(e, r)) { g.x = e.clientX; g.y = e.clientY; g.glisse = true; return; }
     P.caresse(e.clientX - r.left, e.clientY - r.top, dx, dy);
     g.d += Math.hypot(dx, dy); g.x = e.clientX; g.y = e.clientY;
     if (g.d > 10) g.glisse = true;
-    if (g.d < 150) return;
-    var v = g.d / Math.max(1, e.timeStamp - g.t); g.d = 0; g.t = e.timeStamp;
-    if (v > 2.6) { window.Dossier.plus('brusques'); boite.classList.remove('asleep'); reveil('brusque'); P.surprise(); } else une(e.clientX, e.clientY);
+    if (g.d >= Math.max(80, Math.min(150, r.width * .2))) compter(e);
   }, { passive: true });
+  // Un passage de la main compte pour une caresse, ou pour une brusquerie s'il va trop vite
+  function compter(e) {
+    var v = g.d / Math.max(1, e.timeStamp - g.t); g.d = 0; g.t = e.timeStamp; g.faite = true;
+    if (v > 2.6) { window.Dossier.plus('brusques'); boite.classList.remove('asleep'); reveil('brusque'); P.surprise(); } else une();
+  }
   ['pointerup', 'pointercancel'].forEach(function (t) { addEventListener(t, function (e) {
     if (!g) return;
-    P.goutte(undefined, 0, e.pointerType === 'mouse' && t === 'pointerup' ? 44 : 0);
+    if (e.pointerType === 'mouse' && t === 'pointerup') goutte(e, 44); else P.goutte(undefined, 0, 0);
+    // Une caresse courte compte aussi, une fois le doigt levé
+    if (t === 'pointerup' && !g.faite && g.d > 36) compter(e);
     // Un simple toucher, sans glisser : une oreille répond
     if (t === 'pointerup' && !g.glisse) { var r = boite.getBoundingClientRect(); P.oreille(P.cote(e.clientX - r.left)); }
     g = null;
   }); });
+  // L'écran change (autre app, appel, onglet) pendant le geste : rien ne doit rester dessiné
+  function oublier() { g = null; P.goutte(undefined, 0, 0); }
+  addEventListener('blur', oublier); addEventListener('pagehide', oublier); document.addEventListener('visibilitychange', function () { if (document.hidden) oublier(); });
   return function () {
     var r = boite.getBoundingClientRect(), p = P.point(1060 + Math.random() * 900, 480 + Math.random() * 650) || [r.width / 2, r.height * .3];
-    P.caresse(p[0], p[1], 26, 8); une(r.left + p[0], r.top + p[1]);
+    P.caresse(p[0], p[1], 26, 8); une();
   };
 };
