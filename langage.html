@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Son langage | Chacounette</title>
+<meta name="description" content="Le traducteur de Chacounette : oreilles, yeux, queue. Ce qu’elle dit, et ce qu’il vaut mieux faire ensuite.">
+<meta name="theme-color" content="#f5f5f7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#161617" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://chacounette.fr/langage.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Chacounette">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:title" content="Son langage | Chacounette">
+<meta property="og:description" content="Le traducteur de Chacounette : oreilles, yeux, queue. Ce qu’elle dit, et ce qu’il vaut mieux faire ensuite.">
+<meta property="og:url" content="https://chacounette.fr/langage.html">
+<meta property="og:image" content="https://chacounette.fr/partage.jpeg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.png">
+<link rel="apple-touch-icon" href="icone.png">
+<link rel="manifest" href="site.webmanifest">
+<link rel="stylesheet" href="site.css?v=10">
+<style>@media(prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}
+.head{padding-bottom:clamp(34px,4vw,60px)}
+.trad{position:relative;width:min(1260px,100% - max(32px,var(--bords)));min-height:min(740px,max(640px,82svh));margin-inline:auto;border-radius:var(--rond);overflow:hidden;isolation:isolate;display:grid;align-items:center}
+.trad .dessin{position:absolute;inset:0;z-index:-1;background:var(--herbe);transition:background .4s}
+.trad .dessin svg{position:absolute;left:1%;bottom:0;width:60%;height:94%}
+.trad .cote{--r:34px;margin:24px clamp(16px,2.4vw,32px) 24px auto;width:min(440px,43%);padding:clamp(20px,2vw,28px);display:grid;gap:16px}
+.trad fieldset{border:0;min-width:0}.trad legend{font-size:15px;font-weight:600;letter-spacing:-.016em;margin-bottom:7px}
+.trad .choix{width:100%;display:grid;grid-auto-flow:column;grid-auto-columns:1fr}
+.trad .choix button{padding:9px 4px;font-size:15px;line-height:20px;white-space:nowrap}
+.verdict{border-top:1px solid rgb(120 120 132/.3);padding-top:18px;min-height:11.6em}.verdict h2{font-size:clamp(28px,2.9vw,40px);line-height:1.08}.verdict p{margin-top:10px;font-size:17px;line-height:1.42}.verdict b{font-weight:600}
+@media(max-width:860px){.trad{display:block;min-height:0;padding:88vw 10px 10px}.trad .dessin svg{left:0;bottom:auto;top:0;width:100%;height:92vw}.trad .cote{width:auto;margin:0}}
+@media(max-width:360px){.trad .choix button{font-size:14px}}
+.oreille-g,.oreille-d{transition:transform .45s cubic-bezier(.3,1.5,.5,1);transform-box:view-box}
+.oreille-g{transform-origin:122px 120px}.oreille-d{transform-origin:278px 120px}
+[data-oreilles=tournees] .oreille-g{transform:rotate(-30deg) scaleX(.8)}[data-oreilles=tournees] .oreille-d{transform:rotate(30deg) scaleX(.8)}
+[data-oreilles=aplaties] .oreille-g{transform:rotate(-66deg) translate(6px,22px) scaleY(.8)}[data-oreilles=aplaties] .oreille-d{transform:rotate(66deg) translate(-6px,22px) scaleY(.8)}
+.paupiere{transition:transform .4s}.pupille{transition:transform .4s;transform-box:fill-box;transform-origin:center}
+[data-yeux=mi] .paupiere{transform:translateY(38px)}
+[data-yeux=grands] .pupille{transform:scale(2.5,1.12)}
+.queue-l{fill:none;stroke-linecap:round;stroke-linejoin:round}
+.fouette .queue-l{animation:fouet .42s ease-in-out infinite alternate;transform-origin:430px 470px}
+@keyframes fouet{from{transform:rotate(-9deg)}to{transform:rotate(13deg)}}
+.clin{display:grid;grid-template-columns:7fr 5fr;align-items:center;overflow:clip;padding-right:max(32px,var(--bords)/2,50% - 590px)}
+.clin .pet{height:clamp(480px,56vw,820px);margin:clamp(40px,5vw,80px) 0}
+.clin .txt{display:flex;flex-direction:column;gap:18px}
+.clin .txt p{font-size:19px;line-height:1.42;letter-spacing:-.018em;color:var(--muted)}
+.maintien{position:relative;align-self:start;overflow:hidden;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;min-width:260px;padding-block:18px}
+.maintien i{position:absolute;inset:0;transform:scaleX(0);transform-origin:0;background:rgb(255 255 255/.3)}
+.maintien span{position:relative}
+.clin output{font-size:clamp(24px,2.6vw,32px);font-weight:600;line-height:1.15;letter-spacing:-.03em;min-height:2.4em;display:block}
+@media(max-width:860px){.clin{grid-template-columns:1fr;padding:0}.clin .pet{height:110vw;margin:44px 0 0}.clin .txt{padding:10px var(--bord) clamp(80px,14vw,120px)}}
+.signes .case{min-height:190px;justify-content:flex-start}.signes dt{font-size:clamp(24px,2.3vw,30px);font-weight:600;letter-spacing:-.028em;line-height:1.12}.signes dd{margin-top:10px;color:var(--muted);font-size:17px;line-height:1.42}
+.bento.signes{grid-auto-rows:auto}
+@media(max-width:560px){.signes .case{grid-column:1/-1;min-height:0;padding:24px}}
+@media(max-width:350px){.trad .choix button{padding:9px 0;font-size:13px;letter-spacing:-.03em}}</style>
+<script>try{if(localStorage.getItem('chacounette.opaque'))document.documentElement.classList.add('opaque')}catch(e){}</script>
+</head>
+<body>
+<a class="vh" href="#contenu">Aller au contenu</a>
+<header class="nav" id="haut">
+  <div class="wrap">
+    <a class="brand" href="index.html" aria-label="Chacounette, accueil"><svg viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M2.9 1.9c.3-.6 1-.7 1.5-.3l3.2 2.8a9 9 0 0 1 4.8 0l3.2-2.8c.5-.4 1.2-.3 1.5.3 1 2.1 1.3 4.4.9 6.7.5 1 .8 2 .8 3.1 0 4-3.9 6.8-8.8 6.8s-8.8-2.8-8.8-6.8c0-1.1.3-2.1.8-3.1-.4-2.3-.1-4.6.9-6.7Z"/></svg>Chacounette</a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu" aria-label="Ouvrir le menu"><span class="traits" aria-hidden="true"><i></i><i></i></span></button>
+    <nav class="menu verre" id="menu" aria-label="Navigation principale">
+      <div class="menu-tete"><a class="brand" href="index.html" aria-label="Chacounette, accueil"><svg viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M2.9 1.9c.3-.6 1-.7 1.5-.3l3.2 2.8a9 9 0 0 1 4.8 0l3.2-2.8c.5-.4 1.2-.3 1.5.3 1 2.1 1.3 4.4.9 6.7.5 1 .8 2 .8 3.1 0 4-3.9 6.8-8.8 6.8s-8.8-2.8-8.8-6.8c0-1.1.3-2.1.8-3.1-.4-2.3-.1-4.6.9-6.7Z"/></svg>Chacounette</a><button class="menu-btn" type="button" aria-expanded="true" aria-label="Fermer le menu"><span class="traits" aria-hidden="true"><i></i><i></i></span></button></div>
+      <div class="groupe" style="--i:1"><button type="button" aria-expanded="false" aria-controls="volet0">La connaître</button><div class="panneau verre" id="volet0"><div class="wrap"><ul><li><a href="histoire.html">Son histoire<span>Dix mille ans de préparation.</span></a></li><li><a href="journee.html">Sa journée<span>24 heures, dont 16 de sieste.</span></a></li><li><a href="de-pres.html">De près<span>Oreilles, moustaches, truffe.</span></a></li><li><a href="galerie.html">Galerie<span>Toutes ses photos.</span></a></li><li><a href="index.html#fiche">Fiche technique<span>Et la comparaison qui fâche.</span></a></li></ul><img src="vignettes/IMG_0229.jpeg" alt="" loading="lazy" decoding="async" width="250" height="188"></div></div></div>
+      <div class="groupe ici" style="--i:2"><button type="button" aria-expanded="false" aria-controls="volet1">La comprendre</button><div class="panneau verre" id="volet1"><div class="wrap"><ul><li><a href="mode-emploi.html">Mode d’emploi<span>Où la caresser. Où s’abstenir.</span></a></li><li><a href="langage.html" aria-current="page">Son langage<span>Le traducteur de chat.</span></a></li><li><a href="demandez-lui.html">Demandez-lui<span>Elle répond. À sa manière.</span></a></li><li><a href="faq.html">Questions<span>Tout, ou presque.</span></a></li></ul><img src="vignettes/IMG_0109.jpeg" alt="" loading="lazy" decoding="async" width="250" height="188"></div></div></div>
+      <div class="groupe" style="--i:3"><button type="button" aria-expanded="false" aria-controls="volet2">Jouer</button><div class="panneau verre" id="volet2"><div class="wrap"><ul><li><a href="jeux.html">Tous les jeux<span>Et vos records.</span></a></li><li><a href="quiz.html">Quiz<span>La connaissez-vous vraiment ?</span></a></li><li><a href="memoire.html">Mémoire<span>Retrouvez les paires.</span></a></li><li><a href="puzzle.html">Puzzle<span>Remettez-la en ordre.</span></a></li><li><a href="ficelle.html">La ficelle<span>Elle est plus rapide que vous.</span></a></li><li><a href="chut.html">Chut !<span>Bougez. Sans la réveiller.</span></a></li></ul><img src="vignettes/IMG_0421.jpeg" alt="" loading="lazy" decoding="async" width="250" height="188"></div></div></div>
+      <div class="groupe" style="--i:4"><button type="button" aria-expanded="false" aria-controls="volet3">Emporter</button><div class="panneau verre" id="volet3"><div class="wrap"><ul><li><a href="fonds.html">Fonds d’écran<span>Téléphone, tablette, ordinateur.</span></a></li><li><a href="permis.html">Permis de caresser<span>L’examen est bref.</span></a></li><li><a href="album.html">Ronron, l’album<span>Douze titres. Aucun son.</span></a></li><li><a href="dossier.html">Votre dossier<span>Elle prend des notes.</span></a></li></ul><img src="vignettes/IMG_0410.jpeg" alt="" loading="lazy" decoding="async" width="250" height="188"></div></div></div>
+      <a href="journal.html" style="--i:5">Journal</a>
+    </nav>
+  </div>
+</header>
+<nav class="capsule verre" id="capsule" aria-label="Dans cette rubrique">
+  <a class="capsule-titre" href="#haut">Son langage</a>
+  <button class="capsule-plus" type="button" aria-expanded="false" aria-controls="capsule-liens" aria-label="Les pages voisines"></button>
+  <div class="capsule-liens verre" id="capsule-liens"><a href="mode-emploi.html">Mode d’emploi</a><a href="langage.html" aria-current="page">Son langage</a><a href="demandez-lui.html">Demandez-lui</a><a href="faq.html">Questions</a></div>
+  <a class="btn petit" href="index.html">La caresser</a>
+  <button class="capsule-menu" type="button" aria-expanded="false" aria-controls="menu" aria-label="Ouvrir le menu du site"><span class="traits" aria-hidden="true"><i></i><i></i></span></button>
+</nav>
+<div class="lisiere" aria-hidden="true"></div>
+<main id="contenu">
+<header class="head wrap"><h1>Son langage</h1><p class="lead">Elle ne ronronne pas et parle peu. Tout le reste s’exprime.</p></header>
+<section class="trad" aria-label="Traducteur">
+  <div class="dessin" id="dessin"></div>
+  <div class="cote verre">
+    <fieldset data-reglage="oreilles"><legend>Ses oreilles</legend><div class="choix"><button type="button" value="droites" aria-pressed="true">Droites</button><button type="button" value="tournees">Tournées</button><button type="button" value="aplaties">Aplaties</button></div></fieldset>
+    <fieldset data-reglage="yeux"><legend>Ses yeux</legend><div class="choix"><button type="button" value="ouverts" aria-pressed="true">Ouverts</button><button type="button" value="mi">Mi-clos</button><button type="button" value="grands">Énormes</button><button type="button" value="clos">Fermés</button></div></fieldset>
+    <fieldset data-reglage="queue"><legend>Sa queue</legend><div class="choix"><button type="button" value="haute">Haute</button><button type="button" value="posee" aria-pressed="true">Posée</button><button type="button" value="fouette">Fouette</button></div></fieldset>
+    <div class="verdict" role="status"><h2 id="v-t"></h2><p id="v-p"></p><p id="v-f"></p></div>
+  </div>
+</section>
+<section class="band"><div class="wrap titre"><h2>Les petits signes.</h2><p class="copie">Aucun n’est fortuit.</p></div>
+  <dl class="bento signes">
+    <div class="case" style="--f:var(--soft)"><dt>Elle vous tourne le dos</dt><dd>Elle vous fait confiance. Ou elle boude. Les deux se ressemblent beaucoup.</dd></div>
+    <div class="case" style="--f:var(--soft)"><dt>Elle frotte sa joue</dt><dd>Elle dépose son odeur. Vous voilà enregistré, au même titre que le canapé.</dd></div>
+    <div class="case" style="--f:var(--soft)"><dt>Elle montre son ventre</dt><dd>Elle est détendue. Ce n’est pas une invitation. Ce n’est écrit nulle part, mais ça se paie.</dd></div>
+    <div class="case" style="--f:var(--soft)"><dt>Elle pétrit la couette</dt><dd>Un geste de chaton qui lui est resté. On ne commente pas.</dd></div>
+    <div class="case" style="--f:var(--soft)"><dt>Elle fixe un mur</dt><dd>Elle entend quelque chose que vous n’entendez pas. Ou elle veut vous inquiéter.</dd></div>
+    <div class="case" style="--f:var(--soft)"><dt>Elle ne ronronne pas</dt><dd>Aucune traduction disponible. Voir <a href="album.html">l’album</a>.</dd></div>
+  </dl>
+</section>
+<section class="clin noir">
+  <div class="pet" id="portrait"><picture><source type="image/avif" srcset="produit/tete-p.avif 1200w, produit/tete-l.avif 1800w" sizes="(max-width:860px) 100vw, 56vw"><img src="produit/tete.webp" alt="Chacounette vous regarde de ses yeux verts" width="1800" height="1920" draggable="false" loading="lazy"></picture></div>
+  <div class="txt"><h2 style="font-size:clamp(40px,5vw,72px)">Le clignement lent.</h2><p>La seule phrase de sa langue que vous pouvez prononcer. Regardez-la, fermez les yeux doucement, comptez jusqu’à trois, rouvrez.<sup><a href="#note-1" aria-label="Note 1">1</a></sup></p>
+    <output id="c-dit">À vous de commencer.</output>
+    <button class="btn grand maintien" type="button" id="maintien"><i></i><span>Maintenir, yeux fermés</span></button></div>
+</section>
+<section class="band wrap"><h2>En cas de doute.</h2><p class="copie" style="margin-top:20px;max-width:27em"><strong>Laissez-lui toujours une sortie, n’insistez jamais, et ne la punissez pas.</strong> Si elle change d’habitudes d’un coup, c’est le vétérinaire qu’il faut appeler, pas ce site.</p></section>
+</main>
+<nav class="suite" aria-label="Page suivante"><a href="demandez-lui.html"><span>Ensuite</span><strong>Demandez-lui</strong><em class="fleche">Continuer</em></a></nav>
+<div class="pied-chat"><output aria-live="polite"></output><button type="button" aria-label="Chacounette dort ici. Appuyer pour la déranger."><svg viewBox="0 0 500 226" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><g class="corps"><path d="M96 214C92 150 140 74 236 62c104-12 204 34 232 104 8 20 8 36 2 48Z" fill="#93887a"/><path d="M96 214c0-20 8-38 20-48 90 40 250 44 356 20 2 10 1 20-2 28Z" fill="#7b7165" opacity=".45"/><path d="M250 62Q229.0 99.5 246 140Q247.0 100.5 250 62Z" fill="#51483f"/><path d="M288 62Q276.0 104.9 296 150Q296.0 103.1 288 62Z" fill="#51483f"/><path d="M328 70Q322.2 113.8 344 158Q341.8 110.2 328 70Z" fill="#51483f"/><path d="M366 84Q367.3 126.4 388 164Q384.7 121.6 366 84Z" fill="#51483f"/><path d="M402 104Q408.4 140.5 424 170Q423.6 135.5 402 104Z" fill="#51483f"/><path d="M434 130Q442.3 157.8 450 180Q453.7 154.2 434 130Z" fill="#51483f"/><path d="M214 66Q193.1 90.7 204 118Q206.9 93.3 214 66Z" fill="#51483f"/></g><path class="queue" d="M466 176c22 18 12 44-22 46-64 4-150 4-214-4-16-2-16-22 2-22 66 0 128 2 186-4 20-2 30-20 48-16Z" fill="#7b7165"/><path d="M250 197c-14-1-22 3-22 11 0 7 8 11 20 12 5-7 6-16 2-23Z" fill="#51483f"/><path d="M296 198Q286.0 209.0 296 221Q298.0 209.0 296 198Z" fill="#51483f"/><path d="M340 198Q331.0 209.2 341 222Q343.0 208.8 340 198Z" fill="#51483f"/><path d="M384 195Q376.0 208.7 387 221Q388.0 207.3 384 195Z" fill="#51483f"/><path d="M426 189Q420.2 205.5 434 219Q431.8 202.5 426 189Z" fill="#51483f"/><g class="tete-dort"><g class="oreille-dort-g"><path d="M58 96c-8-26-8-46 0-58 3-5 8-5 12-1 18 14 32 28 42 44Z" fill="#93887a"/><path d="M66 82c-4-14-4-26 0-34 10 8 20 18 28 28Z" fill="#c99c88"/></g><g class="oreille-dort-d"><path d="M148 74c8-22 20-38 32-44 5-2 9 1 10 6 4 20 2 42-6 64Z" fill="#93887a"/><path d="M160 74c6-12 12-22 20-28 2 12 0 26-4 40Z" fill="#c99c88"/></g><path d="M120 66c44 0 82 30 84 76 2 42-34 72-84 74-52 2-90-28-90-70 0-46 42-80 90-80Z" fill="#93887a"/><path d="M112 152c-26-4-52 8-54 30-2 20 22 32 48 33 10 0 16-2 21-6 5 4 13 5 22 4 24-3 42-17 38-36-5-20-30-28-52-24-9 1-14 1-23-1Z" fill="#e6dcc9"/><path d="M118 68Q112.0 88.1 119 112Q122.0 87.9 118 68Z" fill="#51483f"/><path d="M98 70Q93.1 93.0 107 114Q102.9 91.0 98 70Z" fill="#51483f"/><path d="M138 70Q134.1 91.2 131 114Q143.9 92.8 138 70Z" fill="#51483f"/><path d="M76 78Q72.2 97.1 86 112Q79.8 94.9 76 78Z" fill="#51483f"/><path d="M160 78Q157.1 95.1 152 112Q164.9 96.9 160 78Z" fill="#51483f"/><path d="M44 120Q51.6 128.0 62 122Q52.4 120.0 44 120Z" fill="#51483f"/><path d="M36 142Q45.8 150.0 56 143Q46.2 142.0 36 142Z" fill="#51483f"/><path d="M196 118Q185.2 120.1 176 122Q186.8 127.9 196 118Z" fill="#51483f"/><path d="M203 140Q191.4 142.0 182 143Q192.6 150.0 203 140Z" fill="#51483f"/><g class="yeux-clos" fill="none" stroke="#2f2822" stroke-width="5" stroke-linecap="round"><path d="M66 137c9 10 25 11 35 2"/><path d="M137 139c10 9 26 8 35-2"/></g><g class="yeux-ouverts" opacity="0"><ellipse cx="84" cy="135" rx="23" ry="17" fill="#2f2822"/><ellipse cx="84" cy="136" rx="18" ry="13" fill="#a8b877"/><ellipse cx="85" cy="136" rx="5" ry="12" fill="#17130f"/><circle cx="90" cy="130" r="3" fill="#fff"/><ellipse cx="155" cy="135" rx="23" ry="17" fill="#2f2822"/><ellipse cx="155" cy="136" rx="18" ry="13" fill="#a8b877"/><ellipse cx="154" cy="136" rx="5" ry="12" fill="#17130f"/><circle cx="160" cy="130" r="3" fill="#fff"/></g><path d="M119 172c-7 0-15-6-16-11-1-5 5-7 16-7s17 2 16 7c-1 5-9 11-16 11Z" fill="#b9745c"/><path d="M119 172v7m0 0c-4 8-14 9-20 3m20-3c4 8 14 9 20 3" fill="none" stroke="#2f2822" stroke-width="3.4" stroke-linecap="round"/><g fill="none" stroke="#b3a894" stroke-width="2.2" stroke-linecap="round"><path d="M78 172C50 168 28 168 6 174"/><path d="M78 180c-24 0-44 6-62 16"/><path d="M162 172c28-5 50-5 70 0"/><path d="M162 180c24-1 42 3 58 10"/></g></g><path d="M150 222c-14 0-26-6-24-16 2-11 20-14 38-12 18 1 32 8 31 18-1 9-20 10-45 10Z" fill="#c8bba4"/><path d="M146 210v9m14-9v9" stroke="#7b7165" stroke-width="3" stroke-linecap="round"/></svg></button></div>
+<footer id="pied"><div class="wrap">
+  <ol class="notes"><li class="libre">Repères tirés de <a href="https://cats.org.uk/help-and-advice/cat-body-language" rel="noopener">Cats Protection</a> et de la <a href="https://www.rspca.org.uk/adviceandwelfare/pets/cats/behaviour/understanding" rel="noopener">RSPCA</a>. Les remarques désobligeantes sont de nous.</li><li id="note-1"><span>Une équipe de l’université du Sussex a observé que les chats répondent davantage par des clignements quand leur humain cligne lentement des yeux, et qu’ils s’approchent plus volontiers de la main d’une personne qui l’a fait. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7536207/" rel="noopener">Humphrey et al., 2020</a>.</span></li></ol>
+  <nav class="fil" aria-label="Fil d’Ariane"><a href="index.html" aria-label="Accueil"><svg viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M2.9 1.9c.3-.6 1-.7 1.5-.3l3.2 2.8a9 9 0 0 1 4.8 0l3.2-2.8c.5-.4 1.2-.3 1.5.3 1 2.1 1.3 4.4.9 6.7.5 1 .8 2 .8 3.1 0 4-3.9 6.8-8.8 6.8s-8.8-2.8-8.8-6.8c0-1.1.3-2.1.8-3.1-.4-2.3-.1-4.6.9-6.7Z"/></svg></a><span>La comprendre</span><span aria-current="page">Son langage</span></nav>
+  <div class="colonnes"><div><h2><button type="button" aria-controls="pied0">La connaître</button></h2><ul id="pied0"><li><a href="histoire.html">Son histoire</a></li><li><a href="journee.html">Sa journée</a></li><li><a href="de-pres.html">De près</a></li><li><a href="galerie.html">Galerie</a></li><li><a href="index.html#fiche">Fiche technique</a></li><li><a href="journal.html">Journal</a></li></ul></div><div><h2><button type="button" aria-controls="pied1">La comprendre</button></h2><ul id="pied1"><li><a href="mode-emploi.html">Mode d’emploi</a></li><li><a href="langage.html" aria-current="page">Son langage</a></li><li><a href="demandez-lui.html">Demandez-lui</a></li><li><a href="faq.html">Questions</a></li></ul></div><div><h2><button type="button" aria-controls="pied2">Jouer</button></h2><ul id="pied2"><li><a href="jeux.html">Tous les jeux</a></li><li><a href="quiz.html">Quiz</a></li><li><a href="memoire.html">Mémoire</a></li><li><a href="puzzle.html">Puzzle</a></li><li><a href="ficelle.html">La ficelle</a></li><li><a href="chut.html">Chut !</a></li></ul></div><div><h2><button type="button" aria-controls="pied3">Emporter</button></h2><ul id="pied3"><li><a href="fonds.html">Fonds d’écran</a></li><li><a href="permis.html">Permis de caresser</a></li><li><a href="album.html">Ronron, l’album</a></li><li><a href="dossier.html">Votre dossier</a></li></ul></div></div>
+  <p class="autres">D’autres façons de la voir : ouvrez un sachet, ou <a href="mode-emploi.html">asseyez-vous et attendez</a>.</p>
+  <div class="bas"><p>© 2026 Chacounette. Tous droits réservés, surtout sur le canapé.</p>
+  <ul><li><a href="dossier.html">Confidentialité</a></li><li><a href="permis.html">Conditions de caresse</a></li><li><a href="faq.html">Réclamations</a></li></ul>
+  <span class="reglage" hidden><span id="opaque-t">Réduire la transparence</span><button class="switch" id="opaque" type="button" role="switch" aria-checked="false" aria-labelledby="opaque-t"></button></span></div>
+</div></footer>
+<script src="donnees.js"></script>
+<script src="site.js?v=10"></script>
+<script src="chat.js?v=10"></script>
+<script src="portrait.js?v=10"></script>
+<script>
+(function () {
+  var O = window.Outils, Chat = window.Chat, $ = function (i) { return document.getElementById(i); };
+  /* ---- Le traducteur ---- */
+  var C = Chat.couleurs, QUEUE = {
+    haute: 'M430 470C500 470 520 420 508 340S486 200 520 150C534 130 552 128 562 142',
+    posee: 'M430 480C500 492 580 486 596 440C606 408 580 392 556 402',
+    fouette: 'M430 474C500 480 540 440 536 392S566 318 606 336'
+  };
+  var corps = '<g class="queue-g"><path class="queue-l" stroke="' + C.poil + '" stroke-width="44"/><path class="queue-l bagues" stroke="' + C.raie + '" stroke-width="44" stroke-dasharray="15 34" stroke-dashoffset="-120" style="stroke-linecap:butt"/></g>' +
+    '<path d="M330 330c80 0 118 60 134 130 8 36 10 70 8 110H188c-2-40 0-74 8-110 16-70 54-130 134-130Z" fill="' + C.poil + '"/><path d="M330 392c38 0 52 34 52 78 0 40-6 72-16 100h-72c-10-28-16-60-16-100 0-44 14-78 52-78Z" fill="' + C.ventre + '"/>' +
+    '<g stroke="' + C.raie + '" stroke-width="13" stroke-linecap="round"><path d="M206 452l40 8M196 496l42 6M192 540l40 4M454 452l-40 8M464 496l-42 6M468 540l-40 4"/></g>' +
+    '<g class="tete" transform="translate(106 26) scale(1.12)">' + Chat.tete('v') + '</g>';
+  $('dessin').innerHTML = Chat.svg('0 0 660 570', corps, 'preserveAspectRatio="xMidYMax meet" aria-hidden="true"');
+  var etat = { oreilles: 'droites', yeux: 'ouverts', queue: 'posee' }, d = $('dessin');
+  // Du signe le plus urgent au plus paisible : la première règle qui convient l'emporte
+  var REGLES = [
+    [{ oreilles: 'aplaties', queue: 'fouette' }, 'Reculez.', 'Elle est furieuse, et elle a prévenu.', 'éloignez-vous, sans geste brusque et sans argumenter.', '#f1c7bd'],
+    [{ oreilles: 'aplaties', yeux: 'grands' }, 'Elle a peur.', 'Quelque chose l’inquiète vraiment. Ce n’est pas le moment d’être drôle.', 'laissez-lui une cachette et du calme.', '#e9d3c0'],
+    [{ oreilles: 'aplaties', yeux: 'clos' }, 'Elle supporte.', 'Elle attend que ça passe. « Ça », c’est probablement vous.', 'arrêtez, tout simplement.', '#e9d3c0'],
+    [{ oreilles: 'aplaties' }, 'Non.', 'C’est une réponse complète.', 'retirez votre main. Lentement.', '#f1c7bd'],
+    [{ queue: 'fouette', yeux: 'grands' }, 'Elle va bondir.', 'Une proie est repérée. Il peut s’agir de vos orteils.', 'sacrifiez une ficelle, pas un pied.', '#f3e1c4'],
+    [{ queue: 'fouette', yeux: 'clos' }, 'Elle ne dort pas.', 'Elle fait semblant, et vous venez de l’agacer.', 'éloignez-vous comme si vous aviez cru à la sieste.', '#f3e1c4'],
+    [{ queue: 'fouette' }, 'Vous l’agacez.', 'Une queue qui bat n’est pas une queue contente. Vous confondez avec un chien.', 'cessez ce que vous faites. Quoi que ce soit.', '#f3e1c4'],
+    [{ oreilles: 'tournees', yeux: 'clos' }, 'Elle dort. À moitié.', 'Une oreille reste de garde, même pendant la sieste.', 'marchez comme si le parquet était en sucre.', '#d6e0ea'],
+    [{ oreilles: 'tournees', yeux: 'grands' }, 'Elle a entendu quelque chose.', 'Vous n’avez rien entendu. C’est bien ce qui l’ennuie.', 'écoutez avec elle. Ne posez pas de question.', '#f3e1c4'],
+    [{ oreilles: 'tournees' }, 'Elle vous écoute.', 'Et elle a déjà choisi de ne pas répondre.', 'continuez à parler, si cela vous fait du bien.', '#d6e0ea'],
+    [{ queue: 'haute', yeux: 'mi' }, 'Elle vous aime bien.', 'Queue haute et regard doux : c’est le maximum prévu par le modèle.', 'clignez lentement des yeux. Et n’en parlez à personne.', '#dfe9cf'],
+    [{ queue: 'haute', yeux: 'grands' }, 'On joue ?', 'Ce n’est pas une question.', 'trouvez une <a href="ficelle.html">ficelle</a>.', '#dfe9cf'],
+    [{ queue: 'haute', yeux: 'clos' }, 'Position inconnue.', 'Debout, queue haute, yeux fermés. Même elle se demande ce qu’elle fait.', 'prenez une photo.', '#dfe9cf'],
+    [{ queue: 'haute' }, 'Elle est contente de vous voir.', 'Ou c’est l’heure de la gamelle. Les signes sont identiques.', 'tendez la main et attendez.', '#dfe9cf'],
+    [{ yeux: 'grands' }, 'Il fait sombre. Ou c’est louche.', 'Les pupilles s’ouvrent dans la pénombre, quand elle joue et quand elle a peur. Regardez le reste.', 'vérifiez la lumière, puis votre conscience.', '#f3e1c4'],
+    [{ yeux: 'mi' }, 'Elle est bien.', 'Regard mi-clos, oreilles droites : elle est détendue. Ne gâchez rien.', 'clignez lentement, et taisez-vous.', '#dfe9cf'],
+    [{ yeux: 'clos' }, 'Elle dort.', 'Aucun message. Il reste quelques heures.', 'rien. Vous êtes doué pour ça.', '#d6e0ea'],
+    [{}, 'Elle vous observe.', 'Rien ne presse. Le jugement prend le temps qu’il faut.', 'soutenez son regard, mais pas trop.', '#dfe9cf']
+  ];
+  var sombre = matchMedia('(prefers-color-scheme:dark)');
+  function traduire() {
+    d.dataset.oreilles = etat.oreilles; d.dataset.yeux = etat.yeux; d.classList.toggle('fouette', etat.queue === 'fouette'); d.classList.toggle('tete-close', etat.yeux === 'clos');
+    d.querySelectorAll('.queue-l').forEach(function (q) { q.setAttribute('d', QUEUE[etat.queue]); });
+    var r = REGLES.filter(function (x) { return Object.keys(x[0]).every(function (k) { return x[0][k] === etat[k]; }); })[0];
+    $('v-t').textContent = r[1]; $('v-p').textContent = r[2]; $('v-f').innerHTML = '<b>Que faire :</b> ' + r[3];
+    d.style.background = sombre.matches ? 'color-mix(in srgb,' + r[4] + ' 24%,#0b0c0a)' : r[4];
+  }
+  document.querySelectorAll('.trad fieldset').forEach(function (f) {
+    f.addEventListener('click', function (e) {
+      var b = e.target.closest('button'); if (!b) return;
+      f.querySelectorAll('button').forEach(function (x) { x.setAttribute('aria-pressed', x === b); });
+      etat[f.dataset.reglage] = b.value; O.haptique(); traduire();
+    });
+  });
+  sombre.addEventListener('change', traduire); traduire();
+
+  /* ---- Le clignement lent ---- */
+  var P = window.Portrait($('portrait')), b = $('maintien'), barre = b.querySelector('i'), dit = $('c-dit'), t0 = 0, anim, essais = 0;
+  addEventListener('pointermove', function (e) { var r = $('portrait').getBoundingClientRect(); if (e.pointerType === 'mouse' && r.top < innerHeight && r.bottom > 0) P.regarder(e.clientX - r.left, e.clientY - r.top); }, { passive: true });
+  function suivre(t) { if (!t0) return; barre.style.transform = 'scaleX(' + Math.min(1, (performance.now() - t0) / 3000) + ')'; anim = requestAnimationFrame(suivre); }
+  function debut(e) { if (t0) return; if (e.pointerId !== undefined) try { b.setPointerCapture(e.pointerId); } catch (x) {} t0 = performance.now(); dit.textContent = 'Un. Deux. Trois.'; suivre(); }
+  function fin() {
+    if (!t0) return; var s = (performance.now() - t0) / 1000; t0 = 0; cancelAnimationFrame(anim); barre.style.transform = '';
+    if (s < 1.6) { dit.textContent = 'Trop rapide. Elle a cru à une poussière.'; P.oreille(1); return; }
+    if (s > 8) { dit.textContent = 'Vous vous êtes endormi. Elle respecte.'; P.cligner(true); return; }
+    essais++; O.haptique();
+    if (essais === 1 || Math.random() < .3) { dit.textContent = 'Elle a vu. Elle réfléchit. Recommencez.'; P.oreille(0); return; }
+    dit.textContent = 'Attendez…';
+    setTimeout(function () { P.cligner(true); setTimeout(function () { window.Dossier.plus('clins'); dit.textContent = 'Elle a répondu. C’est noté dans votre dossier.'; }, 1300); }, 900);
+  }
+  b.addEventListener('pointerdown', debut); b.addEventListener('pointerup', fin); b.addEventListener('pointercancel', fin); b.addEventListener('contextmenu', function (e) { e.preventDefault(); });
+  b.addEventListener('keydown', function (e) { if ((e.key === ' ' || e.key === 'Enter') && !e.repeat) { e.preventDefault(); debut(e); } });
+  b.addEventListener('keyup', function (e) { if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); fin(); } }); b.addEventListener('blur', fin);
+})();
+</script>
+</body>
+</html>
