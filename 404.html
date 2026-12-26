@@ -54,7 +54,31 @@
 <script>
 (function () {
   var O = window.Outils, n = 0, d = document.getElementById('dit'), e = document.getElementById('elle'), p = e.querySelectorAll('.pupille');
-  var R = ['Elle regarde ailleurs.', 'Elle demande de quel pot vous parlez.', 'Elle était à la fenêtre. Personne ne peut le confirmer.', 'Elle se lèche une patte. Il y a de la terre dessus.', 'Elle propose d’accuser le vent.', 'Elle ne dira plus rien sans sachet fraîcheur.'];
+  // L'interrogatoire, dans l'ordre : innocente, trop précise, franchement suspecte
+  var R = [
+    'Elle regarde ailleurs.',
+    'Un 404 ? Elle voudrait savoir si ça se mange.',
+    'Elle demande de quel pot vous parlez.',
+
+    'Elle ne sait pas ce qu’est une URL. Il y a une faute dans la vôtre.',
+    'Elle n’a pas compris la question. La requête HTTP, si.',
+    'Elle ne connaît ni le DNS, ni le cache, ni le CDN. C’est le cache.',
+    'Le vôtre, pour être précise. Elle l’a vu traîner près de la page.',
+    'Elle soupçonne aussi un vieux lien, un moteur de recherche et le facteur.',
+    'Elle prenait « proxy » pour une marque de croquettes. Elle en a configuré deux.',
+    'Le pare-feu ? Elle dort devant. Le port 443 est ouvert, elle a vérifié.',
+
+    'Quelqu’un a renommé un fichier à 3 h 04. Vous n’aviez pas demandé l’heure.',
+    'Elle ignore ce qu’est un commit. Le dernier s’appelait « corrections diverses ».',
+    'Elle n’a jamais touché à GitHub Pages. C’était déjà réglé comme ça.',
+    'La seule branche qu’elle connaisse est celle du sapin. Il est tombé aussi.',
+    'Elle n’a rien déployé. Et ça n’a pris que 41 secondes.',
+    'Elle suggère une redirection 301 vers la gamelle. Permanente.',
+    'Elle a relu les logs. Rien sur elle. Plus maintenant.',
+    'Elle ne dira plus rien sans avocat, sans sachet fraîcheur et sans accès root.',
+    'Requête reçue, route introuvable, 404 renvoyé. Elle dit ça au hasard.',
+    'Mais au fait, c’est quoi, un 404 ?'
+  ];
   function regard(x, y) { p[0].style.transform = 'translate(' + x + 'px,' + y + 'px)'; p[1].style.transform = 'translate(' + -x + 'px,' + y + 'px)'; }
   regard(16, -6);
   document.getElementById('int').addEventListener('click', function () {
