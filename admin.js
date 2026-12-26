@@ -5,6 +5,10 @@
   // Interdit d'afficher cette page à l'intérieur d'un autre site
   if (window.top !== window.self) { document.body.textContent = ''; return; }
 
+  // Le contenu est préparé sur la branche par défaut (main). Le site public est la branche ci-dessous :
+  // elle reçoit soit une copie du vrai site, soit la page d'attente (maintenance.html).
+  var BRANCHE_PUBLIEE = 'Maintenance';
+  var FICHIERS_ATTENTE = ['admin.html', 'admin.js', 'IMG_0358.jpeg', 'favicon.png', 'icone.png', '.nojekyll'];
   var API = 'https://api.github.com';
   var VERROU_MS = 30 * 60 * 1000;
   var $ = function (id) { return document.getElementById(id); };
@@ -12,6 +16,7 @@
   var data = null;           // contenu en cours de modification
   var changements = [];      // résumé des modifications non publiées
   var nouvelles = {};        // fichier -> { grande: Blob, petite: Blob, url }
+  var site = null;           // { ouvert, aJour } : ce que voient les visiteurs
   var onglet = 'journal', edition = null, occupe = false, minuteur = null;
 
   // ---------- Petits outils ----------
@@ -73,10 +78,10 @@
     e.code = r.status;
     throw e;
   }
-  async function tete() {
-    var ref = await api('/git/ref/heads/' + branche.split('/').map(encodeURIComponent).join('/'));
+  async function tete(nom, racine) {
+    var ref = await api('/git/ref/heads/' + (nom || branche).split('/').map(encodeURIComponent).join('/'));
     var commit = await api('/git/commits/' + ref.object.sha);
-    var arbre = await api('/git/trees/' + commit.tree.sha + '?recursive=1');
+    var arbre = await api('/git/trees/' + commit.tree.sha + (racine ? '' : '?recursive=1'));
     return { commit: ref.object.sha, arbre: commit.tree.sha, fichiers: arbre.tree };
   }
   function trouver(fichiers, chemin) {
@@ -105,6 +110,63 @@
     entete = lu.entete; data = lu.data; shaDonnees = f.sha;
     changements = []; edition = null;
     Object.keys(nouvelles).forEach(function (k) { if (!nouvelles[k].publiee) delete nouvelles[k]; });
+    await lireEtat();
+  }
+
+  // ---------- Site ouvert ou page d'attente ----------
+  function parNom(fichiers) {
+    var o = {};
+    fichiers.forEach(function (f) { o[f.path] = f; });
+    return o;
+  }
+  // Liste des fichiers que la branche publiée doit contenir
+  function voulu(source, publie, ouvert) {
+    var s = parNom(source.fichiers), p = parNom(publie.fichiers), liste = [];
+    ['index.html', 'maintenance.html', 'admin.html', 'admin.js', 'donnees.js'].forEach(function (n) {
+      if (!s[n]) throw new Error('Il manque ' + n + ' dans la branche ' + branche + '. Rien n’a été changé.');
+    });
+    // Sans CNAME, chacounette.fr ne mènerait plus au site
+    var domaine = p.CNAME || s.CNAME;
+    if (!domaine) throw new Error('Il manque le fichier CNAME (adresse du site). Rien n’a été changé.');
+    function garder(f, nom) { liste.push({ path: nom || f.path, mode: f.mode, type: f.type, sha: f.sha }); }
+    if (ouvert) {
+      source.fichiers.forEach(function (f) {
+        if (['.github', 'CNAME', 'maintenance.html'].indexOf(f.path) < 0) garder(f);
+      });
+    } else {
+      garder(s['maintenance.html'], 'index.html');
+      garder(s['maintenance.html'], '404.html');
+      FICHIERS_ATTENTE.forEach(function (n) { if (s[n]) garder(s[n]); });
+    }
+    garder(domaine, 'CNAME');
+    return liste;
+  }
+  function identique(liste, publie) {
+    var p = parNom(publie.fichiers);
+    return liste.length === publie.fichiers.length && liste.every(function (f) { return p[f.path] && p[f.path].sha === f.sha; });
+  }
+  async function lireEtat() {
+    site = null;
+    if (dossier || branche === BRANCHE_PUBLIEE) return;
+    var source = await tete(branche, true), publie;
+    try { publie = await tete(BRANCHE_PUBLIEE, true); } catch (e) { if (e.code === 404) return; throw e; }
+    // Le vrai site contient donnees.js, la page d'attente non
+    var ouvert = publie.fichiers.some(function (f) { return f.path === 'donnees.js'; });
+    try { site = { ouvert: ouvert, aJour: identique(voulu(source, publie, ouvert), publie) }; }
+    catch (e) { site = { ouvert: ouvert, aJour: true, probleme: e.message }; }
+  }
+  async function mettreEnLigne(ouvert) {
+    var source = await tete(branche, true), publie = await tete(BRANCHE_PUBLIEE, true);
+    var liste = voulu(source, publie, ouvert);
+    if (!identique(liste, publie)) {
+      var arbre = await api('/git/trees', { tree: liste });
+      var commit = await api('/git/commits', {
+        message: 'Administration : ' + (ouvert ? 'site en ligne' : 'page d’attente') + ' (' + branche + ' ' + source.commit.slice(0, 7) + ')',
+        tree: arbre.sha, parents: [publie.commit]
+      });
+      await api('/git/refs/heads/' + encodeURIComponent(BRANCHE_PUBLIEE), { sha: commit.sha, force: false }, 'PATCH');
+    }
+    site = { ouvert: ouvert, aJour: true };
   }
 
   async function publier() {
@@ -283,6 +345,42 @@
     return form;
   }
 
+  // Un premier appui demande confirmation, le second agit
+  function confirmer(b, question, action) {
+    if (b.dataset.sur) { b.textContent = b.dataset.sur; delete b.dataset.sur; action(); return; }
+    b.dataset.sur = b.textContent; b.textContent = question;
+    setTimeout(function () { if (b.dataset.sur) { b.textContent = b.dataset.sur; delete b.dataset.sur; } }, 4000);
+  }
+  function afficherSite() {
+    var z = $('site'), actions = el('div', { className: 'row' });
+    z.textContent = ''; z.hidden = !site;
+    if (!site) return;
+    function changer(ouvert, fini) {
+      return async function () {
+        await mettreEnLigne(ouvert); afficher();
+        dire(fini + ' Le changement est visible en quelques minutes (parfois 10, à cause du cache).');
+      };
+    }
+    function libre() {
+      if (!changements.length && edition === null) return true;
+      dire('Publie ou annule d’abord tes changements en cours.', true); return false;
+    }
+    if (!site.probleme) {
+      if (site.ouvert && !site.aJour) actions.append(el('button', { className: 'btn', type: 'button', textContent: 'Mettre le site à jour', clic: function (ev) {
+        if (libre()) pendant(ev.currentTarget, 'Mise à jour…', changer(true, 'Site mis à jour.'));
+      } }));
+      actions.append(el('button', { id: 'basculer', className: site.ouvert ? 'btn line' : 'btn', type: 'button', textContent: site.ouvert ? 'Afficher la page d’attente' : 'Ouvrir le site', clic: function (ev) {
+        var b = ev.currentTarget, ouvrir = !site.ouvert;
+        if (libre()) confirmer(b, ouvrir ? 'Confirmer l’ouverture' : 'Confirmer la page d’attente', function () {
+          pendant(b, 'En cours…', changer(ouvrir, ouvrir ? 'Le site est ouvert.' : 'La page d’attente est affichée.'));
+        });
+      } }));
+    }
+    z.append(el('h2', { textContent: site.ouvert ? 'Le site est ouvert' : 'Page d’attente affichée' }),
+      el('p', { className: 'aide', textContent: site.probleme || (!site.ouvert ? 'Les visiteurs voient « Modifications en cours ». Ce que tu publies est gardé pour l’ouverture.' :
+        site.aJour ? 'Les visiteurs voient le site complet.' : 'Des changements enregistrés ne sont pas encore visibles.') }), actions);
+  }
+
   function afficher() {
     var ecran = ecrans[onglet], zone = $('zone');
     $('connexion').hidden = !!cle; $('bureau').hidden = !cle; $('sortir').hidden = !cle;
@@ -291,6 +389,7 @@
     $('etat').textContent = changements.length + (changements.length > 1 ? ' changements non publiés' : ' changement non publié');
     zone.textContent = '';
     if (!cle || !data) return;
+    afficherSite();
     if (edition !== null) { zone.append(formulaire(ecran, edition)); return; }
     zone.append(el('div', { className: 'tete' }, el('h2', { textContent: ecran.titre }), el('button', { className: 'btn', type: 'button', textContent: ecran.ajout, clic: function () { edition = -1; afficher(); } })));
     if (ecran.aide) zone.append(el('p', { className: 'aide', textContent: ecran.aide }));
@@ -349,19 +448,24 @@
     if (edition !== null) return dire('Valide ou annule d’abord le formulaire ouvert.', true);
     pendant(ev.currentTarget, 'Publication…', async function () {
       await publier();
+      var suite = 'Le site se met à jour en quelques minutes (parfois 10, à cause du cache).';
+      if (site && !site.ouvert) suite = 'Ce sera visible à l’ouverture du site.';
+      if (site && site.ouvert) {
+        try { await mettreEnLigne(true); }
+        catch (e) {
+          site.aJour = false; afficher();
+          throw new Error('Tes changements sont enregistrés, mais pas encore visibles. Touche « Mettre le site à jour ». ' + e.message);
+        }
+      }
       afficher();
-      dire('Publié. Le site se met à jour en quelques minutes (parfois 10, à cause du cache).');
+      dire('Publié. ' + suite);
     });
   });
   $('annuler').addEventListener('click', function (ev) {
     var b = ev.currentTarget;
-    if (!b.dataset.sur) {
-      b.dataset.sur = '1'; b.textContent = 'Confirmer l’annulation';
-      setTimeout(function () { delete b.dataset.sur; if (!b.disabled) b.textContent = 'Tout annuler'; }, 4000);
-      return;
-    }
-    delete b.dataset.sur; b.textContent = 'Tout annuler';
-    pendant(b, 'Annulation…', async function () { await charger(); afficher(); dire('Changements annulés.'); });
+    confirmer(b, 'Confirmer l’annulation', function () {
+      pendant(b, 'Annulation…', async function () { await charger(); afficher(); dire('Changements annulés.'); });
+    });
   });
   $('sortir').addEventListener('click', function () {
     if (occupe) return;
