@@ -158,7 +158,7 @@ table:not(.cmp) .other,table:not(.cmp) thead{display:none}
 @media(max-width:520px){.gallery{columns:1}}
 .shot{display:block;width:100%;margin-bottom:12px;padding:0;border:0;background:var(--soft);cursor:zoom-in;break-inside:avoid;overflow:hidden}
 .shot img{width:100%;height:auto}
-.shot:last-child img{aspect-ratio:1;object-fit:cover;object-position:50% 55%}
+.shot[data-full="IMG_0413.jpeg"] img{aspect-ratio:1;object-fit:cover;object-position:50% 55%}
 .lightbox{border:0;width:100%;height:100%;max-width:none;max-height:none;background:#000;color:#fff}
 .lb-stage{position:absolute;inset:0;overflow:hidden;touch-action:none;display:flex;align-items:center;justify-content:center;padding:calc(68px + env(safe-area-inset-top)) 76px calc(92px + env(safe-area-inset-bottom));-webkit-user-select:none;user-select:none}
 .lb-stage img{max-width:100%;max-height:100%;object-fit:contain;-webkit-user-drag:none;-webkit-touch-callout:none;will-change:transform}
@@ -335,6 +335,31 @@ window.Outils = (function () {
 })();
 
   (function () {
+    // La galerie suit la liste "photos" de donnees.js (modifiée depuis la page d'administration)
+    (function () {
+      var D = window.CHACOUNETTE, box = document.querySelector('.gallery');
+      if (!D || !D.photos || !D.photos.length) return;
+      var deja = {};
+      box.querySelectorAll('.shot').forEach(function (b) { deja[b.dataset.full] = b; b.remove(); });
+      D.photos.forEach(function (p, n) {
+        var b = deja[p.file], im;
+        if (!b) {
+          b = document.createElement('button');
+          b.className = 'shot'; b.type = 'button';
+          b.dataset.full = p.file;
+          b.setAttribute('aria-haspopup', 'dialog');
+          im = document.createElement('img');
+          im.decoding = 'async';
+          if (n > 2) im.loading = 'lazy';
+          if (p.largeur && p.hauteur) { im.width = p.largeur; im.height = p.hauteur; }
+          im.src = 'vignettes/' + p.file;
+          b.appendChild(im);
+        }
+        b.dataset.caption = p.caption;
+        b.querySelector('img').alt = p.alt || p.caption;
+        box.appendChild(b);
+      });
+    })();
     var shots = Array.prototype.slice.call(document.querySelectorAll('.shot'));
     var dlg = document.getElementById('lightbox');
     var stage = document.getElementById('lb-stage');
