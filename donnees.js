@@ -57,6 +57,12 @@ window.CHACOUNETTE = {
   ],
   "journal": [
     {
+      "date": "2026-12-26",
+      "titre": "Le site s’agrandit.",
+      "texte": "Des jeux, un permis, un traducteur et un album silencieux. Chacounette a dormi pendant tous les travaux.",
+      "photo": "IMG_0358.jpeg"
+    },
+    {
       "date": "2026-12-25",
       "titre": "Nouvelle adresse.",
       "texte": "Le site s’installe sur chacounette.fr et change de tête. Chacounette, non."
@@ -69,7 +75,8 @@ window.CHACOUNETTE = {
     {
       "date": "2026-09-19",
       "titre": "La galerie est en ligne.",
-      "texte": "Huit photos. Chacounette n’en a validé aucune, mais ne s’y est pas opposée."
+      "texte": "Huit photos. Chacounette n’en a validé aucune, mais ne s’y est pas opposée.",
+      "photo": "IMG_0109.jpeg"
     },
     {
       "date": "2026-09-19",
@@ -165,6 +172,116 @@ window.CHACOUNETTE = {
       ],
       "reponse": 1,
       "explication": "Tendez la main et attendez qu’elle décide."
+    },
+    {
+      "question": "Combien de griffes a-t-elle, en comptant les quatre pattes ?",
+      "options": [
+        "16",
+        "18",
+        "20",
+        "Elle refuse de les montrer"
+      ],
+      "reponse": 1,
+      "explication": "Cinq à chaque patte avant, quatre à chaque patte arrière."
+    },
+    {
+      "question": "Combien de muscles font bouger chacune de ses oreilles ?",
+      "options": [
+        "6",
+        "12",
+        "32",
+        "Aucun, tout est mental"
+      ],
+      "reponse": 2,
+      "explication": "32 par oreille. Elle entend très bien son prénom."
+    },
+    {
+      "question": "Sa queue fouette l’air. Que dit-elle ?",
+      "options": [
+        "Qu’elle est contente",
+        "Qu’elle est agacée",
+        "Qu’elle a froid",
+        "Bonjour"
+      ],
+      "reponse": 1,
+      "explication": "Elle est agacée. Ce n’est pas un chien."
+    },
+    {
+      "question": "Où préfère-t-elle être caressée ?",
+      "options": [
+        "Le ventre",
+        "La base de la queue",
+        "Les joues et le menton",
+        "Les pattes"
+      ],
+      "reponse": 2,
+      "explication": "Les joues et le menton d’abord. Le ventre est un piège."
+    },
+    {
+      "question": "Un chat vous regarde et cligne lentement des yeux. Pourquoi ?",
+      "options": [
+        "Il a une poussière",
+        "Il est à l’aise avec vous",
+        "Il vous menace",
+        "Il fait une mise à jour"
+      ],
+      "reponse": 1,
+      "explication": "C’est plutôt un compliment. Clignez lentement à votre tour."
+    },
+    {
+      "question": "Un bruit dans le couloir à 3 heures du matin. Qui était-ce ?",
+      "options": [
+        "Chacounette",
+        "Le frigo",
+        "Le voisin",
+        "Personne"
+      ],
+      "reponse": 3,
+      "explication": "Personne. C’est la version officielle."
+    },
+    {
+      "question": "Depuis quand les chats vivent-ils près des humains ?",
+      "options": [
+        "200 ans",
+        "2 000 ans",
+        "Près de 10 000 ans",
+        "Depuis l’invention du canapé"
+      ],
+      "reponse": 2,
+      "explication": "Près de 10 000 ans, d’abord autour des réserves de grain."
+    },
+    {
+      "question": "Quelle lettre les chats tigrés portent-ils sur le front ?",
+      "options": [
+        "Un C",
+        "Un M",
+        "Un W",
+        "Aucune"
+      ],
+      "reponse": 1,
+      "explication": "Un M. Comme maîtresse de maison, selon l’intéressée."
+    },
+    {
+      "question": "Avec quoi joue-t-elle ?",
+      "options": [
+        "Une balle rouge",
+        "Un laser",
+        "Une souris en peluche et des bouts de ficelle",
+        "Des échecs"
+      ],
+      "reponse": 2,
+      "explication": "Une souris en peluche et des bouts de ficelle."
+    },
+    {
+      "question": "Quel est le titre le plus long de son album ?",
+      "options": [
+        "Genou gauche",
+        "La grande sieste",
+        "Toujours rien",
+        "Moustaches"
+      ],
+      "reponse": 1,
+      "explication": "« La grande sieste » dure cinq heures, en version longue."
     }
   ]
 };
