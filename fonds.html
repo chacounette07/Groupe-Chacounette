@@ -19,8 +19,8 @@
 <link rel="icon" href="favicon.png">
 <link rel="apple-touch-icon" href="icone.png">
 <link rel="manifest" href="site.webmanifest">
-<link rel="stylesheet" href="site.css?v=10">
-<style>@media(prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}
+<link rel="stylesheet" href="site.css?v=11">
+<style>
 /* Le socle : l'appareil posé sur un fond de studio */
 .socle{--H:max(480px,min(740px,100svh - 100px));--p:68px;display:grid;grid-template:minmax(0,1fr)/minmax(0,1fr);place-items:center;height:var(--H);border-radius:var(--rond);background:radial-gradient(70% 60% at 50% 40%,#fff,#e8e8ec);padding:34px;overflow:hidden}
 @media(prefers-color-scheme:dark){.socle{background:radial-gradient(70% 60% at 50% 40%,#3b3b40,#161618)}}
@@ -54,7 +54,7 @@
 @media(max-width:520px){.vignettes{gap:7px}}
 .teintes{display:grid;grid-template-columns:repeat(7,minmax(0,46px));gap:clamp(6px,2vw,14px)}.teintes button{padding:0;aspect-ratio:1;border-radius:50%;border:0;box-shadow:inset 0 0 0 1px rgb(128 128 120/.4),inset 0 2px 3px rgb(255 255 255/.3);transition:transform .6s var(--ressort)}
 .reg label{display:block;width:100%;font-weight:600}.reg select{display:block;margin-top:12px;width:min(100%,380px);font-size:18px;font-weight:400;border-radius:18px;padding:13px 16px;background:var(--carte);border:1px solid var(--line);max-width:100%;color:var(--text)}
-.dessin{padding-block:clamp(80px,10vw,150px)}.dessin>.wrap{text-align:center;margin-bottom:clamp(36px,5vw,72px)}.dessin .lead{margin:14px auto 0;max-width:26em}
+.dessin{padding-block:var(--pas)}.dessin>.wrap{text-align:center;margin-bottom:clamp(36px,5vw,72px)}.dessin .lead{margin:14px auto 0;max-width:26em}
 .gestes{list-style:none;counter-reset:g}.bento.gestes{grid-auto-rows:auto}.gestes .case{min-height:230px;justify-content:flex-start;counter-increment:g}.gestes .case::before{content:counter(g);font-size:clamp(46px,4.6vw,66px);line-height:1;font-weight:600;letter-spacing:-.05em;color:var(--accent)}.gestes .case p{margin-top:auto;padding-top:26px;max-width:16em}
 @media(max-width:560px){.gestes .case{grid-column:1/-1;min-height:0;flex-direction:row;align-items:center;gap:22px}.gestes .case p{margin:0;padding:0;font-size:18px}}</style>
 <script>try{if(localStorage.getItem('chacounette.opaque'))document.documentElement.classList.add('opaque')}catch(e){}</script>
@@ -66,8 +66,8 @@
     <a class="brand" href="index.html" aria-label="Chacounette, accueil"><svg viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M2.9 1.9c.3-.6 1-.7 1.5-.3l3.2 2.8a9 9 0 0 1 4.8 0l3.2-2.8c.5-.4 1.2-.3 1.5.3 1 2.1 1.3 4.4.9 6.7.5 1 .8 2 .8 3.1 0 4-3.9 6.8-8.8 6.8s-8.8-2.8-8.8-6.8c0-1.1.3-2.1.8-3.1-.4-2.3-.1-4.6.9-6.7Z"/></svg>Chacounette</a>
     <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu" aria-label="Ouvrir le menu"><span class="traits" aria-hidden="true"><i></i><i></i></span></button>
     <nav class="menu verre" id="menu" aria-label="Navigation principale">
-      <div class="menu-tete"><a class="brand" href="index.html" aria-label="Chacounette, accueil"><svg viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M2.9 1.9c.3-.6 1-.7 1.5-.3l3.2 2.8a9 9 0 0 1 4.8 0l3.2-2.8c.5-.4 1.2-.3 1.5.3 1 2.1 1.3 4.4.9 6.7.5 1 .8 2 .8 3.1 0 4-3.9 6.8-8.8 6.8s-8.8-2.8-8.8-6.8c0-1.1.3-2.1.8-3.1-.4-2.3-.1-4.6.9-6.7Z"/></svg>Chacounette</a><button class="menu-btn" type="button" aria-expanded="true" aria-label="Fermer le menu"><span class="traits" aria-hidden="true"><i></i><i></i></span></button></div>
-      <div class="groupe" style="--i:1"><button type="button" aria-expanded="false" aria-controls="volet0">La connaître</button><div class="panneau verre" id="volet0"><div class="wrap"><ul><li><a href="histoire.html">Son histoire<span>Dix mille ans de préparation.</span></a></li><li><a href="journee.html">Sa journée<span>24 heures, dont 16 de sieste.</span></a></li><li><a href="de-pres.html">De près<span>Oreilles, moustaches, truffe.</span></a></li><li><a href="galerie.html">Galerie<span>Toutes ses photos.</span></a></li><li><a href="index.html#fiche">Fiche technique<span>Et la comparaison qui fâche.</span></a></li></ul><img src="vignettes/IMG_0229.jpeg" alt="" loading="lazy" decoding="async" width="250" height="188"></div></div></div>
+      <div class="menu-tete"><a class="brand" href="index.html" aria-label="Chacounette, accueil"><svg viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M2.9 1.9c.3-.6 1-.7 1.5-.3l3.2 2.8a9 9 0 0 1 4.8 0l3.2-2.8c.5-.4 1.2-.3 1.5.3 1 2.1 1.3 4.4.9 6.7.5 1 .8 2 .8 3.1 0 4-3.9 6.8-8.8 6.8s-8.8-2.8-8.8-6.8c0-1.1.3-2.1.8-3.1-.4-2.3-.1-4.6.9-6.7Z"/></svg>Chacounette</a><button class="fermer" type="button" aria-label="Fermer le menu"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="m5.6 5.6 12.8 12.8M18.4 5.6 5.6 18.4"/></svg></button></div>
+      <div class="groupe" style="--i:1"><button type="button" aria-expanded="false" aria-controls="volet0">La connaître</button><div class="panneau verre" id="volet0"><div class="wrap"><ul><li><a href="histoire.html">Son histoire<span>Dix mille ans de préparation.</span></a></li><li><a href="journee.html">Sa journée<span>24 heures, dont 16 de sieste.</span></a></li><li><a href="de-pres.html">De près<span>Oreilles, moustaches, truffe.</span></a></li><li><a href="galerie.html">Galerie<span>Toutes ses photos.</span></a></li><li><a href="index.html#fiche">Fiche technique<span>Et la comparaison qui fâche.</span></a></li><li class="en-plus"><a href="journal.html">Journal</a></li></ul><img src="vignettes/IMG_0229.jpeg" alt="" loading="lazy" decoding="async" width="250" height="188"></div></div></div>
       <div class="groupe" style="--i:2"><button type="button" aria-expanded="false" aria-controls="volet1">La comprendre</button><div class="panneau verre" id="volet1"><div class="wrap"><ul><li><a href="mode-emploi.html">Mode d’emploi<span>Où la caresser. Où s’abstenir.</span></a></li><li><a href="langage.html">Son langage<span>Le traducteur de chat.</span></a></li><li><a href="demandez-lui.html">Demandez-lui<span>Elle répond. À sa manière.</span></a></li><li><a href="faq.html">Questions<span>Tout, ou presque.</span></a></li></ul><img src="vignettes/IMG_0109.jpeg" alt="" loading="lazy" decoding="async" width="250" height="188"></div></div></div>
       <div class="groupe" style="--i:3"><button type="button" aria-expanded="false" aria-controls="volet2">Jouer</button><div class="panneau verre" id="volet2"><div class="wrap"><ul><li><a href="jeux.html">Tous les jeux<span>Et vos records.</span></a></li><li><a href="quiz.html">Quiz<span>La connaissez-vous vraiment ?</span></a></li><li><a href="memoire.html">Mémoire<span>Retrouvez les paires.</span></a></li><li><a href="puzzle.html">Puzzle<span>Remettez-la en ordre.</span></a></li><li><a href="ficelle.html">La ficelle<span>Elle est plus rapide que vous.</span></a></li><li><a href="chut.html">Chut !<span>Bougez. Sans la réveiller.</span></a></li></ul><img src="vignettes/IMG_0421.jpeg" alt="" loading="lazy" decoding="async" width="250" height="188"></div></div></div>
       <div class="groupe ici" style="--i:4"><button type="button" aria-expanded="false" aria-controls="volet3">Emporter</button><div class="panneau verre" id="volet3"><div class="wrap"><ul><li><a href="fonds.html" aria-current="page">Fonds d’écran<span>Téléphone, tablette, ordinateur.</span></a></li><li><a href="permis.html">Permis de caresser<span>L’examen est bref.</span></a></li><li><a href="album.html">Ronron, l’album<span>Douze titres. Aucun son.</span></a></li><li><a href="dossier.html">Votre dossier<span>Elle prend des notes.</span></a></li></ul><img src="vignettes/IMG_0410.jpeg" alt="" loading="lazy" decoding="async" width="250" height="188"></div></div></div>
@@ -84,7 +84,7 @@
 </nav>
 <div class="lisiere" aria-hidden="true"></div>
 <main id="contenu">
-<header class="head mince wrap"><h1>Fonds d’écran</h1><p class="lead">Pour qu’elle vous surveille partout. Gratuitement.</p></header>
+<header class="head mince wrap"><h1>Fonds d’écran</h1><p class="lead">Pour qu’elle vous surveille partout. Gratuitement.</p></header>
 <section class="config end" aria-label="Fonds d’écran en photo">
   <div class="config-vue socle"><div class="appareil telephone" id="appareil"><div class="ecran"><img id="ph" alt=""><p class="heure" aria-hidden="true"><small class="j"></small><span class="h"></span></p><span class="raccourcis" aria-hidden="true"><i class="verre clair"><svg viewBox="8 10 86 78"><ellipse cx="50" cy="66" rx="22" ry="18"/><ellipse cx="21" cy="44" rx="9" ry="12" transform="rotate(-24 21 44)"/><ellipse cx="40" cy="27" rx="9" ry="13" transform="rotate(-8 40 27)"/><ellipse cx="61" cy="27" rx="9" ry="13" transform="rotate(8 61 27)"/><ellipse cx="80" cy="44" rx="9" ry="12" transform="rotate(24 80 44)"/></svg></i><i class="verre clair"><svg viewBox="0 0 24 24"><path d="M2.4 12c3-4.6 7-6.4 10.6-6.4 2.5 0 4.7 1.3 6.4 3.3L22.6 6c.4 2.2.4 9.8 0 12l-3.2-2.9c-1.7 2-3.9 3.3-6.4 3.3C9.4 18.4 5.4 16.6 2.4 12Zm5.1-1.9a1.2 1.2 0 1 0 0 2.4 1.2 1.2 0 0 0 0-2.4Z" fill-rule="evenodd"/></svg></i></span><i class="poignee"></i></div></div></div>
   <div class="config-cote reg"><h2 id="ph-nom"></h2>
@@ -92,7 +92,7 @@
     <fieldset><legend>Photo</legend><div class="vignettes" id="photos"></div></fieldset>
     <div><p class="row"><button class="btn grand" type="button" id="prendre">Enregistrer</button><span class="small" id="ph-info"></span></p><p class="small" id="ph-etat" role="status" style="margin-top:12px"></p></div></div>
 </section>
-<section class="noir dessin"><div class="wrap"><h2>Ou dessinée.</h2><p class="lead">Une version calme, à la taille exacte de votre écran.</p></div>
+<section class="noir dessin"><div class="wrap"><h2>Ou dessinée.</h2><p class="lead">Une version calme, à la taille exacte de votre écran.</p></div>
   <div class="config flip"><div class="config-vue socle"><div class="appareil telephone" id="appareil2"><div class="ecran"><canvas id="des"></canvas><p class="heure" aria-hidden="true"><small class="j"></small><span class="h"></span></p><i class="poignee"></i></div></div></div>
   <div class="config-cote reg">
     <fieldset><legend>Pose</legend><div class="choix" id="pose"><button type="button" value="dort">Elle dort</button><button type="button" value="tete">Elle fixe</button><button type="button" value="dos">Elle boude</button></div></fieldset>
@@ -100,9 +100,9 @@
     <label>Phrase<select id="phrase"></select></label>
     <div><p class="row"><button class="btn grand" type="button" id="prendre2">Enregistrer</button><span class="small" id="des-info"></span></p><p class="small" id="des-etat" role="status" style="margin-top:12px"></p></div></div></div>
 </section>
-<section class="band"><div class="wrap titre"><h2>Pour l’installer.</h2><p class="copie">Sur iPhone et iPad.</p></div>
-  <ol class="bento gestes"><li class="case c3" style="--f:var(--soft)"><p>Touchez « Enregistrer », puis « Enregistrer l’image ».</p></li><li class="case c3" style="--f:var(--soft)"><p>Ouvrez Réglages, puis Fond d’écran.</p></li><li class="case c3" style="--f:var(--soft)"><p>Ajoutez un nouveau fond d’écran, puis Photos.</p></li><li class="case c3" style="--f:var(--soft)"><p>Choisissez-la. Elle s’y attendait.</p></li></ol>
-  <p class="wrap copie" style="margin-top:clamp(28px,3vw,44px)">Sur ordinateur : clic droit sur l’image téléchargée, puis « Définir comme fond d’écran » ou l’équivalent.</p></section>
+<section class="band"><div class="wrap titre"><h2>Pour l’installer.</h2><p class="copie">Sur iPhone et iPad.</p></div>
+  <ol class="bento gestes"><li class="case c3" style="--f:var(--soft)"><p>Touchez « Enregistrer », puis « Enregistrer l’image ». C’est tout.</p></li><li class="case c3" style="--f:var(--soft)"><p>Ouvrez Réglages, puis Fond d’écran.</p></li><li class="case c3" style="--f:var(--soft)"><p><span class="ph">Ajoutez un nouveau</span> <span class="ph">fond d’écran, puis Photos.</span></p></li><li class="case c3" style="--f:var(--soft)"><p>Choisissez-la. Elle s’y attendait.</p></li></ol>
+  <p class="wrap copie" style="margin-top:clamp(28px,3vw,44px)">Sur ordinateur : clic droit sur l’image téléchargée, puis « Définir comme fond d’écran » ou l’équivalent.</p></section>
 </main>
 <nav class="suite" aria-label="Page suivante"><a href="album.html"><span>Ensuite</span><strong>Ronron, l’album</strong><em class="fleche">Continuer</em></a></nav>
 <div class="pied-chat"><output aria-live="polite"></output><button type="button" aria-label="Chacounette dort ici. Appuyer pour la déranger."><svg viewBox="0 0 500 226" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><g class="corps"><path d="M96 214C92 150 140 74 236 62c104-12 204 34 232 104 8 20 8 36 2 48Z" fill="#93887a"/><path d="M96 214c0-20 8-38 20-48 90 40 250 44 356 20 2 10 1 20-2 28Z" fill="#7b7165" opacity=".45"/><path d="M250 62Q229.0 99.5 246 140Q247.0 100.5 250 62Z" fill="#51483f"/><path d="M288 62Q276.0 104.9 296 150Q296.0 103.1 288 62Z" fill="#51483f"/><path d="M328 70Q322.2 113.8 344 158Q341.8 110.2 328 70Z" fill="#51483f"/><path d="M366 84Q367.3 126.4 388 164Q384.7 121.6 366 84Z" fill="#51483f"/><path d="M402 104Q408.4 140.5 424 170Q423.6 135.5 402 104Z" fill="#51483f"/><path d="M434 130Q442.3 157.8 450 180Q453.7 154.2 434 130Z" fill="#51483f"/><path d="M214 66Q193.1 90.7 204 118Q206.9 93.3 214 66Z" fill="#51483f"/></g><path class="queue" d="M466 176c22 18 12 44-22 46-64 4-150 4-214-4-16-2-16-22 2-22 66 0 128 2 186-4 20-2 30-20 48-16Z" fill="#7b7165"/><path d="M250 197c-14-1-22 3-22 11 0 7 8 11 20 12 5-7 6-16 2-23Z" fill="#51483f"/><path d="M296 198Q286.0 209.0 296 221Q298.0 209.0 296 198Z" fill="#51483f"/><path d="M340 198Q331.0 209.2 341 222Q343.0 208.8 340 198Z" fill="#51483f"/><path d="M384 195Q376.0 208.7 387 221Q388.0 207.3 384 195Z" fill="#51483f"/><path d="M426 189Q420.2 205.5 434 219Q431.8 202.5 426 189Z" fill="#51483f"/><g class="tete-dort"><g class="oreille-dort-g"><path d="M58 96c-8-26-8-46 0-58 3-5 8-5 12-1 18 14 32 28 42 44Z" fill="#93887a"/><path d="M66 82c-4-14-4-26 0-34 10 8 20 18 28 28Z" fill="#c99c88"/></g><g class="oreille-dort-d"><path d="M148 74c8-22 20-38 32-44 5-2 9 1 10 6 4 20 2 42-6 64Z" fill="#93887a"/><path d="M160 74c6-12 12-22 20-28 2 12 0 26-4 40Z" fill="#c99c88"/></g><path d="M120 66c44 0 82 30 84 76 2 42-34 72-84 74-52 2-90-28-90-70 0-46 42-80 90-80Z" fill="#93887a"/><path d="M112 152c-26-4-52 8-54 30-2 20 22 32 48 33 10 0 16-2 21-6 5 4 13 5 22 4 24-3 42-17 38-36-5-20-30-28-52-24-9 1-14 1-23-1Z" fill="#e6dcc9"/><path d="M118 68Q112.0 88.1 119 112Q122.0 87.9 118 68Z" fill="#51483f"/><path d="M98 70Q93.1 93.0 107 114Q102.9 91.0 98 70Z" fill="#51483f"/><path d="M138 70Q134.1 91.2 131 114Q143.9 92.8 138 70Z" fill="#51483f"/><path d="M76 78Q72.2 97.1 86 112Q79.8 94.9 76 78Z" fill="#51483f"/><path d="M160 78Q157.1 95.1 152 112Q164.9 96.9 160 78Z" fill="#51483f"/><path d="M44 120Q51.6 128.0 62 122Q52.4 120.0 44 120Z" fill="#51483f"/><path d="M36 142Q45.8 150.0 56 143Q46.2 142.0 36 142Z" fill="#51483f"/><path d="M196 118Q185.2 120.1 176 122Q186.8 127.9 196 118Z" fill="#51483f"/><path d="M203 140Q191.4 142.0 182 143Q192.6 150.0 203 140Z" fill="#51483f"/><g class="yeux-clos" fill="none" stroke="#2f2822" stroke-width="5" stroke-linecap="round"><path d="M66 137c9 10 25 11 35 2"/><path d="M137 139c10 9 26 8 35-2"/></g><g class="yeux-ouverts" opacity="0"><ellipse cx="84" cy="135" rx="23" ry="17" fill="#2f2822"/><ellipse cx="84" cy="136" rx="18" ry="13" fill="#a8b877"/><ellipse cx="85" cy="136" rx="5" ry="12" fill="#17130f"/><circle cx="90" cy="130" r="3" fill="#fff"/><ellipse cx="155" cy="135" rx="23" ry="17" fill="#2f2822"/><ellipse cx="155" cy="136" rx="18" ry="13" fill="#a8b877"/><ellipse cx="154" cy="136" rx="5" ry="12" fill="#17130f"/><circle cx="160" cy="130" r="3" fill="#fff"/></g><path d="M119 172c-7 0-15-6-16-11-1-5 5-7 16-7s17 2 16 7c-1 5-9 11-16 11Z" fill="#b9745c"/><path d="M119 172v7m0 0c-4 8-14 9-20 3m20-3c4 8 14 9 20 3" fill="none" stroke="#2f2822" stroke-width="3.4" stroke-linecap="round"/><g fill="none" stroke="#b3a894" stroke-width="2.2" stroke-linecap="round"><path d="M78 172C50 168 28 168 6 174"/><path d="M78 180c-24 0-44 6-62 16"/><path d="M162 172c28-5 50-5 70 0"/><path d="M162 180c24-1 42 3 58 10"/></g></g><path d="M150 222c-14 0-26-6-24-16 2-11 20-14 38-12 18 1 32 8 31 18-1 9-20 10-45 10Z" fill="#c8bba4"/><path d="M146 210v9m14-9v9" stroke="#7b7165" stroke-width="3" stroke-linecap="round"/></svg></button></div>
@@ -115,8 +115,8 @@
   <span class="reglage" hidden><span id="opaque-t">Réduire la transparence</span><button class="switch" id="opaque" type="button" role="switch" aria-checked="false" aria-labelledby="opaque-t"></button></span></div>
 </div></footer>
 <script src="donnees.js"></script>
-<script src="site.js?v=10"></script>
-<script src="chat.js?v=10"></script>
+<script src="site.js?v=11"></script>
+<script src="chat.js?v=11"></script>
 <script>
 (function () {
   var O = window.Outils, Chat = window.Chat, D = window.Dossier, $ = function (i) { return document.getElementById(i); };
@@ -146,12 +146,12 @@
 
   /* ---- Dessin, à la taille exacte de l'écran ---- */
   var TEINTES = [['#1e3350', '#fff', 'Jean'], ['#16302d', '#cfe5e0', 'Couette, la nuit'], ['#dbe8e4', '#1d3a37', 'Couette'], ['#f3e1c4', '#4a2f12', 'Lampe'], ['#f3d9cd', '#5b2a1a', 'Truffe'], ['#dfe9cf', '#2c4116', 'Herbe'], ['#0d0d0c', '#fff', 'Trois heures du matin']];
-  var PHRASES = ['Ne pas déranger.', 'Elle vous a vu.', 'Toujours rien.', 'Ce n’était pas elle.', 'Encore cinq minutes. Ou heures.', ''];
+  var PHRASES = ['Ne pas déranger.', 'Elle vous a vu.', 'Toujours rien.', 'Ce n’était pas elle.', 'Encore cinq minutes. Ou heures.', ''];
   var teinte = TEINTES[0], pose = 'dort', phrase = PHRASES[0], cache = {}, X = Math.round(screen.width * (devicePixelRatio || 1)), Y = Math.round(screen.height * (devicePixelRatio || 1));
   // Sur iPhone et iPad, screen ignore la rotation : on garde le portrait pour un téléphone
   if (petit < 600 && X > Y) { var z = X; X = Y; Y = z; }
   $('teintes').innerHTML = TEINTES.map(function (t, i) { return '<button type="button" value="' + i + '" aria-label="' + t[2] + '" style="background:' + t[0] + '"></button>'; }).join('');
-  $('phrase').innerHTML = PHRASES.map(function (p, i) { return '<option value="' + i + '">' + (p || 'Aucune. Elle préfère.') + '</option>'; }).join('');
+  $('phrase').innerHTML = PHRASES.map(function (p, i) { return '<option value="' + i + '">' + (p || 'Aucune. Elle préfère.') + '</option>'; }).join('');
   function image(p) {
     return cache[p] || (cache[p] = new Promise(function (ok, non) {
       var V = { dort: [500, 226, Chat.dort], tete: [400, 350, function () { return Chat.tete('w'); }], dos: [270, 480, Chat.dos] }[p], i = new Image();
@@ -170,7 +170,7 @@
     });
   }
   // Dans l'app, seul le partage d'une photo du site est possible : le dessin y serait impossible à enregistrer
-  var aide = O.estDansAppli() ? 'Pour enregistrer un dessin, ouvrez cette page dans Safari.' : '';
+  var aide = O.estDansAppli() ? 'Pour enregistrer un dessin, ouvrez cette page dans Safari.' : '';
   $('prendre2').hidden = !!aide;
   function dessiner() {
     var a = $('appareil2'), r = X / Y; a.className = 'appareil ' + (r < .6 ? 'telephone' : r < 1.05 ? 'tablette' : 'ordinateur'); a.style.aspectRatio = X + '/' + Y;
