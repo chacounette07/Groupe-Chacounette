@@ -1,4 +1,4 @@
-/* Styles communs à toutes les pages de chacounette.fr, version 3.3 */
+/* Styles communs à toutes les pages de chacounette.fr, version 3.4 */
 @font-face{font-family:Inter;src:url(inter.woff2) format("woff2");font-weight:400 700;font-display:swap} /* chargée seulement là où la police d'Apple n'existe pas */
 :root{--police:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text",Inter,"Helvetica Neue",Arial,sans-serif;
 --bg:#fff;--soft:#f5f5f7;--carte:#fff;--text:#1d1d1f;--muted:#6e6e73;--line:#d2d2d7;--accent:#06c;--bouton:#0071e3;--bouton-vif:#0063c9;--on-accent:#fff;--ok:#1b7a35;--ko:#d70015;
@@ -99,20 +99,17 @@ x-lueur::after{content:"";position:absolute;inset:0;border-radius:inherit;paddin
 .noir .btn.line>x-lueur,.sombre .btn.line>x-lueur,.clair .btn.line>x-lueur{--l:90px;--l0:transparent;--m:rgb(0 0 0/.24)}@media(prefers-color-scheme:dark){.btn.line>x-lueur{--l:90px;--l0:transparent;--m:rgb(0 0 0/.24)}}
 .btn.vif:not(.line){background-color:var(--bouton-vif)}
 .rond>x-lueur,.option>x-lueur,.propositions x-lueur{--l:110px}
-/* La croix s'éclaire sans rien perdre de son contraste */
-.croix>x-lueur{--l:60px;--l0:transparent;--l1:rgb(255 255 255/.2);--l2:rgb(255 255 255/.08);--l3:#fff}
-.sombre .croix>x-lueur{--l0:rgb(0 0 0/.08)}@media(prefers-color-scheme:dark){.croix>x-lueur{--l0:rgb(0 0 0/.08)}}
 .tuile>x-lueur,.piste x-lueur,.vue>x-lueur{z-index:1}.shot>x-lueur{z-index:0}
 @media print{x-lueur{display:none}}
 /* Et il se soulève un peu */
-.btn,.rond,.croix,.tuile,.case,.valeurs>*,.option,.gamme .vue{scale:1}
-@media(prefers-reduced-motion:no-preference){.btn.vif,.rond.vif,.croix.vif{scale:1.035}.capsule.vif{scale:1.008}.option.vif,.points.vif,.barre.vif{scale:1.015}.tuile.vif,.case.vif,.valeurs>.vif,.gamme .vue.vif{scale:1.012}}
+.btn,.rond,.tuile,.case,.valeurs>*,.option,.gamme .vue{scale:1}
+@media(prefers-reduced-motion:no-preference){.btn.vif,.rond.vif{scale:1.035}.capsule.vif{scale:1.008}.option.vif,.points.vif,.barre.vif{scale:1.015}.tuile.vif,.case.vif,.valeurs>.vif,.gamme .vue.vif{scale:1.012}}
 .tuile,.case,.valeurs>*,.gamme .vue{transition:scale .6s var(--ressort),box-shadow .4s}
 .tuile.vif,.case.vif,.valeurs>.vif,.gamme .vue.vif{box-shadow:0 18px 44px rgb(0 0 0/.14)}
 /* Animations réduites : pas de lumière qui bouge, la surface change seulement de teinte */
 @media(prefers-reduced-motion:reduce){.verre.vif::before{background:linear-gradient(rgb(128 128 140/.14) 0 0),var(--v-t)}}
 /* Matière souple : la commande gonfle sous le doigt et revient en rebondissant */
-.btn,.souple,.rond,.croix{transition:transform .7s var(--ressort),scale .6s var(--ressort),background-color .25s,box-shadow .3s,color .2s,opacity .25s,filter .25s}
+.btn,.souple,.rond{transition:transform .7s var(--ressort),scale .6s var(--ressort),background-color .25s,box-shadow .3s,color .2s,opacity .25s,filter .25s}
 .btn.presse,.souple.presse,.rond.presse{transition-duration:.12s;transform:translate(var(--dx,0),var(--dy,0)) scale(var(--sx,1.05),var(--sy,1.05))}
 /* Secours : navigateur sans flou, transparence réduite, contraste renforcé, ou réglage du pied de page */
 @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.verre::before{background:var(--v-plein)}}
@@ -178,23 +175,23 @@ input[type=range]:active::-webkit-slider-thumb{transform:scale(1.28,1.18);backgr
 .traits i:nth-child(1){top:0}.traits i:nth-child(2){top:7.5px}
 /* Boutons ronds de la barre : le cadre de sélection reste à l'intérieur */
 .menu-btn:focus-visible,.capsule-menu:focus-visible,.capsule-plus:focus-visible{outline-width:2.5px;outline-offset:-3px;border-radius:50%}
-/* La croix : un disque plein et deux traits, posés par-dessus tout, au coin du menu ouvert.
-   Elle ne dépend ni du menu, ni de son défilement, ni d'un dessin : si le menu est là, elle est là. */
-.croix{position:fixed;z-index:70;top:calc(8px + env(safe-area-inset-top) + var(--decale,0px));right:max(14px,var(--bords)/2 - 8px);display:block;width:44px;height:44px;border:0;padding:0;border-radius:50%;background:#1d1d1f;color:#fff;box-shadow:0 0 0 1.5px rgb(255 255 255/.5),0 4px 16px rgb(0 0 0/.32)}
+/* La croix : un disque plein et deux traits. Elle fait partie de ce qu'elle ferme : le menu complet, un volet ouvert au doigt, un point de la vitrine de l'accueil.
+   Un volet ouvert à la souris n'en a pas : il se ferme quand la souris s'en va. */
+.croix{position:relative;display:block;flex:none;width:44px;height:44px;border:0;padding:0;border-radius:50%;background:#1d1d1f;color:#fff;box-shadow:0 0 0 1.5px rgb(255 255 255/.5),0 3px 12px rgb(0 0 0/.26);transition:background-color .2s,transform .3s var(--doux)}
 .croix::before,.croix::after{content:"";position:absolute;left:50%;top:50%;width:22px;height:0;margin:-1.5px 0 0 -11px;border-top:3px solid currentColor;border-radius:2px;transform:rotate(45deg)}
 .croix::after{transform:rotate(-45deg)}
-.sombre .croix{background:#f5f5f7;color:#1d1d1f;box-shadow:0 0 0 1.5px rgb(0 0 0/.35),0 4px 16px rgb(0 0 0/.5)}
-@media(prefers-color-scheme:dark){.croix{background:#f5f5f7;color:#1d1d1f;box-shadow:0 0 0 1.5px rgb(0 0 0/.35),0 4px 16px rgb(0 0 0/.5)}}
+.sombre .croix{background:#f5f5f7;color:#1d1d1f;box-shadow:0 0 0 1.5px rgb(0 0 0/.35),0 3px 12px rgb(0 0 0/.4)}
+@media(prefers-color-scheme:dark){.croix{background:#f5f5f7;color:#1d1d1f;box-shadow:0 0 0 1.5px rgb(0 0 0/.35),0 3px 12px rgb(0 0 0/.4)}}
+@media(hover:hover){.croix:hover{background-color:#000}.sombre .croix:hover{background-color:#fff}@media(prefers-color-scheme:dark){.croix:hover{background-color:#fff}}}
 .croix:focus-visible{outline-offset:3px;border-radius:50%}
 .croix:active{transform:scale(.9);transition-duration:.1s}
-/* Si le calcul de sa place échouait, elle se range au coin de la fenêtre */
-.croix.secours{position:fixed!important;inset:12px 12px auto auto!important}
 .menu-tete,.en-plus{display:none}
 .panneau ul{list-style:none}
 .panneau a{color:var(--text);display:block}.panneau a:hover{text-decoration:none}
 .panneau a span{display:block;color:var(--muted);font-weight:400}
-.voile{position:fixed;inset:0;z-index:35;background:rgb(0 0 0/.26);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);touch-action:none;display:none;opacity:0;transition:opacity .3s,display .3s;transition-behavior:allow-discrete}
-.voile.ouvert{display:block;opacity:1}
+.voile{position:fixed;inset:0;z-index:35;background:rgb(0 0 0/.26);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);touch-action:none;pointer-events:none;display:none;opacity:0;transition:opacity .3s,display .3s;transition-behavior:allow-discrete}
+/* En se refermant, le voile et le volet ne retiennent plus ni la souris ni la molette */
+.voile.ouvert{display:block;opacity:1;pointer-events:auto}
 @starting-style{.voile.ouvert{opacity:0}}
 @media(min-width:861px){
 :root{--haut:108px}
@@ -204,15 +201,17 @@ input[type=range]:active::-webkit-slider-thumb{transform:scale(1.28,1.18);backgr
 .menu-corps>a:hover,.groupe>button:hover,.menu-corps>[aria-current],.groupe.ici>button,.groupe>button[aria-expanded=true]{opacity:1;text-decoration:none}
 .menu-corps>[aria-current],.groupe.ici>button{font-weight:600}
 .groupe>button[aria-expanded=true]{background:rgb(120 120 132/.2)}
-/* Passerelle invisible entre le bouton et son volet : la souris y descend sans le fermer */
-.groupe>button{position:relative}.groupe.ouvert>button::after{content:"";position:absolute;inset:100% -14px -18px}
-/* Volet : une plaque de verre qui descend sous la barre */
-.nav{--flanc:max(18px,var(--bords)/2,50% - 512px)} /* marge à droite de la barre, du volet et de sa croix */
-.panneau{--r:30px;--v-t:var(--v-tp);position:absolute;right:var(--flanc);top:calc(100% + 8px);width:min(760px,100% - 2*max(18px,var(--bords)/2));padding:18px;display:none;opacity:0;transform:translateY(-10px) scale(.97);transform-origin:76% 0;transition:opacity .22s,transform .5s var(--ressort),display .22s;transition-behavior:allow-discrete}
+/* Volet : une plaque de verre qui descend sous la barre. Les liens, puis la photo */
+.nav{--flanc:max(18px,var(--bords)/2,50% - 512px)} /* marge à droite de la barre et du volet */
+.panneau{--r:30px;--v-t:var(--v-tp);position:absolute;right:var(--flanc);top:calc(100% + 8px);width:min(760px,100% - 2*max(18px,var(--bords)/2));padding:18px;pointer-events:none;display:none;opacity:0;transform:translateY(-10px) scale(.97);transform-origin:76% 0;transition:opacity .22s,transform .5s var(--ressort),display .22s;transition-behavior:allow-discrete}
 .panneau::before{-webkit-backdrop-filter:blur(28px) saturate(190%);backdrop-filter:blur(28px) saturate(190%)}
-.groupe.ouvert .panneau{display:block;opacity:1;transform:none}
+.groupe.ouvert .panneau{display:block;opacity:1;transform:none;pointer-events:auto}
 @starting-style{.groupe.ouvert .panneau{opacity:0;transform:translateY(-10px) scale(.97)}}
-.panneau .wrap{width:auto;display:grid;grid-template-columns:1fr 190px;gap:14px;align-items:stretch}
+.panneau .wrap{width:auto;display:grid;grid-template-columns:1fr 190px;gap:14px;align-items:stretch}.panneau img{order:1}.panneau .croix{display:none}
+/* Au doigt, pas de souris à retirer : la photo passe à gauche et la croix prend le coin, seule */
+@media not all and (hover:hover){.panneau{width:min(820px,100% - 2*max(18px,var(--bords)/2));transform-origin:78% 0}.panneau .wrap{grid-template-columns:190px 1fr 44px}.panneau img{order:0}.panneau .croix{display:block;align-self:start}}
+/* Passerelle invisible sur toute la largeur du volet : de la barre aux liens, la souris ne touche jamais la page */
+.panneau .wrap::before{content:"";position:absolute;z-index:-1;inset:-12px -24px auto;height:12px}
 .panneau ul{columns:2;column-gap:4px}
 .panneau li{break-inside:avoid}
 .panneau li a{padding:10px 14px;border-radius:16px;font-size:17px;line-height:1.24;font-weight:600;letter-spacing:-.02em;transition:background .15s}
@@ -220,27 +219,24 @@ input[type=range]:active::-webkit-slider-thumb{transform:scale(1.28,1.18);backgr
 .panneau li a[aria-current]{color:var(--accent)}
 .panneau li a span{font-size:13px;line-height:1.35;letter-spacing:-.008em;margin-top:1px}
 .panneau img{border-radius:18px;height:100%;min-height:170px;object-fit:cover;width:100%}
-/* La croix d'un volet : au coin de la plaque, sur la photo */
-.croix{position:absolute;top:calc(100% + 34px);right:calc(var(--flanc) + 26px)}
 /* Menu complet, ouvert depuis la capsule : la plaque prend la place de la capsule. Sa première ligne ne défile pas, la liste si. */
 .menu.plan{position:fixed;z-index:50;left:50%;top:calc(var(--pose) - 6px);translate:-50% 0;width:min(1000px,100vw - max(32px,var(--bords)));max-height:calc(100vh - var(--pose) - 6px);max-height:calc(100dvh - var(--pose) - 6px);display:flex;flex-direction:column;isolation:isolate;border-radius:32px;background:var(--v-tp);-webkit-backdrop-filter:blur(28px) saturate(190%);backdrop-filter:blur(28px) saturate(190%);
 box-shadow:inset 0 0 0 .5px var(--v-c),inset .8px 1.2px .6px -.4px var(--v-r),inset -.8px -1.2px .6px -.4px var(--v-r),0 24px 70px rgb(0 0 0/.34);animation:deplie .55s var(--ressort);transform-origin:50% 0}
 @keyframes deplie{from{opacity:0;transform:translateY(-10px) scale(.96)}}
 .menu.plan::before,.menu.plan::after{display:none}
 .menu-ouvert .nav{z-index:auto} /* la barre du haut passe sous le voile */
-.menu-ouvert .croix{position:fixed;top:calc(var(--pose) + 4px);right:auto;left:calc(50% + min(1000px,100vw - max(32px,var(--bords)))/2 - 54px)}
-.menu.plan .menu-tete{display:flex;align-items:center;flex:none;height:64px;padding:0 64px 0 28px}
+.menu.plan .menu-tete{display:flex;align-items:center;justify-content:space-between;flex:none;height:64px;padding:0 10px 0 28px}
 .menu.plan .menu-corps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 8px;align-items:start;align-content:start;flex:0 1 auto;min-height:0;overflow:auto;overscroll-behavior:contain;padding:2px 14px 18px;border-radius:0 0 32px 32px}
 .menu.plan .menu-tete .brand{font-size:19px;letter-spacing:-.028em}
-.menu.plan .groupe>button::after{display:none}.menu.plan .groupe>button{font-size:14px;font-weight:600;opacity:1;color:var(--muted);pointer-events:none;padding:4px 12px 6px;background:none}
-.menu.plan .panneau{position:static;display:block;opacity:1;transform:none;width:auto;padding:0;box-shadow:none;transition:none}
-.menu.plan .panneau::before,.menu.plan .panneau::after,.menu.plan .panneau img,.menu.plan .panneau a span{display:none}
-.menu.plan .panneau .wrap{display:block}.menu.plan .panneau ul{columns:1}.menu.plan .panneau li a{padding:10px 12px;font-size:19px}
+.menu.plan .groupe>button{font-size:14px;font-weight:600;opacity:1;color:var(--muted);pointer-events:none;padding:4px 12px 6px;background:none}
+.menu.plan .panneau{position:static;display:block;opacity:1;transform:none;pointer-events:auto;width:auto;padding:0;box-shadow:none;transition:none}
+.menu.plan .panneau::before,.menu.plan .panneau::after,.menu.plan .panneau img,.menu.plan .panneau a span,.menu.plan .panneau .croix{display:none}
+.menu.plan .panneau .wrap{display:block}.menu.plan .panneau .wrap::before{display:none}.menu.plan .panneau ul{columns:1}.menu.plan .panneau li a{padding:10px 12px;font-size:19px}
 /* « Journal » rejoint la première colonne */
 .menu.plan .en-plus{display:block}.menu.plan .menu-corps>a{display:none}
 .menu:not(.plan)::before,.menu:not(.plan)::after{display:none}.menu:not(.plan){position:static;box-shadow:none;isolation:auto}
 }
-@media(min-width:861px) and (max-height:480px){.menu.plan .menu-corps{padding-bottom:10px}.menu.plan .menu-tete{height:56px}.menu-ouvert .croix{top:var(--pose)}.menu.plan .panneau li a{padding:6px 12px;font-size:17px}.panneau{padding:12px}.panneau li a{padding-block:7px}html:not(.menu-ouvert) .croix{top:calc(100% + 28px);right:calc(var(--flanc) + 20px)}}
+@media(min-width:861px) and (max-height:480px){.menu.plan .menu-corps{padding-bottom:10px}.menu.plan .menu-tete{height:56px}.menu.plan .panneau li a{padding:6px 12px;font-size:17px}.panneau{padding:12px}.panneau li a{padding-block:7px}}
 @media(max-width:860px){
 /* Le trait du bouton s’aligne sur la marge ; avec une encoche sur le côté, le bouton entier reste en dehors */
 .menu-btn{display:grid;margin-right:min(0px,env(safe-area-inset-right) - 13px)}
@@ -251,7 +247,7 @@ box-shadow:inset 0 0 0 .5px var(--v-c),inset .8px 1.2px .6px -.4px var(--v-r),in
 .menu.ouvert{display:flex;opacity:1}
 @starting-style{.menu.ouvert{opacity:0}}
 /* La ligne du nom ne défile pas ; la liste, si */
-.menu-tete{display:flex;align-items:center;flex:none;height:calc(60px + env(safe-area-inset-top) + var(--decale,0px));padding:calc(env(safe-area-inset-top) + var(--decale,0px)) 70px 0 max(24px,var(--bords)/2)}
+.menu-tete{display:flex;align-items:center;justify-content:space-between;flex:none;height:calc(60px + env(safe-area-inset-top) + var(--decale,0px));padding:calc(env(safe-area-inset-top) + var(--decale,0px)) max(14px,var(--bords)/2 - 8px) 0 max(24px,var(--bords)/2)}
 .menu-corps{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;padding:8px max(24px,var(--bords)/2) calc(48px + env(safe-area-inset-bottom))}
 .menu-corps>a,.groupe>button{display:flex;justify-content:space-between;align-items:center;width:100%;text-align:left;border:0;background:none;padding:10px 0;font-size:32px;line-height:1.12;font-weight:600;letter-spacing:-.03em;color:var(--text)}
 .groupe>button::after{content:"";width:9px;height:9px;border:solid var(--muted);border-width:0 2px 2px 0;transform:rotate(45deg);margin:-4px 6px 0 0;transition:transform .35s var(--doux)}
@@ -260,7 +256,7 @@ box-shadow:inset 0 0 0 .5px var(--v-c),inset .8px 1.2px .6px -.4px var(--v-r),in
 .panneau .wrap{width:auto}
 .panneau a{padding:8px 0;font-size:20px;line-height:1.2;font-weight:600;letter-spacing:-.022em}
 .panneau a span{font-size:15px;line-height:1.35;letter-spacing:-.012em}
-.panneau img{display:none}
+.panneau img,.panneau .croix{display:none}
 .panneau a[aria-current],.menu-corps>a[aria-current]{color:var(--accent)}
 /* La ligne du nom et la croix, elles, sont en place dès la première image */
 .menu.ouvert .menu-corps>*{animation:monte .5s var(--doux) backwards;animation-delay:calc(var(--i,0)*28ms)}

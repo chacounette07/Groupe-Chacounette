@@ -18,7 +18,7 @@
 <link rel="icon" href="favicon.png">
 <link rel="apple-touch-icon" href="icone.png">
 <link rel="manifest" href="site.webmanifest">
-<link rel="stylesheet" href="site.css?v=13">
+<link rel="stylesheet" href="site.css?v=15">
 <link rel="preload" as="image" type="image/avif" imagesrcset="produit/tete-p.avif 1200w, produit/tete-l.avif 1800w" imagesizes="(max-width:860px) 104vw, 78vh">
 <style>
 /* Ouverture : le nom derrière les oreilles, la tête, la barre de verre */
@@ -80,7 +80,13 @@ position:relative;height:calc(var(--y) + var(--H)*1.07 + 44px);overflow:clip;tex
 .commandes.arret .points b{animation-play-state:paused!important}
 .commandes .rond{width:52px;height:52px}
 
-/* Approche : un détail à la fois */
+/* Approche : un détail à la fois. Dès qu'un point est ouvert, une croix : au coin de la vitrine, et sous la barre si la page a défilé.
+   Sur téléphone, debout ou couché, au coin de la fiche ouverte : celui de la photo est souvent hors de l'écran, ou sur une oreille. */
+.cadre{display:grid;width:min(1260px,100% - max(32px,var(--bords)));margin-inline:auto}.cadre>*{grid-area:1/1;min-width:0}.cadre>.vitrine{width:auto;margin:0}
+.coin{position:relative;z-index:1;display:flex;justify-content:flex-end;align-items:flex-start;padding:20px;pointer-events:none}
+.coin .croix{position:sticky;top:calc(var(--pose) + 64px);display:none}
+.cadre.ouvert .coin .croix{display:block;pointer-events:auto;animation:parait .4s var(--doux)}@keyframes parait{from{opacity:0;transform:scale(.5)}}
+.option .croix{display:none}
 .sujet .d{opacity:0;transition:opacity .5s .35s}.sujet .d.vu{opacity:1}
 .options{--lp:350px;position:absolute;left:clamp(18px,4vw,56px);top:50%;transform:translateY(-50%);display:flex;flex-direction:column;align-items:flex-start;gap:10px}
 .option{--r:26px;--v-t:rgb(255 255 255/.55);width:var(--w,auto);max-width:100%;overflow:hidden;transition:width .6s var(--ressort),scale .6s var(--ressort)}
@@ -101,6 +107,12 @@ position:relative;height:calc(var(--y) + var(--H)*1.07 + 44px);overflow:clip;tex
 .options{position:relative;left:auto;top:auto;transform:none;flex-flow:row wrap;padding:14px;gap:8px;min-height:352px;align-content:flex-end}
 .option.ouvert{width:100%}.option .plus>div{width:auto}.option>button{height:46px;padding-right:18px;font-size:16px}
 }
+/* Un disque de 36 px, une cible de 44 : la phrase passe à côté, puis dessous */
+@media(max-width:800px),(max-width:1000px) and (max-height:500px){
+.coin{display:none}.option .croix{display:block;float:right;margin:8px 8px 0 4px;border:4px solid transparent;background-clip:padding-box;box-shadow:none}.option .croix::before,.option .croix::after{width:17px;margin-left:-8.5px}
+}
+/* La place de la plus longue fiche est réservée : la page ne bouge pas quand on passe d'un point à l'autre */
+@media(max-width:401px){.options{min-height:416px}}@media(max-width:350px){.options{min-height:464px}}
 
 /* Puce M */
 .puce .image{position:relative;width:min(1500px,100%,122svh);margin-inline:auto;overflow:hidden}
@@ -214,14 +226,13 @@ position:relative;height:calc(var(--y) + var(--H)*1.07 + 44px);overflow:clip;tex
   <div class="wrap">
     <a class="brand" href="index.html" aria-label="Chacounette, accueil"><svg viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M2.9 1.9c.3-.6 1-.7 1.5-.3l3.2 2.8a9 9 0 0 1 4.8 0l3.2-2.8c.5-.4 1.2-.3 1.5.3 1 2.1 1.3 4.4.9 6.7.5 1 .8 2 .8 3.1 0 4-3.9 6.8-8.8 6.8s-8.8-2.8-8.8-6.8c0-1.1.3-2.1.8-3.1-.4-2.3-.1-4.6.9-6.7Z"/></svg></a>
     <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu" aria-label="Ouvrir le menu"><span class="traits" aria-hidden="true"><i></i><i></i></span></button>
-    <button class="croix" id="croix" type="button" aria-label="Fermer le menu" aria-controls="menu" hidden></button>
     <nav class="menu verre" id="menu" aria-label="Navigation principale">
-      <div class="menu-tete"><a class="brand" href="index.html" aria-label="Chacounette, accueil"><svg viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M2.9 1.9c.3-.6 1-.7 1.5-.3l3.2 2.8a9 9 0 0 1 4.8 0l3.2-2.8c.5-.4 1.2-.3 1.5.3 1 2.1 1.3 4.4.9 6.7.5 1 .8 2 .8 3.1 0 4-3.9 6.8-8.8 6.8s-8.8-2.8-8.8-6.8c0-1.1.3-2.1.8-3.1-.4-2.3-.1-4.6.9-6.7Z"/></svg>Chacounette</a></div>
+      <div class="menu-tete"><a class="brand" href="index.html" aria-label="Chacounette, accueil"><svg viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M2.9 1.9c.3-.6 1-.7 1.5-.3l3.2 2.8a9 9 0 0 1 4.8 0l3.2-2.8c.5-.4 1.2-.3 1.5.3 1 2.1 1.3 4.4.9 6.7.5 1 .8 2 .8 3.1 0 4-3.9 6.8-8.8 6.8s-8.8-2.8-8.8-6.8c0-1.1.3-2.1.8-3.1-.4-2.3-.1-4.6.9-6.7Z"/></svg>Chacounette</a><button class="croix" type="button" aria-label="Fermer le menu"></button></div>
       <div class="menu-corps">
-      <div class="groupe" style="--i:1"><button type="button" aria-expanded="false" aria-controls="volet0">La connaître</button><div class="panneau verre" id="volet0"><div class="wrap"><ul><li><a href="histoire.html">Son histoire<span>Dix mille ans de préparation.</span></a></li><li><a href="journee.html">Sa journée<span>24 heures, dont 16 de sieste.</span></a></li><li><a href="de-pres.html">De près<span>Oreilles, moustaches, truffe.</span></a></li><li><a href="galerie.html">Galerie<span>Toutes ses photos.</span></a></li><li><a href="index.html#fiche">Fiche technique<span>Et la comparaison qui fâche.</span></a></li><li class="en-plus"><a href="journal.html">Journal</a></li></ul><img src="vignettes/IMG_0229.jpeg" alt="" loading="lazy" decoding="async" width="250" height="188"></div></div></div>
-      <div class="groupe" style="--i:2"><button type="button" aria-expanded="false" aria-controls="volet1">La comprendre</button><div class="panneau verre" id="volet1"><div class="wrap"><ul><li><a href="mode-emploi.html">Mode d’emploi<span>Où la caresser. Où s’abstenir.</span></a></li><li><a href="langage.html">Son langage<span>Le traducteur de chat.</span></a></li><li><a href="demandez-lui.html">Demandez-lui<span>Elle répond. À sa manière.</span></a></li><li><a href="faq.html">Questions<span>Tout, ou presque.</span></a></li></ul><img src="vignettes/IMG_0109.jpeg" alt="" loading="lazy" decoding="async" width="250" height="188"></div></div></div>
-      <div class="groupe" style="--i:3"><button type="button" aria-expanded="false" aria-controls="volet2">Jouer</button><div class="panneau verre" id="volet2"><div class="wrap"><ul><li><a href="jeux.html">Tous les jeux<span>Et vos records.</span></a></li><li><a href="quiz.html">Quiz<span>La connaissez-vous vraiment ?</span></a></li><li><a href="memoire.html">Mémoire<span>Retrouvez les paires.</span></a></li><li><a href="puzzle.html">Puzzle<span>Remettez-la en ordre.</span></a></li><li><a href="ficelle.html">La ficelle<span>Elle est plus rapide que vous.</span></a></li><li><a href="chut.html">Chut !<span>Bougez. Sans la réveiller.</span></a></li></ul><img src="vignettes/IMG_0421.jpeg" alt="" loading="lazy" decoding="async" width="250" height="188"></div></div></div>
-      <div class="groupe" style="--i:4"><button type="button" aria-expanded="false" aria-controls="volet3">Emporter</button><div class="panneau verre" id="volet3"><div class="wrap"><ul><li><a href="fonds.html">Fonds d’écran<span>Téléphone, tablette, ordinateur.</span></a></li><li><a href="permis.html">Permis de caresser<span>L’examen est bref.</span></a></li><li><a href="album.html">Ronron, l’album<span>Douze titres. Aucun son.</span></a></li><li><a href="dossier.html">Votre dossier<span>Elle prend des notes.</span></a></li></ul><img src="vignettes/IMG_0410.jpeg" alt="" loading="lazy" decoding="async" width="250" height="188"></div></div></div>
+      <div class="groupe" style="--i:1"><button type="button" aria-expanded="false" aria-controls="volet0">La connaître</button><div class="panneau verre" id="volet0"><div class="wrap"><img src="vignettes/IMG_0229.jpeg" alt="" loading="lazy" decoding="async" width="250" height="188"><ul><li><a href="histoire.html">Son histoire<span>Dix mille ans de préparation.</span></a></li><li><a href="journee.html">Sa journée<span>24 heures, dont 16 de sieste.</span></a></li><li><a href="de-pres.html">De près<span>Oreilles, moustaches, truffe.</span></a></li><li><a href="galerie.html">Galerie<span>Toutes ses photos.</span></a></li><li><a href="index.html#fiche">Fiche technique<span>Et la comparaison qui fâche.</span></a></li><li class="en-plus"><a href="journal.html">Journal</a></li></ul><button class="croix" type="button" aria-label="Fermer le menu"></button></div></div></div>
+      <div class="groupe" style="--i:2"><button type="button" aria-expanded="false" aria-controls="volet1">La comprendre</button><div class="panneau verre" id="volet1"><div class="wrap"><img src="vignettes/IMG_0109.jpeg" alt="" loading="lazy" decoding="async" width="250" height="188"><ul><li><a href="mode-emploi.html">Mode d’emploi<span>Où la caresser. Où s’abstenir.</span></a></li><li><a href="langage.html">Son langage<span>Le traducteur de chat.</span></a></li><li><a href="demandez-lui.html">Demandez-lui<span>Elle répond. À sa manière.</span></a></li><li><a href="faq.html">Questions<span>Tout, ou presque.</span></a></li></ul><button class="croix" type="button" aria-label="Fermer le menu"></button></div></div></div>
+      <div class="groupe" style="--i:3"><button type="button" aria-expanded="false" aria-controls="volet2">Jouer</button><div class="panneau verre" id="volet2"><div class="wrap"><img src="vignettes/IMG_0421.jpeg" alt="" loading="lazy" decoding="async" width="250" height="188"><ul><li><a href="jeux.html">Tous les jeux<span>Et vos records.</span></a></li><li><a href="quiz.html">Quiz<span>La connaissez-vous vraiment ?</span></a></li><li><a href="memoire.html">Mémoire<span>Retrouvez les paires.</span></a></li><li><a href="puzzle.html">Puzzle<span>Remettez-la en ordre.</span></a></li><li><a href="ficelle.html">La ficelle<span>Elle est plus rapide que vous.</span></a></li><li><a href="chut.html">Chut !<span>Bougez. Sans la réveiller.</span></a></li></ul><button class="croix" type="button" aria-label="Fermer le menu"></button></div></div></div>
+      <div class="groupe" style="--i:4"><button type="button" aria-expanded="false" aria-controls="volet3">Emporter</button><div class="panneau verre" id="volet3"><div class="wrap"><img src="vignettes/IMG_0410.jpeg" alt="" loading="lazy" decoding="async" width="250" height="188"><ul><li><a href="fonds.html">Fonds d’écran<span>Téléphone, tablette, ordinateur.</span></a></li><li><a href="permis.html">Permis de caresser<span>L’examen est bref.</span></a></li><li><a href="album.html">Ronron, l’album<span>Douze titres. Aucun son.</span></a></li><li><a href="dossier.html">Votre dossier<span>Elle prend des notes.</span></a></li></ul><button class="croix" type="button" aria-label="Fermer le menu"></button></div></div></div>
       <a href="journal.html" style="--i:5">Journal</a>
       <p class="loi" style="--i:6"><a href="mentions-legales.html">Mentions légales</a><a href="confidentialite.html">Confidentialité</a></p>
       </div>
@@ -267,19 +278,22 @@ position:relative;height:calc(var(--y) + var(--H)*1.07 + 44px);overflow:clip;tex
 
 <section class="band soft" id="approche">
   <div class="wrap titre"><h2>Approchez.<br>Elle ne mord pas.</h2><p class="copie">En principe.</p></div>
+  <div class="cadre" id="cadre">
   <div class="vitrine" id="vitrine">
     <div class="sujet" id="sujet">
       <picture><source type="image/avif" srcset="produit/assise.avif"><img src="produit/assise.webp" alt="Chacounette assise, de trois quarts, le regard vers vous" width="1100" height="1876" loading="lazy" decoding="async"></picture>
       <img class="d" data-d="visage" alt="" style="left:46%;top:1.315%;width:48%;height:30.678%"><img class="d" data-d="pattes-detail" alt="" style="left:58%;top:68.368%;width:36%;height:21.913%"><img class="d" data-d="robe" alt="" style="left:6%;top:39.443%;width:56%;height:30.678%">
     </div>
     <div class="options" id="options" role="group" aria-label="Choisir un détail">
-      <div class="option verre" data-v="0"><button type="button" aria-expanded="false">Coloris</button><div class="plus"><div><p><strong>Gris tigré.</strong> <span id="coloris">Quatre coloris au choix. Ce sont tous les mêmes.</span></p><div class="pastilles" role="group" aria-label="Coloris"><button type="button" aria-label="Gris sieste"></button><button type="button" aria-label="Gris canapé"></button><button type="button" aria-label="Gris nuit"></button><button type="button" aria-label="Gris gris"></button></div></div></div></div>
-      <div class="option verre" data-v="1"><button type="button" aria-expanded="false">Yeux</button><div class="plus"><div><p><strong>Deux capteurs verts, grand angle.</strong> Ils voient un sachet s’ouvrir depuis une autre pièce, et vous laissent chercher les clés.</p></div></div></div>
-      <div class="option verre" data-v="2"><button type="button" aria-expanded="false">Oreilles</button><div class="plus"><div><p><strong>32 muscles par oreille.</strong> Elles s’orientent séparément. Elle vous a donc très bien entendu.</p></div></div></div>
-      <div class="option verre" data-v="3"><button type="button" aria-expanded="false">Moustaches</button><div class="plus"><div><p><strong>24 capteurs de proximité, à peu près.</strong> Ils mesurent les passages étroits. Surtout ceux où vous étiez assis.</p></div></div></div>
-      <div class="option verre" data-v="4"><button type="button" aria-expanded="false">Empreinte de truffe</button><div class="plus"><div><p><strong>Unique au monde.</strong> Le dessin de sa truffe l’identifie comme une empreinte digitale. Elle ne déverrouille rien. Les portes, c’est vous.</p></div></div></div>
-      <div class="option verre" data-v="5"><button type="button" aria-expanded="false">Griffes</button><div class="plus"><div><p><strong>18 griffes rétractables.</strong> Rentrées par défaut. La sortie est automatique et ne se règle pas.</p></div></div></div>
+      <div class="option verre" data-v="0"><button type="button" aria-expanded="false">Coloris</button><div class="plus"><div><button class="croix" type="button" aria-label="Fermer ce détail"></button><p><strong>Gris tigré.</strong> <span id="coloris">Quatre coloris au choix. Ce sont tous les mêmes.</span></p><div class="pastilles" role="group" aria-label="Coloris"><button type="button" aria-label="Gris sieste"></button><button type="button" aria-label="Gris canapé"></button><button type="button" aria-label="Gris nuit"></button><button type="button" aria-label="Gris gris"></button></div></div></div></div>
+      <div class="option verre" data-v="1"><button type="button" aria-expanded="false">Yeux</button><div class="plus"><div><button class="croix" type="button" aria-label="Fermer ce détail"></button><p><strong>Deux capteurs verts, grand angle.</strong> Ils voient un sachet s’ouvrir depuis une autre pièce, et vous laissent chercher les clés.</p></div></div></div>
+      <div class="option verre" data-v="2"><button type="button" aria-expanded="false">Oreilles</button><div class="plus"><div><button class="croix" type="button" aria-label="Fermer ce détail"></button><p><strong>32 muscles par oreille.</strong> Elles s’orientent séparément. Elle vous a donc très bien entendu.</p></div></div></div>
+      <div class="option verre" data-v="3"><button type="button" aria-expanded="false">Moustaches</button><div class="plus"><div><button class="croix" type="button" aria-label="Fermer ce détail"></button><p><strong>24 capteurs de proximité, à peu près.</strong> Ils mesurent les passages étroits. Surtout ceux où vous étiez assis.</p></div></div></div>
+      <div class="option verre" data-v="4"><button type="button" aria-expanded="false">Empreinte de truffe</button><div class="plus"><div><button class="croix" type="button" aria-label="Fermer ce détail"></button><p><strong>Unique au monde.</strong> Le dessin de sa truffe l’identifie comme une empreinte digitale. Elle ne déverrouille rien. Les portes, c’est vous.</p></div></div></div>
+      <div class="option verre" data-v="5"><button type="button" aria-expanded="false">Griffes</button><div class="plus"><div><button class="croix" type="button" aria-label="Fermer ce détail"></button><p><strong>18 griffes rétractables.</strong> Rentrées par défaut. La sortie est automatique et ne se règle pas.</p></div></div></div>
     </div>
+  </div>
+  <div class="coin"><button class="croix" type="button" aria-label="Fermer ce détail"></button></div>
   </div>
 </section>
 
@@ -396,11 +410,11 @@ position:relative;height:calc(var(--y) + var(--H)*1.07 + 44px);overflow:clip;tex
   <span class="reglage" hidden><span id="opaque-t">Réduire la transparence</span><button class="switch" id="opaque" type="button" role="switch" aria-checked="false" aria-labelledby="opaque-t"></button></span></div>
 </div></footer>
 <script src="donnees.js"></script>
-<script src="site.js?v=13"></script>
-<script src="verre.js?v=13"></script>
-<script src="portrait.js?v=13"></script>
-<script src="chat.js?v=13"></script>
-<script src="fenetre.js?v=13"></script>
+<script src="site.js?v=15"></script>
+<script src="verre.js?v=15"></script>
+<script src="portrait.js?v=15"></script>
+<script src="chat.js?v=15"></script>
+<script src="fenetre.js?v=15"></script>
 <script>
 (function () {
   var D = window.CHACOUNETTE, O = window.Outils, calme = window.Matiere.calme, $ = function (i) { return document.getElementById(i); };
@@ -438,27 +452,41 @@ position:relative;height:calc(var(--y) + var(--H)*1.07 + 44px);overflow:clip;tex
   ['pointerdown', 'wheel', 'keydown'].forEach(function (t) { piste.addEventListener(t, function (e) { if (t === 'wheel' && Math.abs(e.deltaX) < Math.abs(e.deltaY)) return; if (com.classList.contains('lecture')) lecture(false); }, { passive: true }); });
   new IntersectionObserver(function (e) { visible = e[0].isIntersecting; com.classList.toggle('arret', !visible); if (visible && !com.lance && !calme) { com.lance = true; lecture(true); } }, { threshold: .6 }).observe($('carrousel'));
 
-  /* ---- Approcher : la photo glisse et grossit jusqu'au détail choisi ---- */
-  var vitrine = $('vitrine'), sujet = $('sujet'), liste = $('options'), options = tous('.option'), choisi = -1;
-  // zone de la photo à montrer (gauche, haut, droite, bas), largeur maximale du chat en points, détail net à poser
-  var VUES = [null, [.5, .1, .86, .25, 1300, 'visage'], [.45, .01, .89, .25, 1000, 'visage'], [.5, .17, .93, .33, 1280, 'visage'], [.53, .185, .77, .29, 1900, 'visage'], [.64, .745, .94, .885, 1250, 'pattes-detail']];
+  /* ---- Approcher : la photo glisse et grossit jusqu'au détail choisi, la croix ramène au chat entier ---- */
+  var cadre = $('cadre'), vitrine = $('vitrine'), sujet = $('sujet'), liste = $('options'), options = tous('.option'), croix = tous('.croix', cadre), choisi = -1;
+  // zone de la photo à montrer (gauche, haut, droite, bas), largeur maximale du chat en points, détail net à poser, place gardée pour la croix si l'œil ou l'oreille va jusqu'au bord
+  var VUES = [null, [.5, .1, .86, .25, 1300, 'visage', 44], [.45, .01, .89, .25, 1000, 'visage'], [.5, .17, .93, .33, 1280, 'visage'], [.53, .185, .77, .29, 1900, 'visage', 76], [.64, .745, .94, .885, 1250, 'pattes-detail']];
+  // Sur téléphone, hauteur des boutons une fois tous fermés : autant de rangées de 46 px qu'il en faut
+  function rangees() { var large = liste.clientWidth - 28, x = 0, n = 1; options.forEach(function (o) { var l = parseFloat(o.style.getPropertyValue('--w')) || 0; if (x && x + l > large) { n++; x = 0; } x += l + 8; }); return n * 54 + 20; }
   function cadrer() {
-    var v = VUES[Math.max(0, choisi)], L = vitrine.clientWidth, B = vitrine.clientHeight, w = sujet.offsetWidth, h = sujet.offsetHeight, G = 0, z;
+    var v = VUES[choisi], L = vitrine.clientWidth, B = vitrine.clientHeight, w = sujet.offsetWidth, h = sujet.offsetHeight, G = 0, z, etroit = getComputedStyle(liste).position === 'relative';
     if (v) {
       // la place libre : à droite des réglages, ou au-dessus sur téléphone. Le détail y tient en entier.
-      if (getComputedStyle(liste).position === 'relative') B = liste.offsetTop; else G = liste.offsetLeft + $('coloris').closest('.plus').firstElementChild.offsetWidth;
+      if (etroit) B = liste.offsetTop; else { G = liste.offsetLeft + $('coloris').closest('.plus').firstElementChild.offsetWidth; L -= v[6] || 0; }
       z = Math.min(v[4] / w, (L - G) * .95 / ((v[2] - v[0]) * w), B * .95 / ((v[3] - v[1]) * h));
       sujet.style.transform = 'translate(' + (G + (L - G) / 2 - sujet.offsetLeft + w / 2 - (v[0] + v[2]) / 2 * w * z) + 'px,' + (B / 2 - sujet.offsetTop - (v[1] + v[3]) / 2 * h * z) + 'px) scale(' + z + ')';
+    } else if (etroit && choisi < 0) {
+      // tout est fermé : le chat entier descend jusqu'aux boutons
+      B -= rangees(); z = Math.max(1, Math.min(L * .92 / w, B * .95 / h));
+      sujet.style.transform = 'translate(' + w * (1 - z) / 2 + 'px,' + (B / 2 - sujet.offsetTop - h * z / 2) + 'px) scale(' + z + ')';
     } else sujet.style.transform = 'none';
     tous('.d', sujet).forEach(function (d) { d.classList.toggle('vu', !!v && d.dataset.d === v[5]); });
   }
   function choisir(i) {
-    choisi = i; options.forEach(function (o, j) { o.classList.toggle('ouvert', j === i); o.firstElementChild.setAttribute('aria-expanded', j === i); }); cadrer();
+    choisi = i; cadre.classList.toggle('ouvert', i >= 0); options.forEach(function (o, j) { o.classList.toggle('ouvert', j === i); o.firstElementChild.setAttribute('aria-expanded', j === i); }); cadrer();
   }
-  options.forEach(function (o, i) { o.firstElementChild.addEventListener('click', function () { choisir(i); }); });
+  function viser(e) { if (e) e.focus({ preventScroll: true, focusVisible: !document.documentElement.classList.contains('doigt') }); }
+  // On ouvre : le clavier va sur la croix, et un lecteur d'écran y lit la fiche. On ferme, par la croix ou par Échap : il revient au bouton
+  function fermer() { var b = options[choisi]; choisir(-1); if (b) viser(b.firstElementChild); }
+  options.forEach(function (o, i) {
+    o.querySelector('p').id = 'fiche' + i;
+    o.firstElementChild.addEventListener('click', function () { choisir(i); viser(croix.filter(function (c) { c.setAttribute('aria-describedby', 'fiche' + i); return c.getClientRects().length && getComputedStyle(c).visibility === 'visible'; })[0]); });
+  });
+  croix.forEach(function (c) { c.addEventListener('click', fermer); });
+  cadre.addEventListener('keydown', function (e) { if (e.key === 'Escape' && choisi >= 0) fermer(); });
   function mesurer() { options.forEach(function (o) { var b = o.firstElementChild; if (b.offsetWidth) o.style.setProperty('--w', b.offsetWidth + 'px'); }); }
-  mesurer(); choisir(0); new ResizeObserver(cadrer).observe(vitrine);
-  quandVu(vitrine, function () { tous('.d', sujet).forEach(function (d) { d.src = 'produit/' + d.dataset.d + '.avif'; }); }, '400px');
+  mesurer(); sujet.style.transition = 'none'; choisir(-1); sujet.getBoundingClientRect(); sujet.style.transition = ''; new ResizeObserver(cadrer).observe(vitrine);
+  quandVu(vitrine, function () { tous('.d', sujet).forEach(function (d) { d.onerror = function () { d.remove(); }; d.src = 'produit/' + d.dataset.d + '.avif'; }); }, '400px');
   tous('.pastilles button').forEach(function (b, i) {
     var t = ['Gris sieste. Le plus demandé, par elle.', 'Gris canapé. Identique au gris sieste, en plus installé.', 'Gris nuit. Le même, lumière éteinte.', 'Gris gris. Pour les puristes.'];
     b.setAttribute('aria-pressed', 'false');
