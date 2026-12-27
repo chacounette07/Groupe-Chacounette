@@ -1,0 +1,34 @@
+name: Essai Safari
+on: workflow_dispatch
+jobs:
+  essai:
+    runs-on: macos-26
+    timeout-minutes: 15
+    steps:
+      - name: Photographier le menu de chacounette.fr
+        run: |
+          sudo safaridriver --enable
+          python3 -m venv outils
+          outils/bin/pip install --quiet selenium
+          outils/bin/python - <<'FIN'
+          import time
+          from selenium import webdriver
+          from selenium.webdriver.common.by import By
+          from selenium.webdriver.common.action_chains import ActionChains
+          safari = webdriver.Safari()
+          print('Safari', safari.capabilities['browserVersion'])
+          for hauteur in (1000, 600):
+              safari.set_window_rect(0, 0, 1710, hauteur)
+              safari.get('https://chacounette.fr/')
+              time.sleep(4)
+              bouton = safari.find_element(By.CSS_SELECTOR, '.groupe > button')
+              ActionChains(safari).move_to_element(bouton).perform()
+              time.sleep(2)
+              safari.save_screenshot('panneau-%d.png' % hauteur)
+          safari.quit()
+          FIN
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: photos
+          path: '*.png'
