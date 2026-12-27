@@ -1,4 +1,4 @@
-/* Code commun à toutes les pages de chacounette.fr, version 3.2 */
+/* Code commun à toutes les pages de chacounette.fr, version 3.3 */
 
 /* Appareils trop anciens pour ces deux outils : tout s'affiche d'un coup, sans animation à l'arrivée */
 if (!window.IntersectionObserver) window.IntersectionObserver = function (f) { var o = this; o.observe = function (e) { setTimeout(function () { f([{ target: e, isIntersecting: true, intersectionRatio: 1 }], o); }); }; o.unobserve = o.disconnect = function () {}; };
@@ -19,14 +19,19 @@ addEventListener('load', function () { setTimeout(function () { document.documen
   var d = document, html = d.documentElement, menu = d.getElementById('menu'), capsule = d.getElementById('capsule');
   if (!menu || !capsule) return;
   function tous(s, r) { return Array.prototype.slice.call((r || d).querySelectorAll(s)); }
-  var nav = d.querySelector('.nav'), ouvreurs = tous('.nav>.wrap>.menu-btn,.capsule-menu'), croix = menu.querySelector('.menu-tete .fermer');
+  var nav = d.querySelector('.nav'), ouvreurs = tous('.nav>.wrap>.menu-btn,.capsule-menu'), croix = d.getElementById('croix'), corps = menu.querySelector('.menu-corps');
   var groupes = tous('.groupe', menu), grand = matchMedia('(min-width:861px)'), source = null, minuteur, survol = 0, depart = 0;
   var voile = d.createElement('div'), sombre = nav.classList.contains('sombre'); voile.className = 'voile'; d.body.append(voile);
   function viser(e) { e.focus({ preventScroll: true, focusVisible: !html.classList.contains('doigt') }); }
 
   function volet(g, o) { g.classList.toggle('ouvert', o); g.firstElementChild.setAttribute('aria-expanded', o); }
   function un(s) { return groupes.some(function (g) { return g.classList.contains('ouvert'); }) || !!s; }
-  function montrer(g) { groupes.forEach(function (x) { volet(x, x === g); }); depart = scrollY; voile.classList.toggle('ouvert', grand.matches && un()); }
+  function montrer(g) { groupes.forEach(function (x) { volet(x, x === g); }); depart = scrollY; voile.classList.toggle('ouvert', grand.matches && un()); placer(); }
+  // Une seule croix, posée au coin de ce qui est ouvert. Si elle tombait hors de l'écran, elle se rangerait au coin de la fenêtre
+  function placer() {
+    croix.hidden = !(ouvert() || (grand.matches && un())); croix.classList.remove('secours'); if (croix.hidden) return;
+    var r = croix.getBoundingClientRect(); if (r.width < 40 || r.left < 0 || r.top < 0 || r.right > innerWidth || r.bottom > innerHeight) croix.classList.add('secours');
+  }
   // Le menu complet : plein écran sur téléphone, grande plaque de verre sur ordinateur
   function ouvert() { return menu.classList.contains('ouvert') || menu.classList.contains('plan'); }
   function plein(o, bouton) {
@@ -36,25 +41,30 @@ addEventListener('load', function () { setTimeout(function () { document.documen
     menu.classList.toggle(grand.matches ? 'plan' : 'ouvert', o); if (!o) menu.classList.remove('plan', 'ouvert');
     // Ouvert depuis la capsule, le menu prend ses couleurs : clair sur une page claire, sombre sur une page sombre
     nav.classList.toggle('sombre', o && bouton && capsule.contains(bouton) ? capsule.classList.contains('sombre') : sombre);
-    html.classList.toggle('menu-ouvert', o); menu.scrollTop = 0;
+    html.classList.toggle('menu-ouvert', o); corps.scrollTop = 0; placer();
     ouvreurs.forEach(function (b) { b.setAttribute('aria-expanded', o); b.setAttribute('aria-label', o ? 'Fermer le menu' : 'Ouvrir le menu'); });
     groupes.forEach(function (g) { g.firstElementChild.tabIndex = o && grand.matches ? -1 : 0; });
     voile.classList.toggle('ouvert', o && grand.matches);
     if (!grand.matches || !o) html.style.overflow = o ? 'hidden' : '';
     // Tout le reste de la page est hors d'atteinte tant que le menu est ouvert : la croix, le voile et Échap le ferment
-    tous('body>*').concat(tous('.nav>.wrap>*')).forEach(function (e) { if (e !== nav && e !== voile && e !== menu && !/SCRIPT|STYLE/.test(e.tagName)) e.inert = o; });
+    tous('body>*').concat(tous('.nav>.wrap>*')).forEach(function (e) { if (e !== nav && e !== voile && e !== menu && e !== croix && !/SCRIPT|STYLE/.test(e.tagName)) e.inert = o; });
     if (o) viser(croix); else if (source) { viser(source); source = null; }
   }
   groupes.forEach(function (g) {
-    // Chaque volet a sa croix, comme le menu complet
-    var x = croix.cloneNode(true); x.addEventListener('click', function () { montrer(null); viser(g.firstElementChild); }); g.lastElementChild.append(x);
     g.firstElementChild.addEventListener('click', function () { if (menu.classList.contains('plan')) return; var o = g.classList.contains('ouvert'); if (o && Date.now() - survol < 500) return; montrer(o ? null : g); });
     // À la souris, le volet s'ouvre au survol
     g.addEventListener('pointerenter', function (e) { if (e.pointerType !== 'mouse' || !grand.matches || ouvert()) return; clearTimeout(minuteur); minuteur = setTimeout(function () { survol = Date.now(); montrer(g); }, un() ? 40 : 160); });
-    g.addEventListener('pointerleave', function (e) { if (e.pointerType !== 'mouse' || !grand.matches || ouvert()) return; clearTimeout(minuteur); minuteur = setTimeout(function () { montrer(null); }, 280); });
+    g.addEventListener('pointerleave', quitter);
   });
+  function quitter(e) { if (e.pointerType !== 'mouse' || !grand.matches || ouvert()) return; clearTimeout(minuteur); minuteur = setTimeout(function () { if (!croix.matches(':hover') && !menu.querySelector('.groupe.ouvert:hover')) montrer(null); }, 340); }
+  // La souris passe du volet à sa croix : le volet reste ouvert
+  croix.addEventListener('pointerenter', function () { clearTimeout(minuteur); }); croix.addEventListener('pointerleave', quitter);
   ouvreurs.forEach(function (b) { b.addEventListener('click', function () { plein(!ouvert(), b); }); });
-  croix.addEventListener('click', function () { plein(false); });
+  croix.addEventListener('click', function () {
+    if (ouvert()) return plein(false);
+    var g = menu.querySelector('.groupe.ouvert'); clearTimeout(minuteur); montrer(null); if (g) viser(g.firstElementChild);
+  });
+  addEventListener('resize', placer);
   voile.addEventListener('click', function () { plein(false); montrer(null); });
   voile.addEventListener('wheel', function (e) { e.preventDefault(); }, { passive: false });
   // Un volet part avec la barre du haut : il se ferme si la page défile
@@ -84,13 +94,18 @@ addEventListener('load', function () { setTimeout(function () { document.documen
   }
   if (vv) ['resize', 'scroll'].forEach(function (t) { vv.addEventListener(t, caler); });
   // Elle se détache quand la barre du haut s'en va, avant que son menu ne devienne intouchable
-  new IntersectionObserver(function (e) { capsule.classList.toggle('collee', e[e.length - 1].intersectionRatio < .7); }, { threshold: [0, .7] }).observe(nav);
+  var partie = false, detacher = function () { capsule.classList.toggle('collee', partie); };
+  new IntersectionObserver(function (e) { partie = e[e.length - 1].intersectionRatio < .7; detacher(); }, { threshold: [0, .7] }).observe(nav);
+  // La hauteur où elle se pose, même quand elle est en train de filer
+  function pose() { var f = capsule.classList.contains('file'); if (f) capsule.classList.remove('file'); var y = parseFloat(getComputedStyle(capsule).top) || 14; if (f) capsule.classList.add('file'); return y; }
+  // Une bande de l'écran à surveiller, même quand le site est affiché dans le cadre d'une autre page
+  function guetter(f, o) { o.root = d; try { return new IntersectionObserver(f, o); } catch (e) { delete o.root; return new IntersectionObserver(f, o); } }
   // Elle devient sombre au-dessus d'une zone sombre, et les barres de Safari prennent la même couleur
   var zones = tous('.noir,.scene,[data-sombre],.soft,footer'), garde;
   function suivre() {
     if (garde) garde.disconnect();
-    var y = Math.round(capsule.offsetHeight / 2 + (parseFloat(getComputedStyle(capsule).top) || 8));
-    garde = new IntersectionObserver(function (es) {
+    var y = Math.round(capsule.offsetHeight / 2 + pose());
+    garde = guetter(function (es) {
       es.forEach(function (e) { e.target.dessous = e.isIntersecting; });
       var ici = zones.filter(function (z) { return z.dessous; }), s = ici.some(function (z) { return !z.matches('.soft,footer') || z.matches('.noir'); });
       capsule.classList.toggle('sombre', s); capsule.classList.toggle('douce', !s && ici.length > 0); d.body.style.backgroundColor = s ? '#000' : '';
@@ -101,13 +116,109 @@ addEventListener('load', function () { setTimeout(function () { document.documen
   // Sur l'accueil, elle indique la rubrique en cours
   var ancres = tous('.capsule-liens a[href^="#"]').map(function (a) { return [a, d.getElementById(a.getAttribute('href').slice(1))]; }).filter(function (p) { return p[1]; });
   if (ancres.length) {
-    var vues = new IntersectionObserver(function (es) {
+    var vues = guetter(function (es) {
       es.forEach(function (e) { e.target.lue = e.isIntersecting; });
       var c = ancres.filter(function (p) { return p[1].lue; }).pop();
       ancres.forEach(function (p) { if (p === c) p[0].setAttribute('aria-current', 'true'); else p[0].removeAttribute('aria-current'); });
     }, { rootMargin: '-30% 0px -65% 0px' });
     ancres.forEach(function (p) { vues.observe(p[1]); });
   }
+
+  /* Rien de ce qui se lit ne passe sous la barre.
+     En descendant, elle s'écarte dès qu'un texte arrive à sa hauteur, plus tôt si l'on va vite : il file jusqu'en haut de l'écran, entier. À l'arrêt, elle revient si la place est libre.
+     En remontant, ou si la souris va la chercher, elle revient tout de suite : chaque texte situé dessous s'efface alors en entier, jamais coupé.
+     Puis, si l'on s'arrête sur un texte ainsi effacé, c'est elle qui repart et lui qui revient. */
+  (function () {
+    if (!window.IntersectionObserverEntry || !Element.prototype.animate) return;
+    var BLOC = 'h1,h2,h3,h4,p,li,dt,dd,th,td,figcaption,summary,legend,label,output,button,a.btn,.fleche', calmes = matchMedia('(prefers-reduced-motion:reduce)').matches;
+    var textes = [], sale = true, releve = 0, barre = true, avant = scrollY, elan = 0, vitesse = 0, quand = 0, repos, bande, abord, seuil = 0;
+    var racines = tous('main,.suite,footer');
+    function collee() { return capsule.classList.contains('collee'); }
+    // Tout ce qui porte du texte, par bloc entier. Les dessins et les fenêtres de dialogue ne comptent pas
+    function relever() {
+      sale = false; releve = Date.now();
+      textes = textes.filter(function (t) { if (t.isConnected) return true; bande.unobserve(t); abord.unobserve(t); return false; });
+      racines.forEach(function (r) {
+        var n, w = d.createTreeWalker(r, NodeFilter.SHOW_TEXT);
+        while ((n = w.nextNode())) {
+          if (!/\S/.test(n.data)) continue;
+          var e = n.parentElement.closest(BLOC) || n.parentElement; e = e.closest('.choix,.titre') || e;
+          if (e.suivi || e.closest('svg,script,style,noscript,template,dialog,.vh') || (e.closest('[aria-hidden=true]') && !e.matches('.geant'))) continue;
+          e.suivi = true; textes.push(e); bande.observe(e); abord.observe(e);
+        }
+      });
+    }
+    // Un texte se lit-il à la hauteur de la barre ? va-t-il y arriver avant qu'elle ait eu le temps de partir (un tiers de seconde) ?
+    function occupee() { return textes.some(function (t) { return t.dessous && t.getBoundingClientRect().bottom > 2; }); }
+    function attendue() { var loin = seuil + 45 + vitesse * 320; return textes.some(function (t) { return t.proche && t.getBoundingClientRect().top < loin; }); }
+    function eteindre(t, o) {
+      if (!!t.eteint === o) return; t.eteint = o;
+      if (t.jeu) t.jeu.cancel(); var plein = getComputedStyle(t).opacity, jeu = t.jeu = t.animate({ opacity: o ? [plein, 0] : [0, plein] }, { duration: calmes ? 1 : o ? 180 : 280, easing: 'ease', fill: o ? 'forwards' : 'none' });
+      if (!o) jeu.onfinish = function () { if (t.jeu === jeu) t.jeu = null; };
+    }
+    // Tout en haut de la page, un titre la suit de près : elle s'en va avec lui, comme n'importe quelle ligne, et ne devient une capsule de verre qu'en revenant
+    function entrer() {
+      var y = capsule.getBoundingClientRect().top; capsule.classList.remove('file'); capsule.classList.add('collee'); y -= capsule.getBoundingClientRect().top;
+      if (y < -1 && !calmes) capsule.animate({ translate: ['0 ' + y + 'px', '0 0'], opacity: [y < -40 ? 0 : 1, 1] }, { duration: 480, easing: 'cubic-bezier(.22,1,.36,1)' });
+    }
+    function regler() {
+      if (!partie) capsule.classList.toggle('collee', false); else if (barre && !collee()) entrer(); // « toggle » : « remove » compterait comme un changement, même sans effet
+      var la = barre && collee(), haut = innerHeight * .4, long = false;
+      capsule.classList.toggle('file', !barre && !collee());
+      html.classList.toggle('cede', !barre && collee());
+      textes.forEach(function (t) {
+        var o = la && !!t.dessous; if (!o && !t.eteint) return;
+        if (o && t.offsetHeight > haut) { if (!t.matches('.geant,h1')) long = true; o = false; }
+        eteindre(t, o);
+      });
+      html.classList.toggle('epaisse', long);
+    }
+    detacher = function () { avancer(); regler(); }; // le défilement en cours d'abord : c'est lui qui dit si un titre arrive
+    function mettre(o) { if (o !== barre) { barre = o; regler(); } }
+    // La barre ne part pas si l'un de ses menus est ouvert, ou si le clavier est dessus
+    function retenue() { return html.classList.contains('menu-ouvert') || (liste && liste.classList.contains('ouvert')) || (!html.classList.contains('doigt') && capsule.contains(d.activeElement)); }
+    function reposer() {
+      clearTimeout(repos); repos = setTimeout(function () {
+        if (!barre) { if (!occupee()) mettre(true); return; }
+        if (!textes.some(function (t) { return t.eteint && t.getBoundingClientRect().bottom > seuil; })) return;
+        if (retenue() || (my >= 0 && my < seuil + 24)) reposer(); else { elan = 0; mettre(false); }
+      }, barre ? (my < 0 ? 2400 : 1400) : 500);
+    }
+    function surveiller() {
+      if (bande) { bande.disconnect(); abord.disconnect(); }
+      seuil = Math.round(pose() + capsule.offsetHeight + 12);
+      bande = guetter(function (es) {
+        es.forEach(function (e) { e.target.dessous = e.isIntersecting && e.boundingClientRect.top < seuil + 1; });
+        regler(); reposer();
+      }, { rootMargin: '400px 0px ' + -Math.max(0, innerHeight - seuil) + 'px 0px' }); // et 400 px plus haut : en remontant, un texte est déjà éteint quand il entre dans l'écran
+      abord = guetter(function (es) { es.forEach(function (e) { e.target.proche = e.isIntersecting; }); ceder(); }, { rootMargin: '0px 0px ' + -Math.max(0, innerHeight - seuil - 260) + 'px 0px' });
+      textes.forEach(function (t) { t.suivi = t.dessous = t.proche = false; }); textes = []; relever();
+    }
+    function ceder() { if (barre && elan > 3 && attendue() && !retenue()) mettre(false); }
+    function avancer() {
+      var y = Math.max(0, scrollY), pas = y - avant, fond = html.scrollHeight - innerHeight; avant = y; if (!pas) return;
+      if (sale && Date.now() - releve > 400) relever();
+      if ((pas > 0) !== (elan > 0)) elan = vitesse = 0; elan += pas;
+      var t = performance.now(); vitesse = Math.max(pas / Math.min(34, Math.max(8, t - quand)), vitesse * .6); quand = t; // après une pause, le premier pas compte pour deux images
+      // Le rebond de Safari en bas de page n'est pas une remontée
+      if (y < 4 || (elan < -10 && y < fond - 3)) mettre(true);
+      else ceder();
+      reposer();
+    }
+    addEventListener('scroll', avancer, { passive: true });
+    // La souris s'approche du haut : la barre revient
+    var mx = -1, my = -1;
+    addEventListener('pointermove', function (e) { if (e.pointerType !== 'mouse' || (e.clientX === mx && e.clientY === my)) return; mx = e.clientX; my = e.clientY; if (!barre && my < seuil) { elan = 0; mettre(true); reposer(); } }, { passive: true });
+    html.addEventListener('pointerleave', function () { my = -1; }); addEventListener('touchstart', function () { my = -1; }, { passive: true });
+    // Chaque geste relance l'attente : la barre ne s'en va pas juste après la fermeture d'un menu
+    addEventListener('pointerup', reposer);
+    capsule.addEventListener('focusin', function () { if (!html.classList.contains('doigt')) mettre(true); });
+    new MutationObserver(function (l) { if (l.some(function (m) { return Array.prototype.some.call(m.addedNodes, function (n) { return n.nodeName !== 'X-LUEUR'; }); })) sale = true; }).observe(d.body, { childList: true, subtree: true });
+    new MutationObserver(regler).observe(capsule, { attributes: true, attributeFilter: ['class'] });
+    addEventListener('beforeprint', function () { textes.forEach(function (t) { if (t.jeu) t.jeu.cancel(); t.eteint = false; }); });
+    var attente; addEventListener('resize', function () { clearTimeout(attente); attente = setTimeout(surveiller, 160); });
+    surveiller();
+  })();
 
   /* Pied de page : rubriques repliées sur téléphone */
   var colonnes = d.querySelector('footer .colonnes');
@@ -117,27 +228,67 @@ addEventListener('load', function () { setTimeout(function () { document.documen
   }
 })();
 
-/* ---- Le verre : il gonfle sous le doigt, sa lumière suit le geste, et ses bords courbent ce qui passe derrière ---- */
+/* ---- Le verre : il s'éclaire sous la souris et sous le doigt, gonfle quand on appuie, et ses bords courbent ce qui passe derrière ---- */
 window.Matiere = (function () {
-  var d = document, tenu = null, vu = null, x0, y0, calme = matchMedia('(prefers-reduced-motion:reduce)').matches;
-  function lumiere(el, e) { var r = el.getBoundingClientRect(); el.style.setProperty('--lx', Math.round(e.clientX - r.left) + 'px'); el.style.setProperty('--ly', Math.round(e.clientY - r.top) + 'px'); }
-  function eteindre(el) { if (el) ['--lx', '--ly'].forEach(function (p) { el.style.removeProperty(p); }); }
+  var d = document, tenu = null, x0, y0, calme = matchMedia('(prefers-reduced-motion:reduce)').matches;
+
+  /* Le reflet : une lumière se pose à l'endroit exact du pointeur, glisse avec lui, puis s'éteint sur place.
+     Barre, boutons, plaques de verre et cartes. Une seule boucle d'images, arrêtée dès que plus rien ne bouge. */
+  var VIFS = '.btn,.verre,.croix,.nav,.choix,.tuile,.case,.valeurs>*,.propositions button,.piste li,.gamme .vue,.shot', vifs = [], px = 0, py = 0, boucle = 0, temps = 0;
+  function eclairable(e) { return !(e.disabled || (e.matches('.menu') && !e.matches('.plan,.ouvert')) || (e.matches('.capsule') && !e.matches('.collee')) || (e.matches('.capsule-liens') && !e.matches('.ouvert'))); }
+  function eclairer(cible, x, y) {
+    var voulus = [], e = cible && cible.closest && cible.closest(VIFS); px = x; py = y;
+    for (; e; e = e.parentElement && e.parentElement.closest(VIFS)) if (eclairable(e)) voulus.push(e);
+    // La surface touchée s'allume en plein, le verre qui la porte à moitié
+    voulus.forEach(function (e, n) {
+      var deja = vifs.filter(function (v) { return v.el === e; })[0]; if (deja) { deja.but = n ? .5 : 1; return; }
+      var r = e.getBoundingClientRect(), i = null;
+      if (!calme) { i = d.createElement('x-lueur'); i.setAttribute('aria-hidden', 'true'); e.append(i); }
+      vifs.push({ el: e, i: i, x: x - r.left, y: y - r.top, l: 0, but: n ? .5 : 1 });
+    });
+    vifs.forEach(function (v) { if (voulus.indexOf(v.el) < 0) v.but = 0; });
+    vifs.forEach(function (v) { v.el.classList.toggle('vif', !!v.but); });
+    if (vifs.length && !boucle) { temps = performance.now(); boucle = requestAnimationFrame(image); }
+  }
+  function eteindre() { if (vifs.length) eclairer(null, px, py); }
+  function image(t) {
+    var k = Math.min(4, Math.max(.2, (t - temps) / 16.7)), encore = false, cadres = vifs.map(function (v) { return v.el.getBoundingClientRect(); }); temps = t; boucle = 0;
+    vifs = vifs.filter(function (v, n) {
+      var x = px - cadres[n].left, y = py - cadres[n].top;
+      if (v.but) { v.x += (x - v.x) * (1 - Math.pow(.7, k)); v.y += (y - v.y) * (1 - Math.pow(.7, k)); }
+      v.l += (v.but - v.l) * (1 - Math.pow(v.but ? .84 : .87, k));
+      if (!v.but && (v.l < .012 || !v.i || !v.el.isConnected)) { if (v.i) v.i.remove(); return false; }
+      if (v.i) {
+        if (v.i.parentNode !== v.el) v.el.append(v.i);
+        v.i.style.setProperty('--x', v.x.toFixed(1) + 'px'); v.i.style.setProperty('--y', v.y.toFixed(1) + 'px'); v.i.style.opacity = v.l.toFixed(3);
+        if (!v.but || Math.abs(v.but - v.l) > .004 || Math.abs(x - v.x) + Math.abs(y - v.y) > .4) encore = true;
+      }
+      return true;
+    });
+    if (encore) boucle = requestAnimationFrame(image);
+  }
+  function dedans(e) { var r = e.getBoundingClientRect(); return px >= r.left && px <= r.right && py >= r.top && py <= r.bottom; }
+
   // Le doigt est parti : ni reflet ni déformation ne restent
-  function lacher() { if (!tenu) return; tenu.classList.remove('presse'); ['--dx', '--dy', '--sx', '--sy'].forEach(function (p) { tenu.style.removeProperty(p); }); if (tenu !== vu) eteindre(tenu); tenu = null; }
+  function lacher() { if (!tenu) return; tenu.classList.remove('presse'); ['--dx', '--dy', '--sx', '--sy'].forEach(function (p) { tenu.style.removeProperty(p); }); tenu = null; }
   d.addEventListener('pointerdown', function (e) {
+    eclairer(e.target, e.clientX, e.clientY);
     var b = e.target.closest && e.target.closest('.btn,.souple,.rond'); if (!b || b.disabled || calme) return;
-    lacher(); tenu = b; x0 = e.clientX; y0 = e.clientY; lumiere(b, e); b.classList.add('presse');
+    lacher(); tenu = b; x0 = e.clientX; y0 = e.clientY; b.classList.add('presse');
   }, { passive: true });
   addEventListener('pointermove', function (e) {
     if (tenu) {
       var dx = e.clientX - x0, dy = e.clientY - y0, n = Math.hypot(dx, dy) || 1, k = Math.min(9, n * .14) / n;
       tenu.style.setProperty('--dx', (dx * k).toFixed(1) + 'px'); tenu.style.setProperty('--dy', (dy * k).toFixed(1) + 'px');
       tenu.style.setProperty('--sx', (1.05 + Math.min(.06, Math.abs(dx) / 1100) - Math.min(.04, Math.abs(dy) / 1100)).toFixed(3)); tenu.style.setProperty('--sy', (1.05 + Math.min(.06, Math.abs(dy) / 1100) - Math.min(.04, Math.abs(dx) / 1100)).toFixed(3));
-      lumiere(tenu, e);
-    } else if (e.pointerType === 'mouse') { var v = e.target.closest && e.target.closest('.btn,.verre'); if (v !== vu) { eteindre(vu); vu = v; } if (v) lumiere(v, e); }
+    }
+    if (e.pointerType !== 'touch') eclairer(e.target, e.clientX, e.clientY);
+    // Au doigt, la lumière ne vit que le temps du toucher, et seulement là où il s'est posé
+    else if (vifs.length) { px = e.clientX; py = e.clientY; vifs.forEach(function (v) { if (v.but && !dedans(v.el)) { v.but = 0; v.el.classList.remove('vif'); } }); if (!boucle) { temps = performance.now(); boucle = requestAnimationFrame(image); } }
   }, { passive: true });
-  ['pointerup', 'pointercancel', 'blur'].forEach(function (t) { addEventListener(t, lacher); });
-  d.documentElement.addEventListener('pointerleave', function () { eteindre(vu); vu = null; });
+  ['pointerup', 'pointercancel', 'blur'].forEach(function (t) { addEventListener(t, function (e) { lacher(); if (e.pointerType !== 'mouse') eteindre(); }); });
+  d.documentElement.addEventListener('pointerleave', eteindre);
+  addEventListener('scroll', function () { if (vifs.length && !vifs.every(function (v) { return dedans(v.el); })) eteindre(); }, { passive: true });
 
   /* Une goutte de verre glisse sous le choix actif */
   function goutte(c) {
@@ -153,30 +304,33 @@ window.Matiere = (function () {
   }
   Array.prototype.forEach.call(d.querySelectorAll('.choix'), goutte);
 
-  /* Bords qui réfractent. Seuls les navigateurs Chromium savent courber l'arrière-plan d'un élément de page (Safari s'en tient au flou et aux reflets). */
+  /* Bords qui réfractent : un anneau net, courbé comme au bord d'une lentille, autour du centre flouté.
+     Seuls les navigateurs Chromium savent courber l'arrière-plan d'un élément de page. Safari et Firefox ne passent pas par ici : ils gardent le flou et le reflet. */
   var defs, numero = 0, chromium = !!(navigator.userAgentData && navigator.userAgentData.brands || []).filter(function (b) { return b.brand === 'Chromium'; }).length;
   function courber(el, epaisseur, force) {
     if (!chromium) return;
     var n = ++numero, W = 0, H = 0;
     if (!defs) { defs = d.createElementNS('http://www.w3.org/2000/svg', 'svg'); defs.setAttribute('width', 0); defs.setAttribute('height', 0); defs.setAttribute('aria-hidden', 'true'); defs.style.position = 'absolute'; d.body.append(defs); }
-    var place = d.createElementNS('http://www.w3.org/2000/svg', 'g'); defs.append(place);
+    var place = d.createElementNS('http://www.w3.org/2000/svg', 'g'), bord = d.createElement('i'); defs.append(place);
+    bord.className = 'bord'; bord.setAttribute('aria-hidden', 'true'); el.prepend(bord);
     function tracer() {
       var w = el.offsetWidth, h = el.offsetHeight; if (!w || !h || (w === W && h === H)) return; W = w; H = h;
       var r = Math.min(parseFloat(getComputedStyle(el).borderTopLeftRadius) || 0, w / 2, h / 2), k = .5, c = d.createElement('canvas'), x, y, i = 0;
-      c.width = Math.ceil(w * k); c.height = Math.ceil(h * k); var t = c.getContext('2d'), im = t.createImageData(c.width, c.height), q = im.data;
+      c.width = Math.ceil(w * k); c.height = Math.ceil(h * k); var t = c.getContext('2d'), im = t.createImageData(c.width, c.height), q = im.data, an = t.createImageData(c.width, c.height), z = an.data;
       for (y = 0; y < c.height; y++) for (x = 0; x < c.width; x++, i += 4) {
         var px = (x + .5) / k - w / 2, py = (y + .5) / k - h / 2, ax = Math.abs(px) - (w / 2 - r), ay = Math.abs(py) - (h / 2 - r), nx, ny, dist;
         if (ax > 0 && ay > 0) { var l = Math.hypot(ax, ay) || 1; dist = r - l; nx = ax / l; ny = ay / l; } else if (ax > ay) { dist = r - ax; nx = 1; ny = 0; } else { dist = r - ay; nx = 0; ny = 1; }
         var s = Math.max(0, 1 - Math.max(0, dist) / epaisseur), a = 1 - Math.sqrt(Math.max(0, 1 - s * s));
-        q[i] = 128 - (px < 0 ? -nx : nx) * a * 127; q[i + 1] = 128 - (py < 0 ? -ny : ny) * a * 127; q[i + 2] = 128; q[i + 3] = 255;
+        q[i] = 128 - (px < 0 ? -nx : nx) * a * 127; q[i + 1] = 128 - (py < 0 ? -ny : ny) * a * 127; q[i + 2] = 128; q[i + 3] = 255; z[i + 3] = 255 * Math.min(1, s * s * 2.2);
       }
+      t.putImageData(an, 0, 0); el.style.setProperty('--v-anneau', 'url(' + c.toDataURL() + ')');
       t.putImageData(im, 0, 0);
       place.innerHTML = '<filter id="lentille' + n + '" x="0" y="0" width="' + w + '" height="' + h + '" filterUnits="userSpaceOnUse" primitiveUnits="userSpaceOnUse" color-interpolation-filters="sRGB"><feImage href="' + c.toDataURL() + '" x="0" y="0" width="' + w + '" height="' + h + '" preserveAspectRatio="none" result="m"/><feDisplacementMap in="SourceGraphic" in2="m" scale="' + force + '" xChannelSelector="R" yChannelSelector="G"/></filter>';
       el.style.setProperty('--v-lentille', 'url(#lentille' + n + ')'); el.classList.add('courbe');
     }
     var attente; new ResizeObserver(function () { clearTimeout(attente); attente = setTimeout(tracer, 60); }).observe(el);
   }
-  var cap = d.getElementById('capsule'); if (cap) courber(cap, 20, 70);
+  var cap = d.getElementById('capsule'); if (cap) courber(cap, 17, 64);
 
   /* Réglage du pied de page : réduire la transparence */
   var o = d.getElementById('opaque'), CLE = 'chacounette.opaque';
