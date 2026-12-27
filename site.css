@@ -8,8 +8,9 @@
 /* Vide au-dessus et au-dessous d’une section, le même partout */
 --pas:clamp(62px,7.4vw,116px);
 --rond:28px;--haut:112px;
-/* Écart entre le haut de l'écran et la capsule ; --decale est réglé par site.js quand Safari glisse la page sous sa barre d'adresse */
---pose:calc(14px + env(safe-area-inset-top) + var(--decale,0px));--ressort:cubic-bezier(.3,1.5,.5,1);--doux:cubic-bezier(.2,.8,.2,1);
+/* --pose : écart entre le haut de l'écran et la capsule ; --decale est réglé par site.js quand Safari glisse la page sous sa barre d'adresse.
+   --sous : place du menu, juste sous la capsule. --reste : bande de page toujours visible sous un menu, à toucher pour le fermer */
+--pose:calc(14px + env(safe-area-inset-top) + var(--decale,0px));--sous:calc(var(--pose) + 60px);--reste:calc(max(44px,9vh) + env(safe-area-inset-bottom));--ressort:cubic-bezier(.3,1.5,.5,1);--doux:cubic-bezier(.2,.8,.2,1);
 /* Liquid Glass : teinte, teinte des grands panneaux, reflets du bord, ombre portée, version opaque de secours */
 --v-t:rgb(255 255 255/.62);--v-tp:rgb(252 252 253/.95);--v-r:rgb(255 255 255/.95);--v-r2:rgb(255 255 255/.5);--v-c:rgb(0 0 0/.09);--v-o:0 12px 36px rgb(0 0 0/.13),0 2px 6px rgb(0 0 0/.06);--v-plein:rgb(250 250 252/.98);--c-t:rgb(255 255 255/.8);color-scheme:light dark}
 @supports (transition-timing-function:linear(0,1)){:root{--ressort:linear(0,.009,.035 2.1%,.141,.281 6.7%,.723 12.9%,.938 16.7%,1.017,1.077,1.121,1.149 24.3%,1.159,1.163,1.161,1.154 29.9%,1.129 32.8%,1.051 39.6%,1.017 43.1%,.991,.977 51%,.974 53.8%,.975 57.1%,.997 69.8%,1.003 76.9%,1.004 83.8%,1)}}
@@ -173,19 +174,21 @@ input[type=range]:active::-webkit-slider-thumb{transform:scale(1.28,1.18);backgr
 .traits{position:relative;display:block;width:18px;height:9px}
 .traits i{position:absolute;left:0;width:100%;height:1.5px;border-radius:2px;background:currentColor;transition:transform .35s var(--doux),top .35s var(--doux)}
 .traits i:nth-child(1){top:0}.traits i:nth-child(2){top:7.5px}
+/* Menu ouvert : les deux traits restent des traits, à la même place, sur un disque. Les retoucher le referme */
+.traits::before{content:"";position:absolute;left:50%;top:50%;width:34px;height:34px;margin:-17px 0 0 -17px;border-radius:50%;background:rgb(120 120 132/.26);opacity:0;transform:scale(.6);transition:opacity .2s,transform .35s var(--doux)}
+[aria-expanded=true]>.traits::before{opacity:1;transform:none}
 /* Boutons ronds de la barre : le cadre de sélection reste à l'intérieur */
 .menu-btn:focus-visible,.capsule-menu:focus-visible,.capsule-plus:focus-visible{outline-width:2.5px;outline-offset:-3px;border-radius:50%}
-/* La croix : un disque plein et deux traits. Elle fait partie de ce qu'elle ferme : le menu complet, un volet ouvert au doigt, un point de la vitrine de l'accueil.
-   Un volet ouvert à la souris n'en a pas : il se ferme quand la souris s'en va. */
+/* La croix : un disque plein et deux traits. Elle ramène au chat entier dans la vitrine de l'accueil.
+   Aucun menu n'en a : on retouche le bouton qui l'a ouvert, ou la page autour, ou Échap. À la souris, un volet se ferme aussi quand elle s'en va. */
 .croix{position:relative;display:block;flex:none;width:44px;height:44px;border:0;padding:0;border-radius:50%;background:#1d1d1f;color:#fff;box-shadow:0 0 0 1.5px rgb(255 255 255/.5),0 3px 12px rgb(0 0 0/.26);transition:background-color .2s,transform .3s var(--doux)}
 .croix::before,.croix::after{content:"";position:absolute;left:50%;top:50%;width:22px;height:0;margin:-1.5px 0 0 -11px;border-top:3px solid currentColor;border-radius:2px;transform:rotate(45deg)}
 .croix::after{transform:rotate(-45deg)}
-.sombre .croix{background:#f5f5f7;color:#1d1d1f;box-shadow:0 0 0 1.5px rgb(0 0 0/.35),0 3px 12px rgb(0 0 0/.4)}
 @media(prefers-color-scheme:dark){.croix{background:#f5f5f7;color:#1d1d1f;box-shadow:0 0 0 1.5px rgb(0 0 0/.35),0 3px 12px rgb(0 0 0/.4)}}
-@media(hover:hover){.croix:hover{background-color:#000}.sombre .croix:hover{background-color:#fff}@media(prefers-color-scheme:dark){.croix:hover{background-color:#fff}}}
+@media(hover:hover){.croix:hover{background-color:#000}@media(prefers-color-scheme:dark){.croix:hover{background-color:#fff}}}
 .croix:focus-visible{outline-offset:3px;border-radius:50%}
 .croix:active{transform:scale(.9);transition-duration:.1s}
-.menu-tete,.en-plus{display:none}
+.accueil,.en-plus{display:none}
 .panneau ul{list-style:none}
 .panneau a{color:var(--text);display:block}.panneau a:hover{text-decoration:none}
 .panneau a span{display:block;color:var(--muted);font-weight:400}
@@ -193,11 +196,13 @@ input[type=range]:active::-webkit-slider-thumb{transform:scale(1.28,1.18);backgr
 /* En se refermant, le voile et le volet ne retiennent plus ni la souris ni la molette */
 .voile.ouvert{display:block;opacity:1;pointer-events:auto}
 @starting-style{.voile.ouvert{opacity:0}}
+@media(prefers-reduced-transparency:reduce){.voile{background:rgb(0 0 0/.5);-webkit-backdrop-filter:none;backdrop-filter:none}}
 @media(min-width:861px){
 :root{--haut:108px}
 .nav{--h:44px}
 .menu-corps{display:flex;align-items:center;gap:6px}
 .menu-corps>a,.groupe>button{display:flex;align-items:center;font-size:13px;line-height:20px;letter-spacing:-.01em;color:var(--text);opacity:.8;border:0;background:none;padding:6px 13px;border-radius:99px;transition:opacity .2s,background .2s}
+.menu-corps>.accueil{display:none}
 .menu-corps>a:hover,.groupe>button:hover,.menu-corps>[aria-current],.groupe.ici>button,.groupe>button[aria-expanded=true]{opacity:1;text-decoration:none}
 .menu-corps>[aria-current],.groupe.ici>button{font-weight:600}
 .groupe>button[aria-expanded=true]{background:rgb(120 120 132/.2)}
@@ -207,9 +212,7 @@ input[type=range]:active::-webkit-slider-thumb{transform:scale(1.28,1.18);backgr
 .panneau::before{-webkit-backdrop-filter:blur(28px) saturate(190%);backdrop-filter:blur(28px) saturate(190%)}
 .groupe.ouvert .panneau{display:block;opacity:1;transform:none;pointer-events:auto}
 @starting-style{.groupe.ouvert .panneau{opacity:0;transform:translateY(-10px) scale(.97)}}
-.panneau .wrap{width:auto;display:grid;grid-template-columns:1fr 190px;gap:14px;align-items:stretch}.panneau img{order:1}.panneau .croix{display:none}
-/* Au doigt, pas de souris à retirer : la photo passe à gauche et la croix prend le coin, seule */
-@media not all and (hover:hover){.panneau{width:min(820px,100% - 2*max(18px,var(--bords)/2));transform-origin:78% 0}.panneau .wrap{grid-template-columns:190px 1fr 44px}.panneau img{order:0}.panneau .croix{display:block;align-self:start}}
+.panneau .wrap{width:auto;display:grid;grid-template-columns:1fr 190px;gap:14px;align-items:stretch}.panneau img{order:1}
 /* Passerelle invisible sur toute la largeur du volet : de la barre aux liens, la souris ne touche jamais la page */
 .panneau .wrap::before{content:"";position:absolute;z-index:-1;inset:-12px -24px auto;height:12px}
 .panneau ul{columns:2;column-gap:4px}
@@ -219,53 +222,52 @@ input[type=range]:active::-webkit-slider-thumb{transform:scale(1.28,1.18);backgr
 .panneau li a[aria-current]{color:var(--accent)}
 .panneau li a span{font-size:13px;line-height:1.35;letter-spacing:-.008em;margin-top:1px}
 .panneau img{border-radius:18px;height:100%;min-height:170px;object-fit:cover;width:100%}
-/* Menu complet, ouvert depuis la capsule : la plaque prend la place de la capsule. Sa première ligne ne défile pas, la liste si. */
-.menu.plan{position:fixed;z-index:50;left:50%;top:calc(var(--pose) - 6px);translate:-50% 0;width:min(1000px,100vw - max(32px,var(--bords)));max-height:calc(100vh - var(--pose) - 6px);max-height:calc(100dvh - var(--pose) - 6px);display:flex;flex-direction:column;isolation:isolate;border-radius:32px;background:var(--v-tp);-webkit-backdrop-filter:blur(28px) saturate(190%);backdrop-filter:blur(28px) saturate(190%);
-box-shadow:inset 0 0 0 .5px var(--v-c),inset .8px 1.2px .6px -.4px var(--v-r),inset -.8px -1.2px .6px -.4px var(--v-r),0 24px 70px rgb(0 0 0/.34);animation:deplie .55s var(--ressort);transform-origin:50% 0}
+/* Menu complet, ouvert depuis la capsule : une plaque de sa largeur, juste dessous. La capsule passe devant le voile, avec ses deux traits */
+.menu.plan{--r:30px;--v-t:var(--v-tp);--v-o:0 24px 70px rgb(0 0 0/.34);position:fixed;z-index:40;left:50%;top:var(--sous);translate:-50% 0;width:min(900px,100% - max(40px,var(--bords)));max-height:calc(100vh - var(--sous) - var(--reste));max-height:calc(100dvh - var(--sous) - var(--reste));display:flex;flex-direction:column;animation:deplie .55s var(--ressort);transform-origin:calc(100% - 28px) 0}
 @keyframes deplie{from{opacity:0;transform:translateY(-10px) scale(.96)}}
-.menu.plan::before,.menu.plan::after{display:none}
-.menu-ouvert .nav{z-index:auto} /* la barre du haut passe sous le voile */
-.menu.plan .menu-tete{display:flex;align-items:center;justify-content:space-between;flex:none;height:64px;padding:0 10px 0 28px}
-.menu.plan .menu-corps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 8px;align-items:start;align-content:start;flex:0 1 auto;min-height:0;overflow:auto;overscroll-behavior:contain;padding:2px 14px 18px;border-radius:0 0 32px 32px}
-.menu.plan .menu-tete .brand{font-size:19px;letter-spacing:-.028em}
+.menu.plan::before{-webkit-backdrop-filter:blur(28px) saturate(190%);backdrop-filter:blur(28px) saturate(190%)}
+.menu.plan .menu-corps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 8px;align-items:start;align-content:start;flex:0 1 auto;min-height:0;overflow:auto;overscroll-behavior:contain;padding:18px 14px;border-radius:inherit}
 .menu.plan .groupe>button{font-size:14px;font-weight:600;opacity:1;color:var(--muted);pointer-events:none;padding:4px 12px 6px;background:none}
 .menu.plan .panneau{position:static;display:block;opacity:1;transform:none;pointer-events:auto;width:auto;padding:0;box-shadow:none;transition:none}
-.menu.plan .panneau::before,.menu.plan .panneau::after,.menu.plan .panneau img,.menu.plan .panneau a span,.menu.plan .panneau .croix{display:none}
+.menu.plan .panneau::before,.menu.plan .panneau::after,.menu.plan .panneau img,.menu.plan .panneau a span{display:none}
 .menu.plan .panneau .wrap{display:block}.menu.plan .panneau .wrap::before{display:none}.menu.plan .panneau ul{columns:1}.menu.plan .panneau li a{padding:10px 12px;font-size:19px}
-/* « Journal » rejoint la première colonne */
+/* « Journal » rejoint la première colonne, « Accueil » la ligne du bas */
 .menu.plan .en-plus{display:block}.menu.plan .menu-corps>a{display:none}
+.menu.plan .menu-corps>.accueil{display:flex;grid-column:1;grid-row:2;align-self:end;justify-self:start;margin:0 12px -8px;padding:12px 0;font-size:14px;font-weight:600;opacity:1}.menu.plan .menu-corps>.accueil[aria-current]{color:var(--accent)}
 .menu:not(.plan)::before,.menu:not(.plan)::after{display:none}.menu:not(.plan){position:static;box-shadow:none;isolation:auto}
 }
-@media(min-width:861px) and (max-height:480px){.menu.plan .menu-corps{padding-bottom:10px}.menu.plan .menu-tete{height:56px}.menu.plan .panneau li a{padding:6px 12px;font-size:17px}.panneau{padding:12px}.panneau li a{padding-block:7px}}
+@media(min-width:861px) and (max-height:500px){.menu.plan .menu-corps{padding-block:11px 12px}}
+@media(min-width:861px) and (max-height:480px){.menu.plan .panneau li a{padding:6px 12px;font-size:17px}.panneau{padding:12px}.panneau li a{padding-block:7px}}
 @media(max-width:860px){
 /* Le trait du bouton s’aligne sur la marge ; avec une encoche sur le côté, le bouton entier reste en dehors */
 .menu-btn{display:grid;margin-right:min(0px,env(safe-area-inset-right) - 13px)}
-/* Plein écran, sur une grande feuille de verre */
-.menu{--r:0;--v-t:var(--v-tp);--v-o:none;position:fixed;z-index:60;inset:0;flex-direction:column;display:none;opacity:0;transition:opacity .28s,display .28s;transition-behavior:allow-discrete}
-.menu::before{-webkit-backdrop-filter:blur(34px) saturate(190%);backdrop-filter:blur(34px) saturate(190%)}
-.menu::after{display:none}
-.menu.ouvert{display:flex;opacity:1}
-@starting-style{.menu.ouvert{opacity:0}}
-/* La ligne du nom ne défile pas ; la liste, si */
-.menu-tete{display:flex;align-items:center;justify-content:space-between;flex:none;height:calc(60px + env(safe-area-inset-top) + var(--decale,0px));padding:calc(env(safe-area-inset-top) + var(--decale,0px)) max(14px,var(--bords)/2 - 8px) 0 max(24px,var(--bords)/2)}
-.menu-corps{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;padding:8px max(24px,var(--bords)/2) calc(48px + env(safe-area-inset-bottom))}
-.menu-corps>a,.groupe>button{display:flex;justify-content:space-between;align-items:center;width:100%;text-align:left;border:0;background:none;padding:10px 0;font-size:32px;line-height:1.12;font-weight:600;letter-spacing:-.03em;color:var(--text)}
+/* Une plaque de verre sous la barre, comme les volets : la barre reste devant le voile avec ses deux traits, et la page dépasse toujours en dessous */
+:root{--sous:calc(var(--pose) + 58px)}
+.menu{--r:28px;--v-t:var(--v-tp);--v-o:0 16px 44px rgb(0 0 0/.26);position:absolute;z-index:1;right:max(10px,var(--bords)/2);top:calc(100% + 8px);width:min(420px,100% - max(20px,var(--bords)));max-height:calc(100vh - 56px - env(safe-area-inset-top) - var(--reste));max-height:calc(100dvh - 56px - env(safe-area-inset-top) - var(--reste));flex-direction:column;display:none;opacity:0;transform:translateY(-10px) scale(.97);transform-origin:calc(100% - 28px) 0;transition:opacity .2s,transform .5s var(--ressort),display .2s;transition-behavior:allow-discrete}
+.par-capsule .menu{position:fixed;z-index:40;top:var(--sous);max-height:calc(100vh - var(--sous) - var(--reste));max-height:calc(100dvh - var(--sous) - var(--reste))}
+.menu::before{-webkit-backdrop-filter:blur(28px) saturate(190%);backdrop-filter:blur(28px) saturate(190%)}
+.menu.ouvert{display:flex;opacity:1;transform:none}
+@starting-style{.menu.ouvert{opacity:0;transform:translateY(-10px) scale(.97)}}
+.menu-corps{flex:0 1 auto;min-height:0;overflow:auto;overscroll-behavior:contain;padding:12px 24px 14px;border-radius:inherit}
+.menu-corps>a,.groupe>button{display:flex;justify-content:space-between;align-items:center;width:100%;text-align:left;border:0;background:none;padding:9px 0;font-size:28px;line-height:1.12;font-weight:600;letter-spacing:-.03em;color:var(--text)}
 .groupe>button::after{content:"";width:9px;height:9px;border:solid var(--muted);border-width:0 2px 2px 0;transform:rotate(45deg);margin:-4px 6px 0 0;transition:transform .35s var(--doux)}
 .groupe>button[aria-expanded=true]::after{transform:translateY(4px) rotate(-135deg)}
-.panneau{display:none;padding:2px 0 16px;box-shadow:none}.panneau::before,.panneau::after{display:none}.groupe.ouvert .panneau{display:block}
+.panneau{display:none;padding:0 0 12px;box-shadow:none}.panneau::before,.panneau::after{display:none}.groupe.ouvert .panneau{display:block}
 .panneau .wrap{width:auto}
 .panneau a{padding:8px 0;font-size:20px;line-height:1.2;font-weight:600;letter-spacing:-.022em}
 .panneau a span{font-size:15px;line-height:1.35;letter-spacing:-.012em}
-.panneau img,.panneau .croix{display:none}
+.panneau img{display:none}
 .panneau a[aria-current],.menu-corps>a[aria-current]{color:var(--accent)}
-/* La ligne du nom et la croix, elles, sont en place dès la première image */
 .menu.ouvert .menu-corps>*{animation:monte .5s var(--doux) backwards;animation-delay:calc(var(--i,0)*28ms)}
 }
+@media(max-width:860px) and (max-height:500px){.menu-corps>a,.groupe>button{font-size:23px}}
+/* Il reste des lignes plus bas : la dernière s'efface, elle n'est pas tranchée par le bord */
+.menu-corps.encore{-webkit-mask:linear-gradient(#000 calc(100% - 52px),transparent);mask:linear-gradient(#000 calc(100% - 52px),transparent)}
 /* Mentions légales et confidentialité : une ligne discrète, tout en bas du menu */
 .loi{display:none;gap:4px 22px}.loi a{font-size:14px;line-height:20px;letter-spacing:-.01em;color:var(--muted);padding:12px 0}.loi a[aria-current]{color:var(--text);font-weight:600}
 .menu.ouvert .loi,.menu.plan .loi{display:flex;flex-wrap:wrap}
-.menu.ouvert .loi{margin-top:18px;border-top:1px solid var(--line);padding-top:8px}
-.menu.plan .loi{grid-column:1/-1;margin:8px 12px -8px;border-top:1px solid var(--line);padding-top:4px}
+.menu.ouvert .loi{margin-top:10px;border-top:1px solid var(--line);padding-top:4px}
+.menu.plan .loi{grid-column:1/-1;grid-row:2;justify-content:flex-end;margin:8px 12px -8px;border-top:1px solid var(--line);padding-top:4px}
 @keyframes monte{from{opacity:0;transform:translateY(-10px)}}
 
 /* ---------- Capsule de verre : le nom de la page, ses voisines, une action ---------- */
@@ -275,8 +277,8 @@ box-shadow:inset 0 0 0 .5px var(--v-c),inset .8px 1.2px .6px -.4px var(--v-r),in
 /* En descendant, un texte arrive en haut : la barre lui laisse la place (site.js). Elle revient à l'arrêt si rien ne se lit à cet endroit, et dès qu'on remonte. */
 .cede .capsule.collee{translate:0 calc(-1*(var(--pose) + 60px));opacity:0;pointer-events:none;transition:width .7s var(--ressort),color .3s,opacity .2s .06s,translate .28s cubic-bezier(.45,0,.85,.5)}
 .capsule::before{-webkit-backdrop-filter:blur(24px) saturate(190%);backdrop-filter:blur(24px) saturate(190%);transition:background .4s}
-/* Menu ouvert : la capsule lui laisse la place */
-.menu-ouvert .capsule{opacity:0}
+/* Menu complet ouvert depuis la capsule : elle passe devant le voile, et la barre du haut, à moitié partie, derrière */
+.par-capsule .capsule{z-index:45}.par-capsule .nav{z-index:auto}
 .capsule-titre{font-size:19px;font-weight:600;letter-spacing:-.028em;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-right:auto;line-height:44px}
 .capsule-titre:hover{text-decoration:none}
 .capsule-liens a{font-size:13px;letter-spacing:-.01em;color:var(--text);opacity:.92;padding:7px 11px;border-radius:99px;white-space:nowrap;line-height:20px;transition:opacity .2s,background .2s}
@@ -285,10 +287,8 @@ box-shadow:inset 0 0 0 .5px var(--v-c),inset .8px 1.2px .6px -.4px var(--v-r),in
 .capsule .btn{margin-left:6px;flex:none}
 .capsule-plus{display:none;border:0;background:none;width:40px;height:44px;place-items:center;color:var(--text);margin-left:-8px;flex:none}
 .capsule-plus::before{content:"";width:8px;height:8px;border:solid currentColor;border-width:0 1.7px 1.7px 0;transform:translateY(-2px) rotate(45deg);transition:transform .35s var(--doux)}
-/* La liste est ouverte : la flèche devient une croix, à l'endroit même du doigt */
-.capsule-plus[aria-expanded=true]{position:relative}
-.capsule-plus[aria-expanded=true]::before,.capsule-plus[aria-expanded=true]::after{content:"";position:absolute;left:50%;top:50%;width:16px;height:0;margin:-1.2px 0 0 -8px;border:0 solid currentColor;border-top-width:2.4px;border-radius:2px;transform:rotate(45deg)}
-.capsule-plus[aria-expanded=true]::after{transform:rotate(-45deg)}
+/* La liste est ouverte : la flèche se retourne */
+.capsule-plus[aria-expanded=true]::before{transform:translateY(2px) rotate(-135deg)}
 .capsule-menu{display:grid;width:0;opacity:0;visibility:hidden;overflow:hidden;flex:none;transition:width .5s var(--doux),opacity .3s,visibility .3s}
 .capsule.collee .capsule-menu{width:40px;opacity:1;visibility:visible}
 .capsule:not(.collee){--v-t:transparent;--v-o:none;--v-r:transparent;--v-r2:transparent;--v-c:transparent}
@@ -308,6 +308,8 @@ box-shadow:inset 0 0 0 .5px var(--v-c),inset .8px 1.2px .6px -.4px var(--v-r),in
 @starting-style{.capsule-liens.ouvert{opacity:0;transform:translateY(-10px) scale(.97)}}
 .capsule-liens a{display:block;font-size:17px;padding:11px 14px;border-radius:16px;opacity:1}
 }
+/* Téléphone couché : la liste sur deux colonnes, pour garder de la page à toucher en dessous */
+@media(max-width:860px) and (max-height:500px){.capsule-liens.ouvert{display:grid;grid-template-columns:1fr 1fr}}
 @media(max-width:389px){.capsule-titre.long{font-size:17px}}
 @media(max-width:374px){.capsule-titre.long{letter-spacing:-.036em}}
 @media(min-width:360px) and (max-width:374px){.capsule-titre.long+.capsule-plus{width:31px;margin-left:-4px}}
