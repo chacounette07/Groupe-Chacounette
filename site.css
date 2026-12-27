@@ -1,7 +1,7 @@
-/* Styles communs à toutes les pages de chacounette.fr, version 3.2 */
+/* Styles communs à toutes les pages de chacounette.fr, version 3.3 */
 @font-face{font-family:Inter;src:url(inter.woff2) format("woff2");font-weight:400 700;font-display:swap} /* chargée seulement là où la police d'Apple n'existe pas */
 :root{--police:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text",Inter,"Helvetica Neue",Arial,sans-serif;
---bg:#fff;--soft:#f5f5f7;--carte:#fff;--text:#1d1d1f;--muted:#6e6e73;--line:#d2d2d7;--accent:#06c;--bouton:#0071e3;--on-accent:#fff;--ok:#1b7a35;--ko:#d70015;
+--bg:#fff;--soft:#f5f5f7;--carte:#fff;--text:#1d1d1f;--muted:#6e6e73;--line:#d2d2d7;--accent:#06c;--bouton:#0071e3;--bouton-vif:#0063c9;--on-accent:#fff;--ok:#1b7a35;--ko:#d70015;
 --jean:#1c3557;--jean-clair:#d5e3f4;--couette:#dcefeb;--couette-t:#103d38;--lampe:#fbe8cb;--lampe-t:#553107;--truffe:#fbe0d5;--truffe-t:#672915;--nuit:#0b1020;--herbe:#e5f0d2;--herbe-t:#2b4711;
 /* iPhone en paysage : les deux marges à laisser pour l'encoche (12px sinon), et la marge d'un bord */
 --bords:calc(2*max(env(safe-area-inset-left),env(safe-area-inset-right)) + 12px);--bord:calc(max(44px,var(--bords))/2);
@@ -22,7 +22,7 @@
 .noir{background:#000;color:var(--text);color-scheme:dark}
 *{box-sizing:border-box;margin:0;padding:0}
 [hidden]{display:none!important}
-html{-webkit-text-size-adjust:100%;text-size-adjust:100%;background-color:var(--bg);scroll-padding-top:calc(var(--pose) + 74px)}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;background-color:var(--bg);scroll-padding-top:calc(var(--pose) + 84px)}
 body{background-color:var(--bg);color:var(--text);font:400 17px/1.47 var(--police);letter-spacing:-.022em;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;overflow-x:clip;-webkit-tap-highlight-color:transparent}
 main{display:block;margin-top:calc(-1*var(--haut));background:var(--bg)}
 img{display:block;max-width:100%}
@@ -69,7 +69,7 @@ a.vh:focus{z-index:99;width:auto;height:auto;clip-path:none;padding:12px 18px;ba
 .verre{position:relative;isolation:isolate;border-radius:var(--r,99px);box-shadow:var(--v-o)}
 .verre::before,.verre::after{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;pointer-events:none}
 .verre::before{background:var(--v-t);-webkit-backdrop-filter:blur(18px) saturate(190%);backdrop-filter:blur(18px) saturate(190%)}
-.verre::after{background:radial-gradient(9em 6em at var(--lx,18%) var(--ly,-30%),var(--v-r2),transparent 72%);
+.verre::after{background:radial-gradient(9em 6em at 18% -30%,var(--v-r2),transparent 72%);
 box-shadow:inset 0 0 0 .5px var(--v-c),inset .8px 1.2px .6px -.4px var(--v-r),inset -.8px -1.2px .6px -.4px var(--v-r),inset 0 0 10px var(--v-r2),inset 0 -7px 12px -9px var(--v-r),inset 0 7px 12px -9px var(--v-r)}
 /* Verre clair, posé sur une photo : on voit au travers, le texte est blanc sur un léger voile */
 .verre.clair{--v-t:rgb(22 22 26/.36);--v-r:rgb(255 255 255/.7);--v-r2:rgb(255 255 255/.18);--v-c:rgb(255 255 255/.12);--v-o:0 10px 30px rgb(0 0 0/.3);--v-plein:rgb(30 30 33/.94);--text:#fff;--muted:#e6e6ea;--accent:#fff;color:#fff}
@@ -77,22 +77,56 @@ box-shadow:inset 0 0 0 .5px var(--v-c),inset .8px 1.2px .6px -.4px var(--v-r),in
 /* Vraie réfraction, calculée par verre.js : le dessin remplace le flou */
 .verre>.optique{position:absolute;inset:0;z-index:-1;width:100%;height:100%;border-radius:inherit;pointer-events:none}
 .verre.optique-ok::before{background:none;-webkit-backdrop-filter:none;backdrop-filter:none}
+/* Le reflet, posé par site.js à l'endroit du pointeur (souris, ou doigt tant qu'il touche) : une lumière, et le bord qui s'allume à côté d'elle.
+   Rien ne se déplace : le dégradé est redessiné dans la forme même de l'élément, il ne peut ni déborder ni laisser de trace. */
+x-lueur{--l:190px;--l0:rgb(12 34 78/.085);--l1:#fff;--l2:rgb(255 255 255/.36);--l3:rgb(0 40 90/.32);position:absolute;inset:0;z-index:-1;border-radius:inherit;pointer-events:none;opacity:0;background:radial-gradient(circle var(--l) at var(--x) var(--y),var(--l1),var(--l2) 42%,transparent),linear-gradient(var(--l0) 0 0)}
+x-lueur::before{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 24px var(--l4,transparent);-webkit-mask:radial-gradient(circle calc(var(--l)*1.15) at var(--x) var(--y),#000,transparent);mask:radial-gradient(circle calc(var(--l)*1.15) at var(--x) var(--y),#000,transparent)}
+x-lueur::after{content:"";position:absolute;inset:0;border-radius:inherit;padding:1.5px;background:radial-gradient(circle calc(var(--l)*.8) at var(--x) var(--y),var(--l3),transparent);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
+@media(prefers-color-scheme:dark){x-lueur{--l0:rgb(255 255 255/.03);--l1:rgb(255 255 255/.2);--l2:rgb(255 255 255/.08);--l3:rgb(255 255 255/.8)}}
+.noir x-lueur,.sombre x-lueur{--l0:rgb(255 255 255/.03);--l1:rgb(255 255 255/.2);--l2:rgb(255 255 255/.08);--l3:rgb(255 255 255/.8)}
+.tuile>x-lueur,.case>x-lueur,.valeurs x-lueur{--l:340px;--l0:transparent;--l1:rgb(255 255 255/.6);--l2:rgb(255 255 255/.24);--l3:rgb(255 255 255/.9)}
+/* Le texte que la lumière traverse reste lisible : plus basse sur les photos et sur les fonds sombres, et rabattue vers les bords dans un bouton */
+.piste x-lueur,.vue>x-lueur,.shot>x-lueur,.tuile[style*="t:#fff"]>x-lueur,.case[style*="t:#fff"]>x-lueur{--l:340px;--l0:transparent;--l1:rgb(255 255 255/.2);--l2:rgb(255 255 255/.07);--l3:rgb(255 255 255/.9)}
+.noir .case>x-lueur,.noir .valeurs x-lueur,.tuile.plein>x-lueur,.clair>x-lueur{--l0:transparent;--l1:rgb(255 255 255/.1);--l2:rgb(255 255 255/.045);--l3:#fff;--l4:rgb(255 255 255/.36)}
+.piste x-lueur,.vue>x-lueur,.shot>x-lueur,.tuile[style*="t:#fff"]>x-lueur,.case[style*="t:#fff"]>x-lueur{--l4:rgb(255 255 255/.36)}
+@media(prefers-color-scheme:dark){.tuile>x-lueur,.case>x-lueur,.valeurs x-lueur{--l1:rgb(255 255 255/.1);--l2:rgb(255 255 255/.045);--l3:#fff;--l4:rgb(255 255 255/.36)}.choix>x-lueur{--l0:transparent;--l1:rgb(255 255 255/.06);--l2:rgb(255 255 255/.03)}}
+/* Grandes surfaces du menu : une lumière large et basse, pas une lampe de poche */
+.menu>x-lueur,.panneau>x-lueur{--l:480px;--l0:rgb(12 34 78/.03);--l1:rgb(255 255 255/.75);--l2:rgb(255 255 255/.3)}
+.sombre .panneau>x-lueur{--l0:transparent;--l1:rgb(255 255 255/.09);--l2:rgb(255 255 255/.04)}@media(prefers-color-scheme:dark){.menu>x-lueur,.panneau>x-lueur{--l0:transparent;--l1:rgb(255 255 255/.09);--l2:rgb(255 255 255/.04)}}
+.btn>x-lueur{--l:90px;--l0:transparent;--m:rgb(0 0 0/.24);-webkit-mask:linear-gradient(#000,var(--m) 31% 69%,#000);mask:linear-gradient(#000,var(--m) 31% 69%,#000)}
+.btn:not(.line)>x-lueur{--l1:rgb(255 255 255/.52);--l2:rgb(255 255 255/.2);--l3:#fff}
+.btn.line>x-lueur{--l:64px;--l0:rgb(12 34 78/.09);--m:#000}
+.noir .btn.line>x-lueur,.sombre .btn.line>x-lueur,.clair .btn.line>x-lueur{--l:90px;--l0:transparent;--m:rgb(0 0 0/.24)}@media(prefers-color-scheme:dark){.btn.line>x-lueur{--l:90px;--l0:transparent;--m:rgb(0 0 0/.24)}}
+.btn.vif:not(.line){background-color:var(--bouton-vif)}
+.rond>x-lueur,.option>x-lueur,.propositions x-lueur{--l:110px}
+/* La croix s'éclaire sans rien perdre de son contraste */
+.croix>x-lueur{--l:60px;--l0:transparent;--l1:rgb(255 255 255/.2);--l2:rgb(255 255 255/.08);--l3:#fff}
+.sombre .croix>x-lueur{--l0:rgb(0 0 0/.08)}@media(prefers-color-scheme:dark){.croix>x-lueur{--l0:rgb(0 0 0/.08)}}
+.tuile>x-lueur,.piste x-lueur,.vue>x-lueur{z-index:1}.shot>x-lueur{z-index:0}
+@media print{x-lueur{display:none}}
+/* Et il se soulève un peu */
+.btn,.rond,.croix,.tuile,.case,.valeurs>*,.option,.gamme .vue{scale:1}
+@media(prefers-reduced-motion:no-preference){.btn.vif,.rond.vif,.croix.vif{scale:1.035}.capsule.vif{scale:1.008}.option.vif,.points.vif,.barre.vif{scale:1.015}.tuile.vif,.case.vif,.valeurs>.vif,.gamme .vue.vif{scale:1.012}}
+.tuile,.case,.valeurs>*,.gamme .vue{transition:scale .6s var(--ressort),box-shadow .4s}
+.tuile.vif,.case.vif,.valeurs>.vif,.gamme .vue.vif{box-shadow:0 18px 44px rgb(0 0 0/.14)}
+/* Animations réduites : pas de lumière qui bouge, la surface change seulement de teinte */
+@media(prefers-reduced-motion:reduce){.verre.vif::before{background:linear-gradient(rgb(128 128 140/.14) 0 0),var(--v-t)}}
 /* Matière souple : la commande gonfle sous le doigt et revient en rebondissant */
-.btn,.souple,.rond{transition:transform .7s var(--ressort),background-color .25s,box-shadow .3s,color .2s,opacity .25s,filter .25s}
+.btn,.souple,.rond,.croix{transition:transform .7s var(--ressort),scale .6s var(--ressort),background-color .25s,box-shadow .3s,color .2s,opacity .25s,filter .25s}
 .btn.presse,.souple.presse,.rond.presse{transition-duration:.12s;transform:translate(var(--dx,0),var(--dy,0)) scale(var(--sx,1.05),var(--sy,1.05))}
 /* Secours : navigateur sans flou, transparence réduite, contraste renforcé, ou réglage du pied de page */
 @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.verre::before{background:var(--v-plein)}}
 @media(prefers-reduced-transparency:reduce){.verre::before{background:var(--v-plein)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}.verre>.optique{display:none}}
 @media(prefers-contrast:more){:root{--muted:var(--text)}.verre::before{background:var(--v-plein)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}.verre::after{box-shadow:inset 0 0 0 1.5px currentColor}.verre>.optique{display:none}}
 html.opaque .verre::before{background:var(--v-plein)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}html.opaque .verre>.optique{display:none}
+/* Sans transparence, ni lumière ni lentille : la surface fonce à peine sous le pointeur */
+@media(prefers-reduced-transparency:reduce),(prefers-contrast:more){x-lueur,.bord{display:none!important}.courbe::before{mask:none!important}.verre.vif::before{background:linear-gradient(rgb(128 128 140/.16) 0 0),var(--v-plein)!important}}
+html.opaque x-lueur,html.opaque .bord{display:none!important}html.opaque .courbe::before{mask:none!important}html.opaque .verre.vif::before{background:linear-gradient(rgb(128 128 140/.16) 0 0),var(--v-plein)!important}
 
 /* Boutons */
 .btn{position:relative;isolation:isolate;display:inline-flex;align-items:center;justify-content:center;gap:.4em;min-height:44px;border:0;border-radius:99px;padding:9px 22px;font-size:17px;line-height:1.18;letter-spacing:-.02em;text-align:center;color:var(--on-accent);background:var(--bouton);
 box-shadow:inset 0 0 0 .5px rgb(255 255 255/.18),inset .8px 1.2px .8px -.4px rgb(255 255 255/.75),inset -.8px -1.2px .8px -.4px rgb(255 255 255/.4),inset 0 10px 14px -10px rgb(255 255 255/.55),0 6px 20px rgb(0 96 208/.22)}
-.btn::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;background:radial-gradient(5em 4em at var(--lx,50%) var(--ly,50%),rgb(255 255 255/.45),transparent 75%);transition:opacity .35s}
-.btn.presse::after{opacity:1;transition-duration:.08s}
 a.btn:hover{text-decoration:none}
-@media(hover:hover){.btn:hover{filter:brightness(1.08)}.btn:hover::after{opacity:.55}}
 .btn:disabled{opacity:.42;cursor:default;transform:none;filter:none}
 .btn.line{--h1:rgb(255 255 255/.75);--h2:rgb(255 255 255/.3);--h3:#fff;color:var(--accent);background:linear-gradient(var(--h1),var(--h2)),rgb(120 120 132/.09);box-shadow:inset 0 0 0 .5px var(--v-c),inset .8px 1.2px .8px -.4px var(--h3),inset -.8px -1.2px .8px -.4px var(--h3),inset 0 -8px 12px -10px var(--h3),0 4px 16px rgb(0 0 0/.08)}
 .noir .btn.line,.sombre .btn.line{color:#5cb1ff;--h1:rgb(255 255 255/.16);--h2:rgb(255 255 255/.06);--h3:rgb(255 255 255/.42)}
@@ -143,12 +177,18 @@ input[type=range]:active::-webkit-slider-thumb{transform:scale(1.28,1.18);backgr
 .traits i{position:absolute;left:0;width:100%;height:1.5px;border-radius:2px;background:currentColor;transition:transform .35s var(--doux),top .35s var(--doux)}
 .traits i:nth-child(1){top:0}.traits i:nth-child(2){top:7.5px}
 /* Boutons ronds de la barre : le cadre de sélection reste à l'intérieur */
-.menu-btn:focus-visible,.capsule-menu:focus-visible,.capsule-plus:focus-visible,.fermer:focus-visible{outline-width:2.5px;outline-offset:-3px;border-radius:50%}
-/* La croix : franche, ronde, toujours au même endroit et devant tout le reste */
-.fermer{display:grid;place-items:center;flex:none;width:44px;height:44px;border:0;padding:0;border-radius:50%;background:rgb(120 120 132/.24);color:var(--text);transition:background .2s,transform .5s var(--ressort)}
-.fermer svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2.7;stroke-linecap:round;pointer-events:none}
-.fermer:active{transform:scale(.9);transition-duration:.1s}
-@media(hover:hover){.fermer:hover{background:rgb(120 120 132/.4)}}
+.menu-btn:focus-visible,.capsule-menu:focus-visible,.capsule-plus:focus-visible{outline-width:2.5px;outline-offset:-3px;border-radius:50%}
+/* La croix : un disque plein et deux traits, posés par-dessus tout, au coin du menu ouvert.
+   Elle ne dépend ni du menu, ni de son défilement, ni d'un dessin : si le menu est là, elle est là. */
+.croix{position:fixed;z-index:70;top:calc(8px + env(safe-area-inset-top) + var(--decale,0px));right:max(14px,var(--bords)/2 - 8px);display:block;width:44px;height:44px;border:0;padding:0;border-radius:50%;background:#1d1d1f;color:#fff;box-shadow:0 0 0 1.5px rgb(255 255 255/.5),0 4px 16px rgb(0 0 0/.32)}
+.croix::before,.croix::after{content:"";position:absolute;left:50%;top:50%;width:22px;height:0;margin:-1.5px 0 0 -11px;border-top:3px solid currentColor;border-radius:2px;transform:rotate(45deg)}
+.croix::after{transform:rotate(-45deg)}
+.sombre .croix{background:#f5f5f7;color:#1d1d1f;box-shadow:0 0 0 1.5px rgb(0 0 0/.35),0 4px 16px rgb(0 0 0/.5)}
+@media(prefers-color-scheme:dark){.croix{background:#f5f5f7;color:#1d1d1f;box-shadow:0 0 0 1.5px rgb(0 0 0/.35),0 4px 16px rgb(0 0 0/.5)}}
+.croix:focus-visible{outline-offset:3px;border-radius:50%}
+.croix:active{transform:scale(.9);transition-duration:.1s}
+/* Si le calcul de sa place échouait, elle se range au coin de la fenêtre */
+.croix.secours{position:fixed!important;inset:12px 12px auto auto!important}
 .menu-tete,.en-plus{display:none}
 .panneau ul{list-style:none}
 .panneau a{color:var(--text);display:block}.panneau a:hover{text-decoration:none}
@@ -159,13 +199,16 @@ input[type=range]:active::-webkit-slider-thumb{transform:scale(1.28,1.18);backgr
 @media(min-width:861px){
 :root{--haut:108px}
 .nav{--h:44px}
-.menu{display:flex;align-items:center;gap:6px}
-.menu>a,.groupe>button{display:flex;align-items:center;font-size:13px;line-height:20px;letter-spacing:-.01em;color:var(--text);opacity:.8;border:0;background:none;padding:6px 13px;border-radius:99px;transition:opacity .2s,background .2s}
-.menu>a:hover,.groupe>button:hover,.menu>[aria-current],.groupe.ici>button,.groupe>button[aria-expanded=true]{opacity:1;text-decoration:none}
-.menu>[aria-current],.groupe.ici>button{font-weight:600}
+.menu-corps{display:flex;align-items:center;gap:6px}
+.menu-corps>a,.groupe>button{display:flex;align-items:center;font-size:13px;line-height:20px;letter-spacing:-.01em;color:var(--text);opacity:.8;border:0;background:none;padding:6px 13px;border-radius:99px;transition:opacity .2s,background .2s}
+.menu-corps>a:hover,.groupe>button:hover,.menu-corps>[aria-current],.groupe.ici>button,.groupe>button[aria-expanded=true]{opacity:1;text-decoration:none}
+.menu-corps>[aria-current],.groupe.ici>button{font-weight:600}
 .groupe>button[aria-expanded=true]{background:rgb(120 120 132/.2)}
+/* Passerelle invisible entre le bouton et son volet : la souris y descend sans le fermer */
+.groupe>button{position:relative}.groupe.ouvert>button::after{content:"";position:absolute;inset:100% -14px -18px}
 /* Volet : une plaque de verre qui descend sous la barre */
-.panneau{--r:30px;--v-t:var(--v-tp);position:absolute;left:50%;top:calc(100% + 8px);width:min(760px,100vw - max(40px,var(--bords)));translate:-50% 0;padding:18px;display:none;opacity:0;transform:translateY(-10px) scale(.97);transform-origin:50% 0;transition:opacity .22s,transform .5s var(--ressort),display .22s;transition-behavior:allow-discrete}
+.nav{--flanc:max(18px,var(--bords)/2,50% - 512px)} /* marge à droite de la barre, du volet et de sa croix */
+.panneau{--r:30px;--v-t:var(--v-tp);position:absolute;right:var(--flanc);top:calc(100% + 8px);width:min(760px,100% - 2*max(18px,var(--bords)/2));padding:18px;display:none;opacity:0;transform:translateY(-10px) scale(.97);transform-origin:76% 0;transition:opacity .22s,transform .5s var(--ressort),display .22s;transition-behavior:allow-discrete}
 .panneau::before{-webkit-backdrop-filter:blur(28px) saturate(190%);backdrop-filter:blur(28px) saturate(190%)}
 .groupe.ouvert .panneau{display:block;opacity:1;transform:none}
 @starting-style{.groupe.ouvert .panneau{opacity:0;transform:translateY(-10px) scale(.97)}}
@@ -177,36 +220,40 @@ input[type=range]:active::-webkit-slider-thumb{transform:scale(1.28,1.18);backgr
 .panneau li a[aria-current]{color:var(--accent)}
 .panneau li a span{font-size:13px;line-height:1.35;letter-spacing:-.008em;margin-top:1px}
 .panneau img{border-radius:18px;height:100%;min-height:170px;object-fit:cover;width:100%}
-.panneau .fermer{position:absolute;z-index:1;top:26px;right:26px;background:var(--v-plein);box-shadow:0 3px 12px rgb(0 0 0/.28)}
-/* Menu complet, ouvert depuis la capsule : la plaque prend la place de la capsule, avec sa propre croix */
-.menu.plan{position:fixed;z-index:50;left:50%;top:calc(var(--pose) - 6px);translate:-50% 0;width:min(1000px,100vw - max(32px,var(--bords)));max-height:calc(100dvh - var(--pose) - 6px);overflow:auto;overscroll-behavior:contain;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 8px;align-items:start;align-content:start;padding:0 14px 18px;isolation:isolate;border-radius:32px;background:var(--v-tp);-webkit-backdrop-filter:blur(28px) saturate(190%);backdrop-filter:blur(28px) saturate(190%);
+/* La croix d'un volet : au coin de la plaque, sur la photo */
+.croix{position:absolute;top:calc(100% + 34px);right:calc(var(--flanc) + 26px)}
+/* Menu complet, ouvert depuis la capsule : la plaque prend la place de la capsule. Sa première ligne ne défile pas, la liste si. */
+.menu.plan{position:fixed;z-index:50;left:50%;top:calc(var(--pose) - 6px);translate:-50% 0;width:min(1000px,100vw - max(32px,var(--bords)));max-height:calc(100vh - var(--pose) - 6px);max-height:calc(100dvh - var(--pose) - 6px);display:flex;flex-direction:column;isolation:isolate;border-radius:32px;background:var(--v-tp);-webkit-backdrop-filter:blur(28px) saturate(190%);backdrop-filter:blur(28px) saturate(190%);
 box-shadow:inset 0 0 0 .5px var(--v-c),inset .8px 1.2px .6px -.4px var(--v-r),inset -.8px -1.2px .6px -.4px var(--v-r),0 24px 70px rgb(0 0 0/.34);animation:deplie .55s var(--ressort);transform-origin:50% 0}
 @keyframes deplie{from{opacity:0;transform:translateY(-10px) scale(.96)}}
 .menu.plan::before,.menu.plan::after{display:none}
 .menu-ouvert .nav{z-index:auto} /* la barre du haut passe sous le voile */
-.menu.plan .menu-tete{grid-column:1/-1;position:sticky;z-index:2;top:0;display:flex;align-items:center;justify-content:space-between;height:64px;margin:0 -14px 2px;padding:0 10px 0 28px;background:linear-gradient(var(--v-plein) 76%,transparent);border-radius:32px 32px 0 0}
+.menu-ouvert .croix{position:fixed;top:calc(var(--pose) + 4px);right:auto;left:calc(50% + min(1000px,100vw - max(32px,var(--bords)))/2 - 54px)}
+.menu.plan .menu-tete{display:flex;align-items:center;flex:none;height:64px;padding:0 64px 0 28px}
+.menu.plan .menu-corps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 8px;align-items:start;align-content:start;flex:0 1 auto;min-height:0;overflow:auto;overscroll-behavior:contain;padding:2px 14px 18px;border-radius:0 0 32px 32px}
 .menu.plan .menu-tete .brand{font-size:19px;letter-spacing:-.028em}
-.menu.plan .groupe>button{font-size:14px;font-weight:600;opacity:1;color:var(--muted);pointer-events:none;padding:4px 12px 6px;background:none}
-.menu.plan .panneau{position:static;translate:none;display:block;opacity:1;transform:none;width:auto;padding:0;box-shadow:none;transition:none}
-.menu.plan .panneau::before,.menu.plan .panneau::after,.menu.plan .panneau img,.menu.plan .panneau a span,.menu.plan .panneau .fermer{display:none}
+.menu.plan .groupe>button::after{display:none}.menu.plan .groupe>button{font-size:14px;font-weight:600;opacity:1;color:var(--muted);pointer-events:none;padding:4px 12px 6px;background:none}
+.menu.plan .panneau{position:static;display:block;opacity:1;transform:none;width:auto;padding:0;box-shadow:none;transition:none}
+.menu.plan .panneau::before,.menu.plan .panneau::after,.menu.plan .panneau img,.menu.plan .panneau a span{display:none}
 .menu.plan .panneau .wrap{display:block}.menu.plan .panneau ul{columns:1}.menu.plan .panneau li a{padding:10px 12px;font-size:19px}
 /* « Journal » rejoint la première colonne */
-.menu.plan .en-plus{display:block}.menu.plan>a{display:none}
+.menu.plan .en-plus{display:block}.menu.plan .menu-corps>a{display:none}
 .menu:not(.plan)::before,.menu:not(.plan)::after{display:none}.menu:not(.plan){position:static;box-shadow:none;isolation:auto}
 }
-@media(min-width:861px) and (max-height:480px){.menu.plan{padding-bottom:10px}.menu.plan .menu-tete{height:54px;margin-bottom:0}.menu.plan .panneau li a{padding:6px 12px;font-size:17px}.panneau{padding:12px}.panneau li a{padding-block:7px}.panneau .fermer{top:18px;right:18px}}
+@media(min-width:861px) and (max-height:480px){.menu.plan .menu-corps{padding-bottom:10px}.menu.plan .menu-tete{height:56px}.menu-ouvert .croix{top:var(--pose)}.menu.plan .panneau li a{padding:6px 12px;font-size:17px}.panneau{padding:12px}.panneau li a{padding-block:7px}html:not(.menu-ouvert) .croix{top:calc(100% + 28px);right:calc(var(--flanc) + 20px)}}
 @media(max-width:860px){
 /* Le trait du bouton s’aligne sur la marge ; avec une encoche sur le côté, le bouton entier reste en dehors */
 .menu-btn{display:grid;margin-right:min(0px,env(safe-area-inset-right) - 13px)}
 /* Plein écran, sur une grande feuille de verre */
-.menu{--r:0;--v-t:var(--v-tp);--v-o:none;position:fixed;z-index:60;inset:0;overflow:auto;overscroll-behavior:contain;padding:0 max(24px,var(--bords)/2) calc(48px + env(safe-area-inset-bottom));display:none;opacity:0;transition:opacity .28s,display .28s;transition-behavior:allow-discrete}
+.menu{--r:0;--v-t:var(--v-tp);--v-o:none;position:fixed;z-index:60;inset:0;flex-direction:column;display:none;opacity:0;transition:opacity .28s,display .28s;transition-behavior:allow-discrete}
 .menu::before{-webkit-backdrop-filter:blur(34px) saturate(190%);backdrop-filter:blur(34px) saturate(190%)}
-.menu::after{display:none}.menu::before{position:fixed}
-.menu.ouvert{display:block;opacity:1}
+.menu::after{display:none}
+.menu.ouvert{display:flex;opacity:1}
 @starting-style{.menu.ouvert{opacity:0}}
-.menu-tete{position:sticky;z-index:2;top:0;display:flex;justify-content:space-between;align-items:center;height:calc(60px + env(safe-area-inset-top) + var(--decale,0px));margin:0 calc(-1*max(24px,var(--bords)/2)) 8px;padding:calc(env(safe-area-inset-top) + var(--decale,0px)) max(14px,var(--bords)/2 - 8px) 0 max(24px,var(--bords)/2);background:linear-gradient(var(--v-plein) 80%,transparent),linear-gradient(var(--v-plein) 80%,transparent)}
-.panneau .fermer{display:none}
-.menu>a,.groupe>button{display:flex;justify-content:space-between;align-items:center;width:100%;text-align:left;border:0;background:none;padding:10px 0;font-size:32px;line-height:1.12;font-weight:600;letter-spacing:-.03em;color:var(--text)}
+/* La ligne du nom ne défile pas ; la liste, si */
+.menu-tete{display:flex;align-items:center;flex:none;height:calc(60px + env(safe-area-inset-top) + var(--decale,0px));padding:calc(env(safe-area-inset-top) + var(--decale,0px)) 70px 0 max(24px,var(--bords)/2)}
+.menu-corps{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;padding:8px max(24px,var(--bords)/2) calc(48px + env(safe-area-inset-bottom))}
+.menu-corps>a,.groupe>button{display:flex;justify-content:space-between;align-items:center;width:100%;text-align:left;border:0;background:none;padding:10px 0;font-size:32px;line-height:1.12;font-weight:600;letter-spacing:-.03em;color:var(--text)}
 .groupe>button::after{content:"";width:9px;height:9px;border:solid var(--muted);border-width:0 2px 2px 0;transform:rotate(45deg);margin:-4px 6px 0 0;transition:transform .35s var(--doux)}
 .groupe>button[aria-expanded=true]::after{transform:translateY(4px) rotate(-135deg)}
 .panneau{display:none;padding:2px 0 16px;box-shadow:none}.panneau::before,.panneau::after{display:none}.groupe.ouvert .panneau{display:block}
@@ -214,9 +261,9 @@ box-shadow:inset 0 0 0 .5px var(--v-c),inset .8px 1.2px .6px -.4px var(--v-r),in
 .panneau a{padding:8px 0;font-size:20px;line-height:1.2;font-weight:600;letter-spacing:-.022em}
 .panneau a span{font-size:15px;line-height:1.35;letter-spacing:-.012em}
 .panneau img{display:none}
-.panneau a[aria-current],.menu>a[aria-current]{color:var(--accent)}
-/* La ligne de la croix, elle, est en place dès la première image */
-.menu.ouvert>:not(.menu-tete){animation:monte .5s var(--doux) backwards;animation-delay:calc(var(--i,0)*28ms)}
+.panneau a[aria-current],.menu-corps>a[aria-current]{color:var(--accent)}
+/* La ligne du nom et la croix, elles, sont en place dès la première image */
+.menu.ouvert .menu-corps>*{animation:monte .5s var(--doux) backwards;animation-delay:calc(var(--i,0)*28ms)}
 }
 /* Mentions légales et confidentialité : une ligne discrète, tout en bas du menu */
 .loi{display:none;gap:4px 22px}.loi a{font-size:14px;line-height:20px;letter-spacing:-.01em;color:var(--muted);padding:12px 0}.loi a[aria-current]{color:var(--text);font-weight:600}
@@ -226,7 +273,11 @@ box-shadow:inset 0 0 0 .5px var(--v-c),inset .8px 1.2px .6px -.4px var(--v-r),in
 @keyframes monte{from{opacity:0;transform:translateY(-10px)}}
 
 /* ---------- Capsule de verre : le nom de la page, ses voisines, une action ---------- */
-.capsule{--r:28px;--v-t:var(--c-t);position:sticky;z-index:30;top:var(--pose);display:flex;align-items:center;gap:4px;width:min(1024px,100% - max(20px,var(--bords)));height:52px;margin:6px auto;padding:0 9px 0 20px;color:var(--text);transition:width .7s var(--ressort),color .3s,opacity .25s}
+.capsule{--r:28px;--v-t:var(--c-t);position:sticky;z-index:30;top:var(--pose);display:flex;align-items:center;gap:4px;width:min(1024px,100% - max(20px,var(--bords)));height:52px;margin:6px auto;padding:0 9px 0 20px;color:var(--text);touch-action:pan-y pinch-zoom;transition:width .7s var(--ressort),color .3s,opacity .3s,translate .5s var(--ressort),scale .6s var(--ressort)}
+/* Tout en haut, le titre de la page la suit de près : elle file avec la page, sans se poser dessus */
+.capsule.file{top:calc(-62px - env(safe-area-inset-top))}
+/* En descendant, un texte arrive en haut : la barre lui laisse la place (site.js). Elle revient à l'arrêt si rien ne se lit à cet endroit, et dès qu'on remonte. */
+.cede .capsule.collee{translate:0 calc(-1*(var(--pose) + 60px));opacity:0;pointer-events:none;transition:width .7s var(--ressort),color .3s,opacity .2s .06s,translate .28s cubic-bezier(.45,0,.85,.5)}
 .capsule::before{-webkit-backdrop-filter:blur(24px) saturate(190%);backdrop-filter:blur(24px) saturate(190%);transition:background .4s}
 /* Menu ouvert : la capsule lui laisse la place */
 .menu-ouvert .capsule{opacity:0}
@@ -238,12 +289,18 @@ box-shadow:inset 0 0 0 .5px var(--v-c),inset .8px 1.2px .6px -.4px var(--v-r),in
 .capsule .btn{margin-left:6px;flex:none}
 .capsule-plus{display:none;border:0;background:none;width:40px;height:44px;place-items:center;color:var(--text);margin-left:-8px;flex:none}
 .capsule-plus::before{content:"";width:8px;height:8px;border:solid currentColor;border-width:0 1.7px 1.7px 0;transform:translateY(-2px) rotate(45deg);transition:transform .35s var(--doux)}
-.capsule-plus[aria-expanded=true]::before{transform:translateY(2px) rotate(-135deg)}
+/* La liste est ouverte : la flèche devient une croix, à l'endroit même du doigt */
+.capsule-plus[aria-expanded=true]{position:relative}
+.capsule-plus[aria-expanded=true]::before,.capsule-plus[aria-expanded=true]::after{content:"";position:absolute;left:50%;top:50%;width:16px;height:0;margin:-1.2px 0 0 -8px;border:0 solid currentColor;border-top-width:2.4px;border-radius:2px;transform:rotate(45deg)}
+.capsule-plus[aria-expanded=true]::after{transform:rotate(-45deg)}
 .capsule-menu{display:grid;width:0;opacity:0;visibility:hidden;overflow:hidden;flex:none;transition:width .5s var(--doux),opacity .3s,visibility .3s}
 .capsule.collee .capsule-menu{width:40px;opacity:1;visibility:visible}
 .capsule:not(.collee){--v-t:transparent;--v-o:none;--v-r:transparent;--v-r2:transparent;--v-c:transparent}
 .capsule:not(.collee)::before{-webkit-backdrop-filter:none;backdrop-filter:none}
-.capsule.collee.courbe::before{backdrop-filter:blur(24px) saturate(190%) var(--v-lentille)}
+/* Chrome seulement (classe posée par site.js) : le bord courbe la page comme une lentille, le centre reste flouté */
+.bord{position:absolute;inset:0;z-index:-2;border-radius:inherit;pointer-events:none;display:none}
+.courbe.collee>.bord{display:block;background:var(--v-bord,rgb(255 255 255/.16));backdrop-filter:var(--v-lentille) blur(1.2px) saturate(150%);mask:var(--v-anneau) center/100% 100% no-repeat}
+.courbe.collee::before{mask:var(--v-anneau) center/100% 100% no-repeat exclude,linear-gradient(#000 0 0)}
 @media(min-width:861px){:root{--pose:calc(18px + env(safe-area-inset-top) + var(--decale,0px))}.capsule-liens{display:flex}.capsule-liens::before,.capsule-liens::after{display:none}.capsule-liens.verre{box-shadow:none;isolation:auto}.capsule.collee{width:min(900px,100% - max(40px,var(--bords)))}}
 @media(max-width:860px){
 .capsule{height:50px;padding:0 7px 0 18px}
@@ -261,7 +318,10 @@ box-shadow:inset 0 0 0 .5px var(--v-c),inset .8px 1.2px .6px -.4px var(--v-r),in
 @media(max-width:359px){.capsule{width:calc(100% - max(12px,var(--bords)));padding:0 5px 0 15px;gap:2px}.capsule-titre{font-size:17px}.capsule-plus{width:28px;margin-left:-3px}.capsule .btn{padding:5px 11px;font-size:13px}.capsule.collee .capsule-menu{width:34px}}
 /* Bord du haut : la page s'efface avant de passer derrière la capsule, rien ne se lit au-dessus d'elle */
 .lisiere{--f:var(--bg);position:fixed;z-index:29;inset:0 0 auto;height:calc(var(--pose) + 58px);pointer-events:none;opacity:0;background-color:var(--f);-webkit-mask:linear-gradient(#000,rgb(0 0 0/.94) 22%,rgb(0 0 0/.62) 56%,rgb(0 0 0/.2) 82%,transparent);mask:linear-gradient(#000,rgb(0 0 0/.94) 22%,rgb(0 0 0/.62) 56%,rgb(0 0 0/.2) 82%,transparent);transition:opacity .3s,background-color .35s}
-.capsule.collee~.lisiere{opacity:1}.capsule.douce~.lisiere{--f:var(--soft)}.capsule.sombre~.lisiere{--f:#000}
+.capsule.collee~.lisiere{opacity:1}.cede .capsule.collee~.lisiere{opacity:0}
+/* En remontant dans un long texte, trop haut pour s'effacer d'un coup : ses lignes s'éteignent avant la barre */
+.epaisse .capsule.collee~.lisiere{height:calc(var(--pose) + 88px);-webkit-mask:linear-gradient(#000 calc(100% - 38px),transparent);mask:linear-gradient(#000 calc(100% - 38px),transparent)}
+.capsule.douce~.lisiere{--f:var(--soft)}.capsule.sombre~.lisiere{--f:#000}
 @media(max-height:500px){:root{--pose:calc(10px + env(safe-area-inset-top) + var(--decale,0px))}}
 
 /* ---------- Têtes de page ---------- */
@@ -310,7 +370,7 @@ box-shadow:inset 0 0 0 .5px var(--v-c),inset .8px 1.2px .6px -.4px var(--v-r),in
 .tuiles,.bento{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:clamp(12px,1.4vw,20px);width:min(1260px,100% - max(32px,var(--bords)));margin-inline:auto}
 .tuile{position:relative;grid-column:span 4;min-height:420px;display:flex;flex-direction:column;border-radius:var(--rond);overflow:hidden;color:var(--t,var(--text));background:var(--f,var(--carte));isolation:isolate}
 .tuile:hover{text-decoration:none}
-.tuile>div:first-child{position:relative;z-index:1;padding:30px 30px 20px}
+.tuile>div:first-child{position:relative;z-index:2;padding:30px 30px 20px}
 .tuile h3,.tuile .h3{font-size:clamp(28px,2.7vw,38px);line-height:1.08;letter-spacing:-.03em;font-weight:600}
 .tuile p{margin-top:6px;font-size:17px;line-height:1.4;max-width:23em;opacity:.84}
 .tuile .art{position:relative;flex:1;min-height:210px;transition:transform .9s var(--doux)}
@@ -353,7 +413,7 @@ box-shadow:inset 0 0 0 .5px var(--v-c),inset .8px 1.2px .6px -.4px var(--v-r),in
 @media(max-width:800px){.vitrine{height:auto;min-height:0;padding-top:min(112vw,54svh)}.sujet{left:50%;top:3%;height:min(112vw,53svh)}}
 /* Trois engagements côte à côte */
 .valeurs{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(12px,1.4vw,20px)}
-.valeurs>*{border-radius:var(--rond);background:var(--soft);padding:32px 30px 34px;color:var(--text)}.valeurs>*:hover{text-decoration:none}
+.valeurs>*{position:relative;isolation:isolate;border-radius:var(--rond);background:var(--soft);padding:32px 30px 34px;color:var(--text)}.valeurs>*:hover{text-decoration:none}
 .soft .valeurs>*{background:var(--carte)}
 .valeurs svg{width:52px;height:52px;margin-bottom:22px;color:var(--ok)}
 .valeurs p{margin-top:8px;color:var(--muted);line-height:1.45}
@@ -384,7 +444,7 @@ box-shadow:inset 0 0 0 .5px var(--v-c),inset .8px 1.2px .6px -.4px var(--v-r),in
 .etapes .fait{--p:100%}.etapes .fait,.etapes [aria-current]{color:var(--text)}
 /* Réponses à choisir */
 .propositions{display:grid;gap:12px;margin-top:clamp(24px,2.6vw,34px)}
-.propositions button{position:relative;display:flex;align-items:center;gap:14px;width:100%;text-align:left;padding:18px 22px;min-height:68px;border:0;border-radius:22px;background:var(--carte);box-shadow:inset 0 0 0 1.5px var(--line);font-size:19px;line-height:1.26;font-weight:600;letter-spacing:-.02em;color:var(--text);transition:box-shadow .2s,transform .6s var(--ressort),opacity .3s,background .2s}
+.propositions button{position:relative;isolation:isolate;display:flex;align-items:center;gap:14px;width:100%;text-align:left;padding:18px 22px;min-height:68px;border:0;border-radius:22px;background:var(--carte);box-shadow:inset 0 0 0 1.5px var(--line);font-size:19px;line-height:1.26;font-weight:600;letter-spacing:-.02em;color:var(--text);transition:box-shadow .2s,transform .6s var(--ressort),opacity .3s,background .2s}
 .propositions button::after{content:"";margin-left:auto;flex:none;width:26px;height:26px;border-radius:50%;background:center/16px no-repeat;opacity:0;transform:scale(.3);transition:opacity .2s,transform .6s var(--ressort)}
 @media(hover:hover){.propositions button:hover:not(:disabled){box-shadow:inset 0 0 0 2px var(--accent)}}
 .propositions button:active:not(:disabled){transform:scale(.98);transition-duration:.1s}

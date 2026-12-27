@@ -19,7 +19,7 @@
 <link rel="icon" href="favicon.png">
 <link rel="apple-touch-icon" href="icone.png">
 <link rel="manifest" href="site.webmanifest">
-<link rel="stylesheet" href="site.css?v=12">
+<link rel="stylesheet" href="site.css?v=13">
 <style>
 /* La table : ses propres couleurs, fondues comme un fond d'écran */
 .table{height:auto;min-height:0;padding:clamp(12px,1.6vw,22px);display:grid;gap:clamp(12px,1.4vw,18px);justify-items:center;background:radial-gradient(60% 70% at 12% 8%,#7fc0d6,transparent 70%),radial-gradient(70% 60% at 92% 18%,#e8a583,transparent 70%),radial-gradient(80% 70% at 84% 96%,#8a78c4,transparent 72%),radial-gradient(80% 80% at 6% 96%,#2f6f8f,transparent 70%),#5f7fa8}
@@ -50,14 +50,17 @@
   <div class="wrap">
     <a class="brand" href="index.html" aria-label="Chacounette, accueil"><svg viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M2.9 1.9c.3-.6 1-.7 1.5-.3l3.2 2.8a9 9 0 0 1 4.8 0l3.2-2.8c.5-.4 1.2-.3 1.5.3 1 2.1 1.3 4.4.9 6.7.5 1 .8 2 .8 3.1 0 4-3.9 6.8-8.8 6.8s-8.8-2.8-8.8-6.8c0-1.1.3-2.1.8-3.1-.4-2.3-.1-4.6.9-6.7Z"/></svg>Chacounette</a>
     <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu" aria-label="Ouvrir le menu"><span class="traits" aria-hidden="true"><i></i><i></i></span></button>
+    <button class="croix" id="croix" type="button" aria-label="Fermer le menu" aria-controls="menu" hidden></button>
     <nav class="menu verre" id="menu" aria-label="Navigation principale">
-      <div class="menu-tete"><a class="brand" href="index.html" aria-label="Chacounette, accueil"><svg viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M2.9 1.9c.3-.6 1-.7 1.5-.3l3.2 2.8a9 9 0 0 1 4.8 0l3.2-2.8c.5-.4 1.2-.3 1.5.3 1 2.1 1.3 4.4.9 6.7.5 1 .8 2 .8 3.1 0 4-3.9 6.8-8.8 6.8s-8.8-2.8-8.8-6.8c0-1.1.3-2.1.8-3.1-.4-2.3-.1-4.6.9-6.7Z"/></svg>Chacounette</a><button class="fermer" type="button" aria-label="Fermer le menu"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="m5.6 5.6 12.8 12.8M18.4 5.6 5.6 18.4"/></svg></button></div>
+      <div class="menu-tete"><a class="brand" href="index.html" aria-label="Chacounette, accueil"><svg viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M2.9 1.9c.3-.6 1-.7 1.5-.3l3.2 2.8a9 9 0 0 1 4.8 0l3.2-2.8c.5-.4 1.2-.3 1.5.3 1 2.1 1.3 4.4.9 6.7.5 1 .8 2 .8 3.1 0 4-3.9 6.8-8.8 6.8s-8.8-2.8-8.8-6.8c0-1.1.3-2.1.8-3.1-.4-2.3-.1-4.6.9-6.7Z"/></svg>Chacounette</a></div>
+      <div class="menu-corps">
       <div class="groupe" style="--i:1"><button type="button" aria-expanded="false" aria-controls="volet0">La connaître</button><div class="panneau verre" id="volet0"><div class="wrap"><ul><li><a href="histoire.html">Son histoire<span>Dix mille ans de préparation.</span></a></li><li><a href="journee.html">Sa journée<span>24 heures, dont 16 de sieste.</span></a></li><li><a href="de-pres.html">De près<span>Oreilles, moustaches, truffe.</span></a></li><li><a href="galerie.html">Galerie<span>Toutes ses photos.</span></a></li><li><a href="index.html#fiche">Fiche technique<span>Et la comparaison qui fâche.</span></a></li><li class="en-plus"><a href="journal.html">Journal</a></li></ul><img src="vignettes/IMG_0229.jpeg" alt="" loading="lazy" decoding="async" width="250" height="188"></div></div></div>
       <div class="groupe" style="--i:2"><button type="button" aria-expanded="false" aria-controls="volet1">La comprendre</button><div class="panneau verre" id="volet1"><div class="wrap"><ul><li><a href="mode-emploi.html">Mode d’emploi<span>Où la caresser. Où s’abstenir.</span></a></li><li><a href="langage.html">Son langage<span>Le traducteur de chat.</span></a></li><li><a href="demandez-lui.html">Demandez-lui<span>Elle répond. À sa manière.</span></a></li><li><a href="faq.html">Questions<span>Tout, ou presque.</span></a></li></ul><img src="vignettes/IMG_0109.jpeg" alt="" loading="lazy" decoding="async" width="250" height="188"></div></div></div>
       <div class="groupe ici" style="--i:3"><button type="button" aria-expanded="false" aria-controls="volet2">Jouer</button><div class="panneau verre" id="volet2"><div class="wrap"><ul><li><a href="jeux.html">Tous les jeux<span>Et vos records.</span></a></li><li><a href="quiz.html">Quiz<span>La connaissez-vous vraiment ?</span></a></li><li><a href="memoire.html" aria-current="page">Mémoire<span>Retrouvez les paires.</span></a></li><li><a href="puzzle.html">Puzzle<span>Remettez-la en ordre.</span></a></li><li><a href="ficelle.html">La ficelle<span>Elle est plus rapide que vous.</span></a></li><li><a href="chut.html">Chut !<span>Bougez. Sans la réveiller.</span></a></li></ul><img src="vignettes/IMG_0421.jpeg" alt="" loading="lazy" decoding="async" width="250" height="188"></div></div></div>
       <div class="groupe" style="--i:4"><button type="button" aria-expanded="false" aria-controls="volet3">Emporter</button><div class="panneau verre" id="volet3"><div class="wrap"><ul><li><a href="fonds.html">Fonds d’écran<span>Téléphone, tablette, ordinateur.</span></a></li><li><a href="permis.html">Permis de caresser<span>L’examen est bref.</span></a></li><li><a href="album.html">Ronron, l’album<span>Douze titres. Aucun son.</span></a></li><li><a href="dossier.html">Votre dossier<span>Elle prend des notes.</span></a></li></ul><img src="vignettes/IMG_0410.jpeg" alt="" loading="lazy" decoding="async" width="250" height="188"></div></div></div>
       <a href="journal.html" style="--i:5">Journal</a>
       <p class="loi" style="--i:6"><a href="mentions-legales.html">Mentions légales</a><a href="confidentialite.html">Confidentialité</a></p>
+      </div>
     </nav>
   </div>
 </header>
@@ -93,7 +96,7 @@
   <span class="reglage" hidden><span id="opaque-t">Réduire la transparence</span><button class="switch" id="opaque" type="button" role="switch" aria-checked="false" aria-labelledby="opaque-t"></button></span></div>
 </div></footer>
 <script src="donnees.js"></script>
-<script src="site.js?v=12"></script>
+<script src="site.js?v=13"></script>
 <script>
 (function () {
   var D = window.CHACOUNETTE, O = window.Outils, $ = function (i) { return document.getElementById(i); }, plateau = $('plateau');
