@@ -1,4 +1,4 @@
-/* Code commun à toutes les pages de chacounette.fr, version 3.5 */
+/* Code commun à toutes les pages de chacounette.fr, version 3.6 */
 
 /* Appareils trop anciens pour ces deux outils : tout s'affiche d'un coup, sans animation à l'arrivée */
 if (!window.IntersectionObserver) window.IntersectionObserver = function (f) { var o = this; o.observe = function (e) { setTimeout(function () { f([{ target: e, isIntersecting: true, intersectionRatio: 1 }], o); }); }; o.unobserve = o.disconnect = function () {}; };
@@ -20,40 +20,51 @@ addEventListener('load', function () { setTimeout(function () { document.documen
   if (!menu || !capsule) return;
   function tous(s, r) { return Array.prototype.slice.call((r || d).querySelectorAll(s)); }
   var nav = d.querySelector('.nav'), ouvreurs = tous('.nav>.wrap>.menu-btn,.capsule-menu'), corps = menu.querySelector('.menu-corps');
-  var groupes = tous('.groupe', menu), grand = matchMedia('(min-width:861px)'), source = null, minuteur = 0, epingle = false, depart = 0, tab = false;
+  var groupes = tous('.groupe', menu), grand = matchMedia('(min-width:861px)'), source = null, minuteur = 0, epingle = false, depart = 0, tab = false, fin = 0, quand = 0, pose0 = null, avale = 0;
   var voile = d.createElement('div'), sombre = nav.classList.contains('sombre'); voile.className = 'voile'; d.body.append(voile);
   function viser(e) { e.focus({ preventScroll: true, focusVisible: !html.classList.contains('doigt') }); }
 
   /* Les volets de la barre du haut, sur ordinateur et tablette couchée.
-     À la souris, comme sur apple.com : un volet s'ouvre au survol et se referme quand elle s'en va, sans croix.
-     Au doigt, il s'ouvre en touchant son bouton, et se referme par sa croix, en touchant la page ou une seconde fois le bouton. */
+     À la souris, comme sur apple.com : un volet s'ouvre au survol et se referme quand elle s'en va.
+     Au doigt, il s'ouvre en touchant son bouton, et se referme en le retouchant, ou en touchant la page. */
   function volet(g, o) { g.classList.toggle('ouvert', o); g.firstElementChild.setAttribute('aria-expanded', o); }
   function actif() { return menu.querySelector('.groupe.ouvert'); }
   function defile() { return Math.max(0, scrollY); }
   function annuler() { clearTimeout(minuteur); minuteur = 0; }
   function montrer(g, fixe) {
-    annuler(); epingle = !!(g && fixe); depart = defile(); groupes.forEach(function (x) { volet(x, x === g); });
-    voile.classList.toggle('ouvert', grand.matches && !!g);
+    annuler(); epingle = !!(g && fixe); depart = defile(); groupes.forEach(function (x) { volet(x, x === g); }); suite();
+    voile.classList.toggle('ouvert', ouvert() || (grand.matches && !!g)); // sur téléphone, on déplie une rubrique du menu complet : le voile reste
   }
-  // Le menu complet : plein écran sur téléphone, grande plaque de verre sur ordinateur
+  // Le menu complet : une plaque de verre sous la barre. Les deux traits ne bougent pas : ils l'ouvrent et le referment. Toucher la page autour, ou Échap, le referme aussi
   function ouvert() { return menu.classList.contains('ouvert') || menu.classList.contains('plan'); }
   function plein(o, bouton) {
     if (o === ouvert()) return;
-    annuler(); epingle = false;
+    annuler(); epingle = false; if (o) liens(false);
     if (o) { source = bouton; groupes.forEach(function (g) { volet(g, !grand.matches && g.classList.contains('ici')); }); }
     else groupes.forEach(function (g) { volet(g, false); });
+    // Ouvert depuis la capsule, il se pose sous elle, et elle passe devant le voile (jusqu'à ce que celui-ci ait fini de s'éteindre)
+    var bas = capsule.contains(source); clearTimeout(fin);
+    if (o) html.classList.toggle('par-capsule', bas); else fin = setTimeout(function () { html.classList.remove('par-capsule'); }, 320);
     menu.classList.toggle(grand.matches ? 'plan' : 'ouvert', o); if (!o) menu.classList.remove('plan', 'ouvert');
-    // Ouvert depuis la capsule, le menu prend ses couleurs : clair sur une page claire, sombre sur une page sombre
-    nav.classList.toggle('sombre', o && bouton && capsule.contains(bouton) ? capsule.classList.contains('sombre') : sombre);
-    html.classList.toggle('menu-ouvert', o); corps.scrollTop = 0;
+    // Il en prend aussi les couleurs : clair sur une page claire, sombre sur une page sombre
+    nav.classList.toggle('sombre', o && bas ? capsule.classList.contains('sombre') : sombre);
+    html.classList.toggle('menu-ouvert', o); corps.scrollTop = 0; suite(); quand = performance.now();
     ouvreurs.forEach(function (b) { b.setAttribute('aria-expanded', o); b.setAttribute('aria-label', o ? 'Fermer le menu' : 'Ouvrir le menu'); });
     groupes.forEach(function (g) { g.firstElementChild.tabIndex = o && grand.matches ? -1 : 0; });
-    voile.classList.toggle('ouvert', o && grand.matches);
-    if (!grand.matches || !o) html.style.overflow = o ? 'hidden' : '';
-    // Tout le reste de la page est hors d'atteinte tant que le menu est ouvert : la croix, le voile et Échap le ferment
-    tous('body>*').concat(tous('.nav>.wrap>*')).forEach(function (e) { if (e !== nav && e !== voile && e !== menu && !/SCRIPT|STYLE/.test(e.tagName)) e.inert = o; });
-    if (o) viser(menu.querySelector('.menu-tete .croix')); else if (source) { viser(source); source = null; }
+    // La page ne défile plus dessous, ni au doigt, ni à la molette
+    voile.classList.toggle('ouvert', o); html.style.overflow = o && !matchMedia('(hover:hover)').matches ? 'hidden' : '';
+    [voile, nav, capsule].forEach(function (e) { if (o) e.addEventListener('wheel', molette, { passive: false }); else e.removeEventListener('wheel', molette); });
+    // Tout le reste de la page est hors d'atteinte tant que le menu est ouvert, sauf la barre qui l'a ouvert
+    tous('body>*').forEach(function (e) { if (!/SCRIPT|STYLE/.test(e.tagName)) e.inert = o && e !== nav && e !== voile && !(bas && e === capsule); });
+    tous('.nav>.wrap>*').forEach(function (e) { if (e !== menu) e.inert = o && bas; });
+    // Au clavier, on reste sur les deux traits : la même touche referme. Au doigt et à la souris, la lecture d'écran entre dans le menu
+    if (o) { menu.tabIndex = -1; if (html.classList.contains('doigt')) menu.focus({ preventScroll: true }); } else { menu.removeAttribute('tabindex'); if (source) { viser(source); source = null; } }
   }
+  function fermer() { plein(false); montrer(null); }
+  // La liste dépasse-t-elle encore en bas ?
+  function suite() { corps.classList.toggle('encore', ouvert() && corps.scrollHeight - corps.scrollTop - corps.clientHeight > 6); }
+  corps.addEventListener('scroll', suite, { passive: true }); addEventListener('resize', suite);
+  function molette(e) { if (e.cancelable && !(corps.contains(e.target) && corps.scrollHeight > corps.clientHeight + 1)) e.preventDefault(); }
   // La souris, pas le doigt, et seulement quand les volets existent
   function survole(e) { return e.pointerType === 'mouse' && grand.matches && !ouvert(); }
   function bientot(f, t) { annuler(); minuteur = setTimeout(function () { minuteur = 0; f(); }, t); }
@@ -70,17 +81,17 @@ addEventListener('load', function () { setTimeout(function () { document.documen
   function partir() { annuler(); if (actif()) bientot(function () { montrer(null); }, 300); }
   // Si le navigateur a oublié de dire qu'elle était partie, son premier mouvement sur la page le dit
   voile.addEventListener('pointermove', function (e) { if (!minuteur && survole(e)) partir(); });
-  menu.addEventListener('click', function (e) {
-    if (e.target.closest('a')) { source = null; plein(false); montrer(null); }
-    else if (e.target.closest('.croix')) { if (ouvert()) return plein(false); var g = actif(); montrer(null); if (g) viser(g.firstElementChild); }
-  });
-  ouvreurs.forEach(function (b) { b.addEventListener('click', function () { plein(!ouvert(), b); }); });
-  voile.addEventListener('click', function () { plein(false); montrer(null); });
-  // La page ne défile pas sous le menu ouvert. Sous un volet, si : il se ferme en chemin
-  voile.addEventListener('wheel', function (e) { if (e.cancelable && ouvert()) e.preventDefault(); }, { passive: false });
+  menu.addEventListener('click', function (e) { if (e.target.closest('a')) { source = null; fermer(); } });
+  // Un double-clic sur les deux traits ouvre le menu, il ne l'ouvre pas pour le refermer aussitôt
+  ouvreurs.forEach(function (b) { b.addEventListener('click', function () { if (!ouvert() || performance.now() - quand > 300) plein(!ouvert(), b); }); });
+  // En dehors, tout referme : toucher ou cliquer la page, y faire glisser le doigt, toucher le reste de la barre
+  voile.addEventListener('click', fermer);
+  voile.addEventListener('pointerdown', function (e) { pose0 = [e.clientX, e.clientY]; });
+  voile.addEventListener('pointermove', function (e) { if (e.pointerType !== 'mouse' && pose0 && Math.abs(e.clientX - pose0[0]) + Math.abs(e.clientY - pose0[1]) > 14) { pose0 = null; fermer(); } });
+  [nav, capsule].forEach(function (b) { b.addEventListener('click', function (e) { if (!e.target.closest('.groupe,.menu.ouvert,.menu.plan,.menu-btn,.capsule-menu')) fermer(); }); });
   // Un volet part avec la barre du haut : il se ferme si l'on descend dans la page, jamais si elle remonte ou rebondit
   addEventListener('scroll', function () { depart = Math.min(depart, defile()); if (grand.matches && !ouvert() && actif() && defile() - depart > 40) montrer(null); }, { passive: true });
-  grand.addEventListener('change', function () { source = null; plein(false); montrer(null); liens(false); });
+  grand.addEventListener('change', function () { source = null; fermer(); liens(false); });
 
   /* La capsule : pages voisines dans une plaque de verre sur téléphone */
   var plus = capsule.querySelector('.capsule-plus'), liste = capsule.querySelector('.capsule-liens');
@@ -88,12 +99,21 @@ addEventListener('load', function () { setTimeout(function () { document.documen
   if (plus) {
     plus.addEventListener('click', function () { liens(!liste.classList.contains('ouvert')); });
     liste.addEventListener('click', function (e) { if (e.target.closest('a')) liens(false); });
-    d.addEventListener('pointerdown', function (e) { if (!e.target.closest('.capsule')) liens(false); });
+    // Toucher la page referme la liste, et rien d'autre : le lien ou le bouton qui se trouvait sous le doigt ne se déclenche pas
+    d.addEventListener('pointerdown', function (e) { avale = liste.classList.contains('ouvert') && !e.target.closest('.capsule') ? performance.now() : 0; if (avale) liens(false); });
+    d.addEventListener('click', function (e) { if (avale && performance.now() - avale < 1200) { e.preventDefault(); e.stopPropagation(); } avale = 0; }, true);
   }
   d.addEventListener('keydown', function (e) {
     if (e.key !== 'Escape') return;
     var g = actif();
     if (ouvert()) plein(false); else if (g) { montrer(null); g.firstElementChild.focus(); } else if (plus && liste.classList.contains('ouvert')) { liens(false); plus.focus(); }
+  });
+  // Dans le menu complet, la touche Tab fait le tour : les deux traits, puis chaque ligne, puis les deux traits
+  d.addEventListener('keydown', function (e) {
+    if (e.key !== 'Tab' || !source || !ouvert()) return;
+    var l = tous('a,button', menu).filter(function (x) { return x.tabIndex >= 0 && x.getClientRects().length; }), n = l.indexOf(d.activeElement);
+    var vers = d.activeElement === source ? l[e.shiftKey ? l.length - 1 : 0] : e.shiftKey ? (n < 1 ? source : null) : n === l.length - 1 ? source : null;
+    if (vers) { e.preventDefault(); vers.focus(); }
   });
   // Au clavier, quitter la barre avec la touche Tab referme le volet. Le retour de la fenêtre au premier plan, lui, ne ferme rien
   d.addEventListener('keydown', function (e) { tab = e.key === 'Tab'; }, true); d.addEventListener('pointerdown', function () { tab = false; }, true); addEventListener('blur', function () { tab = false; });
